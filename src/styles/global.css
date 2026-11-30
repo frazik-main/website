@@ -70,6 +70,8 @@ blockquote cite { display: block; margin-top: 0.75rem; color: var(--muted); font
 .post-card h2 { margin: 0 0 0.5rem; font-size: 1.35rem; font-weight: 400; }
 .post-card p { margin: 0.5rem 0; }
 .post-meta { color: var(--muted); font-size: 0.85rem; }
+.post-meta a { color: inherit; }
+.post-meta a:hover { color: var(--theme); }
 .text-link { display: inline-block; margin-top: 1rem; }
 .post { max-width: 760px; margin-inline: auto; }
 .post-header { margin-bottom: 3rem; }

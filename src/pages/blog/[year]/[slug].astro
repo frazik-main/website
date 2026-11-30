@@ -1,7 +1,15 @@
 ---
 import { getCollection, render } from "astro:content";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
-import { postSlug, postYear, postTags } from "../../../lib/blog";
+import {
+  categoryPath,
+  postCategories,
+  postSlug,
+  postTags,
+  postYear,
+  slugify,
+  tagPath,
+} from "../../../lib/blog";
 
 export async function getStaticPaths() {
   const posts = await getCollection("blog");
@@ -14,6 +22,7 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = await render(post);
 const tags = postTags(post.data.tags);
+const categories = postCategories(post.data.categories);
 ---
 
 <BaseLayout title={post.data.title} description={post.data.description}>
@@ -27,8 +36,29 @@ const tags = postTags(post.data.tags);
           month: "long",
           day: "numeric",
         })}
-        {tags.length > 0 && <span> · {tags.join(" · ")}</span>}
+        {tags.length > 0 && (
+          <span class="post-tags">
+            {" · "}
+            {tags.map((tag, index) => (
+              <>
+                {index > 0 && " · "}
+                <a href={tagPath(slugify(tag))}>{tag}</a>
+              </>
+            ))}
+          </span>
+        )}
       </p>
+      {categories.length > 0 && (
+        <p class="post-meta">
+          Category:{" "}
+          {categories.map((category, index) => (
+            <>
+              {index > 0 && " · "}
+              <a href={categoryPath(slugify(category))}>{category}</a>
+            </>
+          ))}
+        </p>
+      )}
     </header>
     <div class="post-content">
       <Content />

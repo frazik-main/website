@@ -1,6 +1,6 @@
 ---
 import type { BlogPost } from "../lib/blog";
-import { postPath, postTags } from "../lib/blog";
+import { postPath, postTags, slugify, tagPath } from "../lib/blog";
 
 interface Props {
   post: BlogPost;
@@ -19,6 +19,16 @@ const tags = postTags(post.data.tags);
       month: "long",
       day: "numeric",
     })}
-    {tags.length > 0 && <span> · {tags.join(" · ")}</span>}
+    {tags.length > 0 && (
+      <span class="post-tags">
+        {" · "}
+        {tags.map((tag, index) => (
+          <>
+            {index > 0 && " · "}
+            <a href={tagPath(slugify(tag))}>{tag}</a>
+          </>
+        ))}
+      </span>
+    )}
   </p>
 </article>
