@@ -3,7 +3,7 @@ import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PostCard from "./PostCard.astro";
 import type { Locale } from "../content/site";
-import { contactFormUrl, getCopy, securityPath, sentinelPath } from "../content/site";
+import { contactFormUrl, getCopy, legacyPath, securityPath, sentinelPath } from "../content/site";
 import { sortPosts } from "../lib/blog";
 
 interface Props {
@@ -40,6 +40,7 @@ const prefix = locale === "sk" ? "" : "/en";
       <a class="service-card" href={securityPath[locale]}><p class="card-number">01</p><h3>{copy.services.security.title}</h3><p>{copy.services.security.intro}</p><span class="text-link">{copy.services.security.cta} →</span></a>
       <a class="service-card" href={`${prefix}/hardware/`}><p class="card-number">02</p><h3>{copy.services.hardware.title}</h3><p>{copy.services.hardware.intro}</p><span class="text-link">{copy.services.hardware.cta} →</span></a>
       <a class="service-card" href={`${prefix}/automation/`}><p class="card-number">03</p><h3>{copy.services.automation.title}</h3><p>{copy.services.automation.intro}</p><span class="text-link">{copy.services.automation.cta} →</span></a>
+      <a class="service-card" href={legacyPath[locale]}><p class="card-number">04</p><h3>{copy.services.legacy.title}</h3><p>{copy.services.legacy.intro}</p><span class="text-link">{copy.services.legacy.cta} →</span></a>
     </div>
   </section>
   <section class="product-feature" aria-labelledby="product-heading">

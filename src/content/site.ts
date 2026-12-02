@@ -10,11 +10,16 @@ export const sentinelPath = {
   sk: "/home-sentinel/",
 } as const;
 
+export const legacyPath = {
+  en: "/en/legacy-systems/",
+  sk: "/legacy-systemy/",
+} as const;
+
 export const siteCopy = {
   en: {
     languageName: "English",
     languagePath: "/",
-    nav: { about: "About", security: "Cybersecurity", sentinel: "Sentinel", hardware: "Private AI", automation: "AI automation", blog: "Blog", contact: "Start a conversation" },
+    nav: { about: "About", security: "Cybersecurity", sentinel: "Sentinel", hardware: "Private AI", automation: "AI automation", legacy: "Legacy systems", blog: "Blog", contact: "Start a conversation" },
     home: {
       eyebrow: "Cybersecurity · secure AI · practical engineering",
       title: "Build secure systems. Put AI to work with confidence.",
@@ -26,7 +31,7 @@ export const siteCopy = {
       personalTitle: "Security is part of good engineering—not a final checkbox.",
       personalText: "Frazik is an independent security and AI engineering practice. I work with teams to find practical improvements, make secure delivery repeatable, and deploy AI in ways that respect their data and risk.",
       servicesEyebrow: "What I can help with",
-      servicesTitle: "Security-first services for modern teams",
+      servicesTitle: "Practical engineering for modern and legacy systems",
       productEyebrow: "Product · local AI defense",
       productTitle: "A home network defender that keeps its intelligence local.",
       productText: "Frazik Home Sentinel combines a hardened home firewall, local intrusion detection, and an AI-assisted triage console. Your traffic data and the model stay on the appliance.",
@@ -77,6 +82,45 @@ export const siteCopy = {
         steps: ["Map the current workflow", "Prioritize a focused pilot", "Build and integrate the solution", "Roll out with guidance and measurement"],
         cta: "Plan an automation pilot",
       },
+      legacy: {
+        eyebrow: "Legacy systems · software archaeology · Bratislava and Slovakia",
+        title: "Old systems still run the business. Keep them alive, or move them forward.",
+        intro: "Frazik works with software from the 1980s, 1990s, and early 2000s: undocumented in-house applications, old databases, and PCs that keep production running. I assess what exists, recover the data and business rules, and either stabilize the system or migrate it to a modern stack — at a scale that makes sense for a small team.",
+        benefitsTitle: "What I can take on",
+        benefits: [
+          "Assessment: an inventory of old applications, databases, dependencies, and risks — what can move and what must stay.",
+          "Data extraction: dBase, Clipper, FoxPro, Paradox, Btrieve, Access, and old SQL databases into CSV, PostgreSQL, or another usable format.",
+          "Migration and rewrite: VB6, Delphi, FoxPro, Access, and aging .NET or PHP applications to a modern, maintainable stack.",
+          "Keep-alive: hosting, patching, backups, documentation, and a support plan for systems that must not change.",
+          "Factory-floor PCs: Windows XP and 7 machines attached to production equipment — stabilized and isolated, not recklessly upgraded.",
+          "Documentation: the missing manual, reconstructed from code and observed behavior.",
+        ],
+        stepsTitle: "How an engagement usually runs",
+        steps: [
+          "Short assessment at a fixed fee: what exists, what breaks, and what recovery would take.",
+          "Decision: keep-alive, data extraction, or migration — with a written scope and price.",
+          "Small, verified increments; old and new run in parallel where possible.",
+          "Handover with documentation, tests, and a maintenance plan — or ongoing support.",
+        ],
+        honestEyebrow: "Honest boundaries",
+        honestTitle: "What I will not pretend.",
+        honest: [
+          "AI helps read old code, but it does not replace verification. Behavior is proven by tests and comparison, not by a model's confidence.",
+          "Safety-critical machinery and PLCs are a separate discipline. I scope that carefully or decline.",
+          "Migration is archaeology: estimates improve after the assessment, not before it.",
+          "Not every system should be rewritten. Sometimes keep-alive is the honest answer.",
+        ],
+        faqTitle: "Questions worth asking",
+        faq: [
+          ["What if the source code is lost?", "Partial source is often recoverable; if it is not, behavior and data can still be extracted. The assessment establishes what is possible."],
+          ["How old is too old?", "If it runs and the business depends on it, it is a candidate. DOS, VB6, Delphi, FoxPro, Access, and Windows XP or 7 are all familiar territory."],
+          ["Do you work on site?", "Yes, in Bratislava and the surrounding region; the rest of Slovakia and Czechia remotely."],
+          ["What does the first step cost?", "A fixed-fee assessment, scoped and agreed before any work starts."],
+          ["Will you sign an NDA?", "Yes. Old systems often contain business secrets, and that is fine."],
+          ["Can you take over maintenance?", "Yes, as an ongoing support arrangement after the handover."],
+        ],
+        cta: "Discuss an old system",
+      },
     },
     products: {
       sentinel: {
@@ -106,7 +150,7 @@ export const siteCopy = {
   sk: {
     languageName: "Slovenčina",
     languagePath: "/sk/",
-    nav: { about: "O Fraziku", security: "Kyberbezpečnosť", sentinel: "Sentinel", hardware: "Súkromná AI", automation: "AI automatizácia", blog: "Blog", contact: "Začať rozhovor" },
+    nav: { about: "O Fraziku", security: "Kyberbezpečnosť", sentinel: "Sentinel", hardware: "Súkromná AI", automation: "AI automatizácia", legacy: "Staré systémy", blog: "Blog", contact: "Začať rozhovor" },
     home: {
       eyebrow: "Kyberbezpečnosť · bezpečná AI · praktické inžinierstvo",
       title: "Budujte bezpečné systémy. Využívajte AI s istotou.",
@@ -118,7 +162,7 @@ export const siteCopy = {
       personalTitle: "Bezpečnosť patrí k dobrému vývoju, nie až na jeho koniec.",
       personalText: "Frazik je nezávislá prax v oblasti bezpečnosti a AI inžinierstva. Pomáham tímom nájsť praktické zlepšenia, zaviesť opakovateľne bezpečný vývoj a nasadzovať AI s ohľadom na dáta a riziká.",
       servicesEyebrow: "S čím vám pomôžem",
-      servicesTitle: "Bezpečnostné služby pre moderné tímy",
+      servicesTitle: "Praktické inžinierstvo pre moderné aj staré systémy",
       productEyebrow: "Produkt · lokálna AI obrana",
       productTitle: "Ochrana domácej siete, ktorá si svoju inteligenciu necháva doma.",
       productText: "Frazik Home Sentinel spája chránený domáci firewall, lokálnu detekciu prienikov a AI konzolu na triedenie udalostí. Prevádzkové dáta aj model zostávajú v zariadení.",
@@ -164,6 +208,45 @@ export const siteCopy = {
         stepsTitle: "Od prvého nápadu k používaniu",
         steps: ["Zmapovanie súčasného procesu", "Výber úzkeho pilotného projektu", "Vytvorenie a integrácia riešenia", "Nasadenie s podporou a meraním"],
         cta: "Naplánovať pilot automatizácie",
+      },
+      legacy: {
+        eyebrow: "Staré systémy · softvérová archeológia · Bratislava a Slovensko",
+        title: "Staré systémy, na ktorých stojí firma. Udržať v prevádzke, alebo posunúť ďalej.",
+        intro: "Frazik pracuje so softvérom z 80., 90. rokov a začiatku 2000-tych rokov: nedokumentované interné aplikácie, staré databázy a počítače, ktoré držia výrobu. Posúdim, čo existuje, získam dáta a obchodnú logiku a systém buď stabilizujem, alebo prevediem na moderný stack – v rozsahu, ktorý dáva zmysel pre malý tím.",
+        benefitsTitle: "Čo dokážem prevziať",
+        benefits: [
+          "Posúdenie: inventár starých aplikácií, databáz, závislostí a rizík – čo sa dá presunúť a čo musí zostať.",
+          "Extrakcia dát: dBase, Clipper, FoxPro, Paradox, Btrieve, Access a staré SQL databázy do CSV, PostgreSQL alebo iného použiteľného formátu.",
+          "Migrácia a prepis: VB6, Delphi, FoxPro, Access a starnúce .NET či PHP aplikácie na moderný, udržiavateľný stack.",
+          "Udržanie v prevádzke: hosting, záplaty, zálohy, dokumentácia a plán podpory pre systémy, ktoré sa nesmú meniť.",
+          "Počítače pri výrobe: počítače s Windows XP a 7 pripojené k technológii – stabilizované a oddelené, nie bezhlavo upgradované.",
+          "Dokumentácia: chýbajúci manuál, zrekonštruovaný z kódu a pozorovaného správania.",
+        ],
+        stepsTitle: "Ako spolupráca zvyčajne prebieha",
+        steps: [
+          "Krátke posúdenie za fixnú cenu: čo existuje, čo sa kazí a čo by obnova vyžadovala.",
+          "Rozhodnutie: udržanie, extrakcia dát alebo migrácia – s písomne dohodnutým rozsahom a cenou.",
+          "Malé overiteľné kroky; starý a nový systém bežia súbežne, kde je to možné.",
+          "Odovzdanie s dokumentáciou, testami a plánom údržby – alebo dlhodobá podpora.",
+        ],
+        honestEyebrow: "Úprimné hranice",
+        honestTitle: "Čo nebudem predstierať.",
+        honest: [
+          "AI pomáha čítať starý kód, ale nenahrádza overenie. Správanie dokazujú testy a porovnanie, nie istota modelu.",
+          "Bezpečnostne kritické stroje a PLC sú samostatná disciplína. Takýto rozsah starostlivo zvážim, alebo odmietnem.",
+          "Migrácia je archeológia: odhady sa spresňujú po posúdení, nie pred ním.",
+          "Nie každý systém treba prepisovať. Niekedy je úprimná odpoveď udržať ho v prevádzke.",
+        ],
+        faqTitle: "Otázky, ktoré stoja za to",
+        faq: [
+          ["Čo ak sa zdrojový kód stratil?", "Čiastočný zdrojový kód sa často dá obnoviť; ak nie, správanie a dáta sa dajú získať aj bez neho. Posúdenie ukáže, čo je možné."],
+          ["Ako starý systém je už príliš starý?", "Ak beží a firma na ňom závisí, je kandidát. DOS, VB6, Delphi, FoxPro, Access či Windows XP a 7 sú známe prostredie."],
+          ["Pracujete aj na mieste?", "Áno, v Bratislave a okolí; zvyšok Slovenska a Česka na diaľku."],
+          ["Koľko stojí prvý krok?", "Posúdenie za fixnú cenu, s rozsahom dohodnutým pred začiatkom prác."],
+          ["Podpíšete NDA?", "Áno. Staré systémy často pracujú s obchodnými tajomstvami, a to je v poriadku."],
+          ["Prevezmete aj údržbu?", "Áno, formou dlhodobej podpory po odovzdaní."],
+        ],
+        cta: "Prediskutovať starý systém",
       },
     },
     products: {

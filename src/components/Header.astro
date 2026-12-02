@@ -1,12 +1,12 @@
 ---
-import { contactFormUrl, securityPath, sentinelPath } from "../content/site";
+import { contactFormUrl, legacyPath, securityPath, sentinelPath } from "../content/site";
 const currentPath = Astro.url.pathname;
 const locale = Astro.props.locale ?? "en";
 const isSlovak = locale === "sk";
 const homePath = isSlovak ? "/" : "/en/";
 const copy = isSlovak
-  ? { about: "O Fraziku", security: "Kyberbezpečnosť", sentinel: "Sentinel", hardware: "Súkromná AI", automation: "AI automatizácia", blog: "Blog", contact: "Kontakt", switch: "English" }
-  : { about: "About", security: "Cybersecurity", sentinel: "Sentinel", hardware: "Private AI", automation: "AI automation", blog: "Blog", contact: "Contact", switch: "Slovenčina" };
+  ? { about: "O Fraziku", security: "Kyberbezpečnosť", sentinel: "Sentinel", hardware: "Súkromná AI", automation: "AI automatizácia", legacy: "Staré systémy", blog: "Blog", contact: "Kontakt", switch: "English" }
+  : { about: "About", security: "Cybersecurity", sentinel: "Sentinel", hardware: "Private AI", automation: "AI automation", legacy: "Legacy systems", blog: "Blog", contact: "Contact", switch: "Slovenčina" };
 ---
 
 <header>
@@ -19,6 +19,7 @@ const copy = isSlovak
         <a class:list={{ active: currentPath.includes("/home-sentinel") }} href={sentinelPath[isSlovak ? "sk" : "en"]}>{copy.sentinel}</a>
         <a class:list={{ active: currentPath.includes("/hardware") }} href={isSlovak ? "/hardware/" : "/en/hardware/"}>{copy.hardware}</a>
         <a class:list={{ active: currentPath.includes("/automation") }} href={isSlovak ? "/automation/" : "/en/automation/"}>{copy.automation}</a>
+        <a class:list={{ active: currentPath.includes(isSlovak ? "/legacy-systemy" : "/legacy-systems") }} href={legacyPath[isSlovak ? "sk" : "en"]}>{copy.legacy}</a>
         <a class:list={{ active: currentPath.startsWith(isSlovak ? "/sk/blog" : "/blog") }} href={isSlovak ? "/blog/" : "/blog/"}>{copy.blog}</a>
         <a href={contactFormUrl} target="_blank" rel="noreferrer">{copy.contact}</a>
         <a class="language-link" href={isSlovak ? "/en/" : "/"}>{copy.switch}</a>

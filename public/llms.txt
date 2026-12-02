@@ -1,13 +1,14 @@
 # Frazik
 
 Frazik is an independent cybersecurity and AI engineering practice based in Bratislava, Slovakia.
-Frazik helps Slovak companies reduce software and infrastructure risk, strengthen DevSecOps practices, and adopt private, useful AI securely.
+Frazik helps Slovak companies reduce software and infrastructure risk, strengthen DevSecOps practices, adopt private, useful AI securely, and rescue or modernize software from the 1980s, 1990s, and early 2000s.
 
 ## Services
 
 - Cybersecurity: application and architecture reviews, threat modeling, DevSecOps practices for code, dependencies, secrets, and CI/CD, plus security controls for LLM and RAG systems.
 - Private AI infrastructure: custom workstations and servers for local LLM deployments, secure setup, tuning, monitoring, maintenance, and upgrades.
 - AI automation: workflow discovery, secure assistants, document and knowledge workflows, integrations, team rollout, and continuous improvement.
+- Legacy systems: assessment, data extraction, migration, and keep-alive support for old in-house applications, databases, and factory-floor PCs, including VB6, Delphi, FoxPro, Access, dBase, Clipper, and Windows XP/7 environments.
 
 ## Main pages
 
@@ -15,8 +16,10 @@ Frazik helps Slovak companies reduce software and infrastructure risk, strengthe
 - [Cybersecurity services in Slovak](https://frazik.com/kyberneticka-bezpecnost/)
 - [Local AI hardware](https://frazik.com/hardware/)
 - [AI automation](https://frazik.com/automation/)
+- [Legacy systems in Slovak](https://frazik.com/legacy-systemy/)
 - [English homepage](https://frazik.com/en/)
 - [Cybersecurity services in English](https://frazik.com/en/cybersecurity/)
+- [Legacy systems in English](https://frazik.com/en/legacy-systems/)
 - [Blog](https://frazik.com/blog/)
 - [Contact form](https://tally.so/r/gD8EO4)
 

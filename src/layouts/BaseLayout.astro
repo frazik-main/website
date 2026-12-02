@@ -8,13 +8,23 @@ interface Props {
   title?: string;
   description?: string;
   locale?: Locale;
+  alternatePath?: string;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
 const {
   title = "Frazik",
   description = "Content Knitting and Lead Alchemy",
   locale = "en",
+  alternatePath,
+  jsonLd,
 } = Astro.props;
+
+const site = Astro.site ?? new URL("https://frazik.com");
+const canonical = new URL(Astro.url.pathname, site);
+const otherLocale = locale === "sk" ? "en" : "sk";
+const alternate = alternatePath ? new URL(alternatePath, site) : undefined;
+const xDefault = locale === "sk" ? canonical : alternate;
 ---
 
 <!doctype html>
@@ -25,8 +35,18 @@ const {
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="canonical" href={Astro.url.href} />
+    <link rel="canonical" href={canonical.href} />
+    {alternate && <link rel="alternate" hreflang={otherLocale} href={alternate.href} />}
+    {alternate && <link rel="alternate" hreflang={locale} href={canonical.href} />}
+    {xDefault && <link rel="alternate" hreflang="x-default" href={xDefault.href} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Frazik" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical.href} />
+    <meta name="twitter:card" content="summary" />
     <title>{title} | Frazik</title>
+    {jsonLd && <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />}
   </head>
   <body>
     <Header locale={locale} />
