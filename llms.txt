@@ -8,7 +8,7 @@ Frazik helps Slovak companies reduce software and infrastructure risk, strengthe
 - Cybersecurity: application and architecture reviews, threat modeling, DevSecOps practices for code, dependencies, secrets, and CI/CD, plus security controls for LLM and RAG systems.
 - Private AI infrastructure: custom workstations and servers for local LLM deployments, secure setup, tuning, monitoring, maintenance, and upgrades.
 - AI automation: workflow discovery, secure assistants, document and knowledge workflows, integrations, team rollout, and continuous improvement.
-- Legacy systems: assessment, data extraction, migration, and keep-alive support for old in-house applications, databases, and factory-floor PCs, including VB6, Delphi, FoxPro, Access, dBase, Clipper, and Windows XP/7 environments.
+- Legacy systems: AI-assisted assessment, data extraction, migration, and keep-alive support for old in-house applications, databases, and factory-floor PCs, including VB6, Delphi, FoxPro, Access, dBase, Clipper, and Windows XP/7 environments. AI techniques now do archaeology that used to require a team of engineers for months, with human verification.
 
 ## Main pages
 
