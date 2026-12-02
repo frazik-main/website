@@ -85,9 +85,10 @@ export const siteCopy = {
       legacy: {
         eyebrow: "Legacy systems · software archaeology · Bratislava and Slovakia",
         title: "Old systems still run the business. Keep them alive, or move them forward.",
-        intro: "Frazik works with software from the 1980s, 1990s, and early 2000s: undocumented in-house applications, old databases, and PCs that keep production running. I assess what exists, recover the data and business rules, and either stabilize the system or migrate it to a modern stack — at a scale that makes sense for a small team.",
+        intro: "Frazik works with software from the 1980s, 1990s, and early 2000s: undocumented in-house applications, old databases, and PCs that keep production running. Using current AI techniques — where they genuinely help — I assess what exists, recover the data and business rules, and either stabilize the system or migrate it to a modern stack, at a scale that makes sense for a small team.",
         benefitsTitle: "What I can take on",
         benefits: [
+          "AI-assisted archaeology: modern AI techniques read, document, and translate legacy code and data — work that used to need a team of engineers and months of effort, now done by a small team with human verification.",
           "Assessment: an inventory of old applications, databases, dependencies, and risks — what can move and what must stay.",
           "Data extraction: dBase, Clipper, FoxPro, Paradox, Btrieve, Access, and old SQL databases into CSV, PostgreSQL, or another usable format.",
           "Migration and rewrite: VB6, Delphi, FoxPro, Access, and aging .NET or PHP applications to a modern, maintainable stack.",
@@ -212,9 +213,10 @@ export const siteCopy = {
       legacy: {
         eyebrow: "Staré systémy · softvérová archeológia · Bratislava a Slovensko",
         title: "Staré systémy, na ktorých stojí firma. Udržať v prevádzke, alebo posunúť ďalej.",
-        intro: "Frazik pracuje so softvérom z 80., 90. rokov a začiatku 2000-tych rokov: nedokumentované interné aplikácie, staré databázy a počítače, ktoré držia výrobu. Posúdim, čo existuje, získam dáta a obchodnú logiku a systém buď stabilizujem, alebo prevediem na moderný stack – v rozsahu, ktorý dáva zmysel pre malý tím.",
+        intro: "Frazik pracuje so softvérom z 80., 90. rokov a začiatku 2000-tych rokov: nedokumentované interné aplikácie, staré databázy a počítače, ktoré držia výrobu. Pomocou moderných AI techník – tam, kde naozaj pomáhajú – posúdim, čo existuje, získam dáta a obchodnú logiku a systém buď stabilizujem, alebo prevediem na moderný stack, v rozsahu, ktorý dáva zmysel pre malý tím.",
         benefitsTitle: "Čo dokážem prevziať",
         benefits: [
+          "AI asistovaná archeológia: moderné AI techniky čítajú, dokumentujú a prekladajú starý kód a dáta – prácu, na ktorú predtým bol potrebný tím ľudí a mesiace, dnes zvládne malý tím s ľudským overením.",
           "Posúdenie: inventár starých aplikácií, databáz, závislostí a rizík – čo sa dá presunúť a čo musí zostať.",
           "Extrakcia dát: dBase, Clipper, FoxPro, Paradox, Btrieve, Access a staré SQL databázy do CSV, PostgreSQL alebo iného použiteľného formátu.",
           "Migrácia a prepis: VB6, Delphi, FoxPro, Access a starnúce .NET či PHP aplikácie na moderný, udržiavateľný stack.",
