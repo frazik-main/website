@@ -1,0 +1,147 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import type { Locale } from "../content/site";
+import { contactFormUrl, getCopy, unshreddedPath } from "../content/site";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "en" } = Astro.props;
+const copy = getCopy(locale);
+const content = copy.services.unshredded;
+const otherLocale = locale === "sk" ? "en" : "sk";
+const pageUrl = new URL(unshreddedPath[locale], Astro.site ?? "https://frazik.com").href;
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: "Unshredded Paper",
+    alternateName: content.serviceAlternateName,
+    serviceType: content.serviceType,
+    description: content.intro,
+    url: pageUrl,
+    provider: {
+      "@type": "Organization",
+      name: "Frazik",
+      url: "https://frazik.com",
+    },
+    areaServed: [
+      { "@type": "Country", name: "Slovakia" },
+      { "@type": "Country", name: "Czechia" },
+    ],
+    availableLanguage: ["sk", "en"],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: content.faq.map(([question, answer]) => ({
+      "@type": "Question",
+      name: question,
+      acceptedAnswer: { "@type": "Answer", text: answer },
+    })),
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    name: content.stepsTitle,
+    step: content.steps.map(([name, text], index) => ({
+      "@type": "HowToStep",
+      position: index + 1,
+      name,
+      text,
+    })),
+  },
+];
+---
+
+<BaseLayout
+  locale={locale}
+  title={content.seoTitle}
+  description={content.intro}
+  alternatePath={unshreddedPath[otherLocale]}
+  jsonLd={jsonLd}
+>
+  <article class="service-page">
+    <header class="page-header service-hero">
+      <p class="eyebrow">{content.eyebrow}</p>
+      <h1>{content.title}</h1>
+      <p class="lead">{content.intro}</p>
+      <div class="hero-actions">
+        <a class="button" href={contactFormUrl} target="_blank" rel="noreferrer">{content.primaryCta} <span aria-hidden="true">→</span></a>
+        <a class="text-link" href="#what-to-send">{content.secondaryCta} →</a>
+      </div>
+    </header>
+
+    <section class="service-grid">
+      <div>
+        <p class="eyebrow">{content.benefitsEyebrow}</p>
+        <h2>{content.benefitsTitle}</h2>
+      </div>
+      <ul class="feature-list">
+        {content.benefits.map((benefit) => <li>{benefit}</li>)}
+      </ul>
+    </section>
+
+    <section class="process-section">
+      <div class="section-heading">
+        <p class="eyebrow">{content.stepsEyebrow}</p>
+        <h2>{content.stepsTitle}</h2>
+      </div>
+      <div class="process-grid four">
+        {content.steps.map(([title, text], index) => (
+          <div class="process-card">
+            <span>0{index + 1}</span>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="service-grid section-spaced" id="what-to-send">
+      <div>
+        <p class="eyebrow">{content.sendEyebrow}</p>
+        <h2>{content.sendTitle}</h2>
+      </div>
+      <div>
+        <p>{content.sendIntro}</p>
+        <ul class="feature-list">
+          {content.send.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section class="boundaries-section">
+      <div>
+        <p class="eyebrow">{content.honestEyebrow}</p>
+        <h2>{content.honestTitle}</h2>
+      </div>
+      <ul class="feature-list">
+        {content.honest.map((limit) => <li>{limit}</li>)}
+      </ul>
+    </section>
+
+    <section class="faq-section">
+      <div class="section-heading">
+        <p class="eyebrow">FAQ</p>
+        <h2>{content.faqTitle}</h2>
+      </div>
+      <div class="faq-grid">
+        {content.faq.map(([question, answer]) => (
+          <div class="faq-item">
+            <h3>{question}</h3>
+            <p>{answer}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="callout" id="contact">
+      <h2>{content.ctaTitle}</h2>
+      <p>{content.ctaText}</p>
+      <a class="button" href={contactFormUrl} target="_blank" rel="noreferrer">{content.cta} <span aria-hidden="true">→</span></a>
+    </section>
+  </article>
+</BaseLayout>
