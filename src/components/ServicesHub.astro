@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { scoredProfessions } from "../data/aiExposure";
 import type { Locale } from "../content/site";
 import {
   automationPath,
@@ -28,17 +29,18 @@ const services = [
 ];
 const product = copy.products.sentinel;
 const experiment = copy.services.unshredded;
+const professionCount = scoredProfessions.length;
 const game = locale === "sk"
   ? {
       number: "Kalkulačka",
       title: "Je moja práca v bezpečí? — kalkulačka pre Frazik",
-      intro: "Zistite, ako veľmi je vaša profesia vystavená umelej inteligencii. 183 povolaní, rozklad úloh a dáta z Profesia.sk.",
+      intro: `Zistite, ako veľmi je vaša profesia vystavená umelej inteligencii. ${professionCount} povolaní, rozklad úloh a dáta z Profesia.sk.`,
       cta: "Otvoriť kalkulačku",
     }
   : {
       number: "Calculator",
       title: "Je moja práca v bezpečí? — kalkulačka pre Frazik",
-      intro: "A Slovak-language calculator of AI exposure for 183 professions on the Slovak job market, with a transparent task breakdown.",
+      intro: `A Slovak-language calculator of AI exposure for ${professionCount} professions on the Slovak job market, with a transparent task breakdown.`,
       cta: "Open calculator (SK)",
     };
 ---

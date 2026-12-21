@@ -4,6 +4,9 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import PostCard from "../../components/PostCard.astro";
 import { categoryPath, collectCategories, sortPosts } from "../../lib/blog";
 import { getCopy, topicsPath } from "../../content/site";
+import { scoredProfessions } from "../../data/aiExposure";
+
+const professionCount = scoredProfessions.length;
 
 const posts = sortPosts(await getCollection("blog"));
 const categories = collectCategories(posts).sort((left, right) => right.posts.length - left.posts.length || left.name.localeCompare(right.name));
@@ -33,7 +36,7 @@ const copy = getCopy("sk");
     <div>
       <p class="eyebrow">Frazik · kalkulačka</p>
       <h2 id="ai-game-promo-heading">Je moja práca v bezpečí? Zistite, ako veľmi je vaša práca vystavená AI.</h2>
-      <p>Vyberte si zo 183 profesií slovenského trhu — miera expozície, rozklad úloh a dáta z Profesia.sk.</p>
+      <p>Vyberte si zo {professionCount} profesií slovenského trhu — miera expozície, rozklad úloh a dáta z Profesia.sk.</p>
     </div>
     <a class="button" href="/je-moja-praca-v-bezpeci/">Otvoriť kalkulačku →</a>
   </section>

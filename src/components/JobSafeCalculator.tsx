@@ -8,6 +8,8 @@ import {
 
 const FEATURED = ["predavac", "ucebnik", "programator", "zdravotna-sestra", "uctovnik"];
 
+type SortMode = "title" | "exposure-desc" | "exposure-asc";
+
 const COMPONENTS: {
   key: "textData" | "routine" | "digital" | "physical";
   label: string;
@@ -103,7 +105,7 @@ function DetailPanel({ profession }: { profession: ScoredProfession }) {
         <div>
           <span>Dopyt na Profesii</span>
           <strong>{profession.demand}</strong>
-          <small>rok 2025</small>
+          <small>orientačne</small>
         </div>
         <div>
           <span>Oblasť</span>
@@ -125,6 +127,7 @@ function DetailPanel({ profession }: { profession: ScoredProfession }) {
 export default function JobSafeCalculator() {
   const [query, setQuery] = useState("");
   const [sector, setSector] = useState("Všetky");
+  const [sort, setSort] = useState<SortMode>("title");
   const [selectedId, setSelectedId] = useState("administrativny-pracovnik");
   const detailRef = useRef<HTMLDivElement>(null);
 
@@ -139,12 +142,19 @@ export default function JobSafeCalculator() {
 
   const filtered = useMemo(() => {
     const needle = normalize(query.trim());
-    return sorted.filter((item) => {
+    const matches = sorted.filter((item) => {
       if (sector !== "Všetky" && item.sector !== sector) return false;
       if (!needle) return true;
       return normalize(`${item.title} ${item.sector}`).includes(needle);
     });
-  }, [query, sector, sorted]);
+    if (sort === "exposure-desc") {
+      return [...matches].sort((left, right) => right.exposure - left.exposure || left.title.localeCompare(right.title, "sk"));
+    }
+    if (sort === "exposure-asc") {
+      return [...matches].sort((left, right) => left.exposure - right.exposure || left.title.localeCompare(right.title, "sk"));
+    }
+    return matches;
+  }, [query, sector, sort, sorted]);
 
   const selected = filtered.find((item) => item.id === selectedId) ?? filtered[0] ?? null;
 
@@ -211,8 +221,16 @@ export default function JobSafeCalculator() {
                   ))}
                 </select>
               </label>
-              <span className="js-count">{filtered.length} z {sorted.length}</span>
+              <label className="js-select-wrap">
+                <span className="sr-only">Zoradenie</span>
+                <select value={sort} onChange={(event) => setSort(event.target.value as SortMode)}>
+                  <option value="title">Názov (A–Z)</option>
+                  <option value="exposure-desc">Expozícia: od najvyššej</option>
+                  <option value="exposure-asc">Expozícia: od najnižšej</option>
+                </select>
+              </label>
             </div>
+            <p className="js-count-row">{filtered.length} z {sorted.length} profesií</p>
           </div>
 
           <div className="js-list" role="listbox" aria-label="Profesie">
