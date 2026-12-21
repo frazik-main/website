@@ -15,10 +15,10 @@ const COMPONENTS: {
   color: string;
   note?: string;
 }[] = [
-  { key: "textData", label: "Práca s textom a dátami", weight: exposureWeights.textData, color: "#d0a85c" },
-  { key: "routine", label: "Rutinnosť a opakovateľnosť", weight: exposureWeights.routine, color: "#c98662" },
-  { key: "digital", label: "Digitálny výstup", weight: exposureWeights.digital, color: "#9a8ab8" },
-  { key: "physical", label: "Fyzická prítomnosť", weight: exposureWeights.physical, color: "#7f9f92", note: "znižuje expozíciu" },
+  { key: "textData", label: "Práca s textom a dátami", weight: exposureWeights.textData, color: "#1f5e52" },
+  { key: "routine", label: "Rutinnosť a opakovateľnosť", weight: exposureWeights.routine, color: "#4d7a70" },
+  { key: "digital", label: "Digitálny výstup", weight: exposureWeights.digital, color: "#6b7f95" },
+  { key: "physical", label: "Fyzická prítomnosť", weight: exposureWeights.physical, color: "#9aa8a2", note: "znižuje expozíciu" },
 ];
 
 function normalize(value: string) {

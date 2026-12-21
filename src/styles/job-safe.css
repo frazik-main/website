@@ -1,33 +1,56 @@
 /* Je moja práca v bezpečí? — kalkulačka pre Frazik
-   Editorial layout: teplý papier, ink panel, tlmené dáta, žiadne efekty navyše. */
+   Interná dátová pomôcka: neutrálna paleta, rovnaký sans ako Frazik, žiadne efekty. */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
 
 .page-job-safe {
-  --js-paper: #f5f1e8;
-  --js-surface: #fcfaf5;
-  --js-ink: #1c1a17;
-  --js-ink-soft: #35312b;
-  --js-text: #211d19;
-  --js-muted: #6f675d;
-  --js-line: rgba(28, 26, 23, 0.13);
-  --js-line-soft: rgba(28, 26, 23, 0.08);
-  --js-accent: #b509ac;
-  --js-cream: #f3eee4;
-  --js-cream-dim: rgba(243, 238, 228, 0.58);
-  --js-cream-line: rgba(243, 238, 228, 0.14);
+  --js-paper: #f4f4f1;
+  --js-surface: #ffffff;
+  --js-ink: #17191a;
+  --js-text: #1d1f20;
+  --js-muted: #656a69;
+  --js-faint: #8f9493;
+  --js-line: rgba(23, 25, 26, 0.12);
+  --js-line-soft: rgba(23, 25, 26, 0.07);
+  --js-fill: #eef3f1;
+  --js-accent: #1f5e52;
+  --js-accent-dark: #16443c;
+  --js-track: #e8e8e3;
   background: var(--js-paper);
+  color: var(--js-text);
 }
 
 .page-job-safe .navbar {
-  background: color-mix(in srgb, var(--js-paper) 92%, transparent);
+  background: color-mix(in srgb, var(--js-paper) 94%, transparent);
+}
+
+.page-job-safe .nav-links a.nav-game,
+.page-job-safe .nav-links a.nav-game.active {
+  color: var(--js-accent);
+}
+
+.page-job-safe .nav-links a.nav-game:hover {
+  color: var(--js-accent-dark);
 }
 
 .page-job-safe main.container {
-  padding-block: 3.25rem 4.5rem;
+  padding-block: 3rem 4.5rem;
 }
 
 .js-page {
   max-width: 1080px;
   margin-inline: auto;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
 .js-page h1,
@@ -47,49 +70,52 @@
 .js-hero-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem 1.4rem;
-  margin-bottom: 2rem;
+  gap: 0.35rem 1.5rem;
+  margin-bottom: 1.9rem;
   color: var(--js-muted);
   font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.13em;
+  font-weight: 500;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .js-hero-meta span:first-child {
   color: var(--js-text);
+  font-weight: 600;
 }
 
 .js-hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
   gap: clamp(1.5rem, 4vw, 4rem);
   align-items: end;
 }
 
 .js-hero h1 {
   margin: 0;
-  font-family: Georgia, "Times New Roman", "Iowan Old Style", serif;
-  font-size: clamp(2.6rem, 6vw, 4.5rem);
-  font-weight: 400;
-  line-height: 1.02;
-  letter-spacing: -0.03em;
-  color: var(--js-text);
+  font-family: inherit;
+  font-size: clamp(2.6rem, 5.8vw, 4.4rem);
+  font-weight: 300;
+  line-height: 1.03;
+  letter-spacing: -0.045em;
+  color: var(--js-ink);
 }
 
 .js-hero h1 em {
-  font-style: italic;
+  font-style: normal;
+  font-weight: 500;
   color: var(--js-accent);
 }
 
 .js-hero-side {
-  padding-bottom: 0.35rem;
+  padding-bottom: 0.3rem;
 }
 
 .js-hero-lead {
-  margin: 0 0 0.85rem;
+  margin: 0 0 0.8rem;
   color: var(--js-text);
-  font-size: clamp(1.1rem, 1.7vw, 1.28rem);
+  font-size: clamp(1.05rem, 1.6vw, 1.22rem);
+  font-weight: 400;
   line-height: 1.45;
   letter-spacing: -0.01em;
 }
@@ -97,14 +123,14 @@
 .js-hero-text {
   margin: 0;
   color: var(--js-muted);
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   line-height: 1.65;
 }
 
 /* Calculator ------------------------------------------------------------- */
 
 .js-calculator {
-  margin-top: 1.6rem;
+  margin-top: 1.5rem;
 }
 
 .js-featured {
@@ -112,21 +138,21 @@
   align-items: baseline;
   flex-wrap: wrap;
   gap: 0.4rem 1.1rem;
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.1rem;
 }
 
 .js-featured-label {
   color: var(--js-muted);
   font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
 }
 
 .js-featured-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 1.1rem;
+  gap: 0.25rem 1.05rem;
 }
 
 .js-featured-btn {
@@ -136,21 +162,21 @@
   border: 0;
   border-bottom: 1px solid transparent;
   font: inherit;
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   cursor: pointer;
   transition: color 0.15s ease, border-color 0.15s ease;
 }
 
 .js-featured-btn:hover,
 .js-featured-btn.is-active {
-  color: var(--js-text);
+  color: var(--js-accent);
   border-bottom-color: var(--js-accent);
 }
 
 .js-workspace {
   display: grid;
-  grid-template-columns: 336px minmax(0, 1fr);
-  gap: 1.5rem;
+  grid-template-columns: 330px minmax(0, 1fr);
+  gap: 1.25rem;
   align-items: start;
 }
 
@@ -162,11 +188,11 @@
   overflow: hidden;
   background: var(--js-surface);
   border: 1px solid var(--js-line);
-  border-radius: 12px;
+  border-radius: 10px;
 }
 
 .js-index-head {
-  padding: 1rem 1rem 0.85rem;
+  padding: 0.95rem 0.95rem 0.8rem;
   border-bottom: 1px solid var(--js-line);
 }
 
@@ -178,34 +204,35 @@
 .js-search svg {
   position: absolute;
   top: 50%;
-  left: 0.85rem;
-  width: 17px;
-  height: 17px;
-  color: var(--js-muted);
+  left: 0.8rem;
+  width: 16px;
+  height: 16px;
+  color: var(--js-faint);
   transform: translateY(-50%);
   pointer-events: none;
 }
 
 .js-search input {
   width: 100%;
-  padding: 0.68rem 0.85rem 0.68rem 2.35rem;
+  padding: 0.62rem 0.8rem 0.62rem 2.25rem;
   color: var(--js-text);
-  background: transparent;
+  background: #fbfbf9;
   border: 1px solid var(--js-line);
-  border-radius: 8px;
+  border-radius: 7px;
   font: inherit;
-  font-size: 0.9rem;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  font-size: 0.88rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
 }
 
 .js-search input::placeholder {
-  color: #8e857a;
+  color: var(--js-faint);
 }
 
 .js-search input:focus {
+  background: #fff;
   border-color: var(--js-accent);
   outline: none;
-  box-shadow: 0 0 0 3px rgba(181, 9, 172, 0.1);
+  box-shadow: 0 0 0 3px rgba(31, 94, 82, 0.11);
 }
 
 .js-filter-row {
@@ -213,7 +240,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  margin-top: 0.7rem;
+  margin-top: 0.65rem;
 }
 
 .js-select-wrap {
@@ -224,18 +251,18 @@
 
 .js-select-wrap select {
   width: 100%;
-  padding: 0.38rem 1.7rem 0.38rem 0.65rem;
+  padding: 0.36rem 1.65rem 0.36rem 0.6rem;
   color: var(--js-text);
-  background: transparent;
+  background-color: #fbfbf9;
   border: 1px solid var(--js-line);
-  border-radius: 7px;
+  border-radius: 6px;
   font: inherit;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   cursor: pointer;
   appearance: none;
   -webkit-appearance: none;
   background-image: linear-gradient(45deg, transparent 50%, var(--js-muted) 50%), linear-gradient(135deg, var(--js-muted) 50%, transparent 50%);
-  background-position: right 0.85rem center, right 0.58rem center;
+  background-position: right 0.8rem center, right 0.55rem center;
   background-size: 5px 5px, 5px 5px;
   background-repeat: no-repeat;
 }
@@ -248,16 +275,16 @@
 .js-count {
   flex-shrink: 0;
   color: var(--js-muted);
-  font-size: 0.74rem;
+  font-size: 0.73rem;
   font-variant-numeric: tabular-nums;
 }
 
 .js-list {
-  max-height: 640px;
+  max-height: 620px;
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
-  scrollbar-color: rgba(28, 26, 23, 0.22) transparent;
+  scrollbar-color: rgba(23, 25, 26, 0.2) transparent;
 }
 
 .js-list::-webkit-scrollbar {
@@ -265,7 +292,7 @@
 }
 
 .js-list::-webkit-scrollbar-thumb {
-  background: rgba(28, 26, 23, 0.18);
+  background: rgba(23, 25, 26, 0.16);
   border: 2px solid var(--js-surface);
   border-radius: 99px;
 }
@@ -276,7 +303,7 @@
   justify-content: space-between;
   gap: 0.75rem;
   width: 100%;
-  padding: 0.62rem 0.9rem 0.62rem 1rem;
+  padding: 0.6rem 0.85rem 0.6rem 0.95rem;
   color: var(--js-text);
   background: transparent;
   border: 0;
@@ -293,11 +320,11 @@
 }
 
 .js-row:hover {
-  background: rgba(28, 26, 23, 0.035);
+  background: #fafaf8;
 }
 
 .js-row.is-active {
-  background: #f0eadf;
+  background: var(--js-fill);
   border-left-color: var(--js-accent);
 }
 
@@ -305,14 +332,14 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
-  gap: 0.12rem;
+  gap: 0.1rem;
 }
 
 .js-row-main strong {
   overflow: hidden;
-  font-size: 0.86rem;
+  font-size: 0.85rem;
   font-weight: 500;
-  line-height: 1.3;
+  line-height: 1.32;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -320,7 +347,7 @@
 .js-row-main small {
   overflow: hidden;
   color: var(--js-muted);
-  font-size: 0.7rem;
+  font-size: 0.69rem;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -328,10 +355,10 @@
 .js-row-score {
   display: inline-flex;
   align-items: center;
-  gap: 0.38rem;
+  gap: 0.36rem;
   flex-shrink: 0;
   color: var(--js-muted);
-  font-size: 0.76rem;
+  font-size: 0.75rem;
   font-variant-numeric: tabular-nums;
 }
 
@@ -348,120 +375,121 @@
 
 .js-empty {
   margin: 0;
-  padding: 1.5rem 1.1rem;
+  padding: 1.4rem 1rem;
   color: var(--js-muted);
-  font-size: 0.86rem;
+  font-size: 0.85rem;
   line-height: 1.6;
 }
 
 /* Detail (right) --------------------------------------------------------- */
 
 .js-detail {
-  --band: #d2647f;
+  --band: #a63d5b;
   position: relative;
-  padding: clamp(1.5rem, 3.2vw, 2.6rem);
-  color: var(--js-cream);
-  background: var(--js-ink);
-  border-radius: 12px;
+  padding: clamp(1.5rem, 3vw, 2.4rem);
+  color: var(--js-text);
+  background: var(--js-surface);
+  border: 1px solid var(--js-line);
+  border-radius: 10px;
   scroll-margin-top: 76px;
-  animation: js-enter 0.28s ease both;
+  animation: js-enter 0.24s ease both;
 }
 
 @keyframes js-enter {
-  from { opacity: 0.4; transform: translateY(4px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0.5; }
+  to { opacity: 1; }
 }
 
 .js-detail-head {
-  padding-bottom: 1.5rem;
-  border-bottom: 1px solid var(--js-cream-line);
+  padding-bottom: 1.4rem;
+  border-bottom: 1px solid var(--js-line);
 }
 
 .js-detail-sector {
-  margin: 0 0 0.65rem;
-  color: var(--js-cream-dim);
-  font-size: 0.7rem;
+  margin: 0 0 0.55rem;
+  color: var(--js-muted);
+  font-size: 0.69rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.11em;
   text-transform: uppercase;
 }
 
 .js-detail h2 {
   margin: 0;
   max-width: 620px;
-  font-family: Georgia, "Times New Roman", "Iowan Old Style", serif;
-  font-size: clamp(1.9rem, 3.6vw, 2.9rem);
+  font-family: inherit;
+  font-size: clamp(1.7rem, 3.2vw, 2.5rem);
   font-weight: 400;
-  line-height: 1.08;
-  letter-spacing: -0.025em;
-  color: #fbf8f1;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  color: var(--js-ink);
 }
 
 .js-score {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
-  gap: clamp(1.5rem, 3.5vw, 3rem);
+  gap: clamp(1.5rem, 3.5vw, 2.75rem);
   align-items: end;
-  padding: 1.75rem 0;
-  border-bottom: 1px solid var(--js-cream-line);
+  padding: 1.6rem 0;
+  border-bottom: 1px solid var(--js-line);
 }
 
 .js-score-number {
   display: flex;
   align-items: baseline;
-  gap: 0.45rem;
+  gap: 0.4rem;
   white-space: nowrap;
 }
 
 .js-score-number span {
-  font-family: Georgia, "Times New Roman", "Iowan Old Style", serif;
-  font-size: clamp(4.4rem, 8.5vw, 6.6rem);
-  font-weight: 400;
-  line-height: 0.82;
-  letter-spacing: -0.05em;
-  color: #fbf8f1;
+  font-family: inherit;
+  font-size: clamp(4rem, 7.8vw, 5.8rem);
+  font-weight: 300;
+  line-height: 0.84;
+  letter-spacing: -0.055em;
+  color: var(--js-ink);
   font-variant-numeric: tabular-nums;
 }
 
 .js-score-number small {
-  color: var(--js-cream-dim);
-  font-size: 0.9rem;
-  letter-spacing: 0.01em;
+  color: var(--js-muted);
+  font-size: 0.85rem;
+  letter-spacing: 0;
 }
 
 .js-score-note {
   min-width: 0;
-  padding-bottom: 0.15rem;
+  padding-bottom: 0.1rem;
 }
 
 .js-score-band {
-  margin: 0 0 0.9rem;
+  margin: 0 0 0.8rem;
   color: var(--band);
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   font-weight: 600;
-  letter-spacing: 0.01em;
+  letter-spacing: -0.005em;
 }
 
 .js-scale {
-  margin-bottom: 0.9rem;
+  margin-bottom: 0.8rem;
 }
 
 .js-scale-track {
   position: relative;
   height: 4px;
-  background: linear-gradient(90deg, #6f9d91 0%, #8fa476 25%, #cfa84f 48%, #d98b57 70%, #d2647f 100%);
+  background: linear-gradient(90deg, #3f7267 0%, #557245 25%, #94741f 48%, #b85c33 70%, #a63d5b 100%);
   border-radius: 99px;
 }
 
 .js-scale-marker {
   position: absolute;
   top: 50%;
-  width: 13px;
-  height: 13px;
-  background: var(--js-cream);
-  border: 3px solid var(--js-ink);
+  width: 12px;
+  height: 12px;
+  background: var(--js-ink);
+  border: 2px solid #fff;
   border-radius: 50%;
-  box-shadow: 0 0 0 1px rgba(243, 238, 228, 0.6);
+  box-shadow: 0 0 0 1px rgba(23, 25, 26, 0.25);
   transform: translate(-50%, -50%);
   transition: left 0.3s ease;
 }
@@ -469,44 +497,44 @@
 .js-scale-ticks {
   display: flex;
   justify-content: space-between;
-  margin-top: 0.45rem;
-  color: rgba(243, 238, 228, 0.42);
-  font-size: 0.66rem;
+  margin-top: 0.42rem;
+  color: var(--js-faint);
+  font-size: 0.65rem;
   font-variant-numeric: tabular-nums;
 }
 
 .js-band-blurb {
   margin: 0;
-  color: var(--js-cream-dim);
+  color: var(--js-muted);
   font-size: 0.86rem;
   line-height: 1.6;
 }
 
 .js-detail-section {
-  padding: 1.6rem 0;
-  border-bottom: 1px solid var(--js-cream-line);
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--js-line);
 }
 
 .js-detail-section h3 {
-  margin: 0 0 0.65rem;
-  color: var(--js-cream-dim);
-  font-size: 0.7rem;
+  margin: 0 0 0.6rem;
+  color: var(--js-muted);
+  font-size: 0.69rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
 .js-why {
   max-width: 620px;
-  margin: 0 0 1.35rem;
-  color: #e9e3d8;
-  font-size: 0.98rem;
+  margin: 0 0 1.25rem;
+  color: var(--js-text);
+  font-size: 0.96rem;
   line-height: 1.65;
 }
 
 .js-bars {
   display: grid;
-  gap: 0.85rem;
+  gap: 0.8rem;
 }
 
 .js-bar-head {
@@ -514,29 +542,29 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 1rem;
-  margin-bottom: 0.35rem;
-  color: #e9e3d8;
+  margin-bottom: 0.32rem;
+  color: var(--js-text);
   font-size: 0.82rem;
 }
 
 .js-bar-head em {
   margin-left: 0.45rem;
-  color: rgba(243, 238, 228, 0.42);
+  color: var(--js-faint);
   font-style: normal;
-  font-size: 0.7rem;
+  font-size: 0.69rem;
 }
 
 .js-bar-head strong {
-  color: #fbf8f1;
+  color: var(--js-ink);
   font-size: 0.82rem;
-  font-weight: 500;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 
 .js-bar {
   height: 4px;
   overflow: hidden;
-  background: rgba(243, 238, 228, 0.11);
+  background: var(--js-track);
   border-radius: 99px;
 }
 
@@ -547,8 +575,8 @@
 }
 
 .js-formula {
-  margin: 1.15rem 0 0;
-  color: rgba(243, 238, 228, 0.42);
+  margin: 1.05rem 0 0;
+  color: var(--js-faint);
   font-size: 0.72rem;
   line-height: 1.55;
   font-variant-numeric: tabular-nums;
@@ -563,69 +591,70 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
-  padding: 1.5rem 0 0;
+  padding: 1.45rem 0 0;
 }
 
 .js-market span {
   display: block;
-  margin-bottom: 0.4rem;
-  color: rgba(243, 238, 228, 0.46);
+  margin-bottom: 0.35rem;
+  color: var(--js-muted);
   font-size: 0.66rem;
   font-weight: 600;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .js-market strong {
   display: block;
-  color: #fbf8f1;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 1.35rem;
-  font-weight: 400;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
+  color: var(--js-ink);
+  font-family: inherit;
+  font-size: 1.15rem;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
 }
 
 .js-market small {
   display: block;
-  margin-top: 0.25rem;
-  color: rgba(243, 238, 228, 0.42);
-  font-size: 0.7rem;
+  margin-top: 0.2rem;
+  color: var(--js-faint);
+  font-size: 0.69rem;
 }
 
 .js-market-note {
-  margin: 1rem 0 0;
-  color: var(--js-cream-dim);
-  font-size: 0.78rem;
+  margin: 0.9rem 0 0;
+  color: var(--js-muted);
+  font-size: 0.77rem;
   line-height: 1.55;
 }
 
 .js-detail-foot {
-  margin: 1.5rem 0 0;
-  padding-top: 1.1rem;
-  color: rgba(243, 238, 228, 0.48);
-  border-top: 1px solid var(--js-cream-line);
+  margin: 1.4rem 0 0;
+  padding-top: 1rem;
+  color: var(--js-faint);
+  border-top: 1px solid var(--js-line);
   font-size: 0.76rem;
   line-height: 1.6;
 }
 
 .js-detail-foot a {
-  color: var(--js-cream);
+  color: var(--js-accent);
   text-decoration: underline;
   text-underline-offset: 2px;
 }
 
 .js-detail-empty p:last-child {
-  color: var(--js-cream-dim);
-  font-size: 0.92rem;
+  color: var(--js-muted);
+  font-size: 0.9rem;
   line-height: 1.65;
 }
 
 /* Methodology ------------------------------------------------------------ */
 
 .js-method {
-  margin-top: 5rem;
-  padding-top: 3rem;
+  margin-top: 4.5rem;
+  padding-top: 2.8rem;
   border-top: 1px solid var(--js-line);
 }
 
@@ -642,41 +671,40 @@
 }
 
 .js-kicker {
-  margin: 0 0 0.8rem;
+  margin: 0 0 0.75rem;
   color: var(--js-muted);
-  font-size: 0.72rem;
+  font-size: 0.71rem;
   font-weight: 600;
-  letter-spacing: 0.13em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
 .js-method h2 {
-  margin: 0 0 1rem;
-  font-family: Georgia, "Times New Roman", "Iowan Old Style", serif;
-  font-size: clamp(2rem, 3.8vw, 2.9rem);
-  font-weight: 400;
+  margin: 0 0 0.9rem;
+  font-family: inherit;
+  font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+  font-weight: 300;
   line-height: 1.08;
-  letter-spacing: -0.025em;
-  color: var(--js-text);
+  letter-spacing: -0.035em;
+  color: var(--js-ink);
 }
 
 .js-method-intro p:not(.js-kicker) {
   margin: 0;
   color: var(--js-muted);
-  font-size: 0.94rem;
+  font-size: 0.93rem;
   line-height: 1.7;
 }
 
 .js-method-body {
   display: grid;
-  gap: 0;
 }
 
 .js-method-item {
   display: grid;
-  grid-template-columns: 2.2rem minmax(0, 1fr);
-  gap: 0 0.75rem;
-  padding: 1.35rem 0;
+  grid-template-columns: 2.1rem minmax(0, 1fr);
+  gap: 0 0.7rem;
+  padding: 1.3rem 0;
   border-top: 1px solid var(--js-line);
 }
 
@@ -687,36 +715,38 @@
 
 .js-method-item > span {
   color: var(--js-accent);
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 0.95rem;
-  font-style: italic;
-  line-height: 1.6;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.7;
+  font-variant-numeric: tabular-nums;
 }
 
 .js-method-item h3 {
-  margin: 0 0 0.35rem;
-  color: var(--js-text);
-  font-size: 1.02rem;
+  margin: 0 0 0.3rem;
+  color: var(--js-ink);
+  font-size: 0.98rem;
   font-weight: 600;
   line-height: 1.35;
+  letter-spacing: -0.01em;
 }
 
 .js-method-item p {
   margin: 0;
   color: var(--js-muted);
-  font-size: 0.88rem;
+  font-size: 0.87rem;
   line-height: 1.65;
 }
 
 .js-model {
-  margin: 0.85rem 0 0;
-  padding: 0.85rem 1rem;
-  color: var(--js-ink-soft);
+  margin: 0.8rem 0 0;
+  padding: 0.8rem 0.95rem;
+  color: var(--js-text);
   background: var(--js-surface);
   border: 1px solid var(--js-line);
-  border-radius: 8px;
+  border-radius: 7px;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   line-height: 1.7;
 }
 
@@ -737,16 +767,20 @@
 }
 
 .js-sources li::before {
-  content: "—";
+  content: "";
   position: absolute;
+  top: 0.65rem;
   left: 0;
-  color: rgba(28, 26, 23, 0.35);
+  width: 5px;
+  height: 5px;
+  background: var(--js-faint);
+  border-radius: 50%;
 }
 
 .js-sources a {
-  color: var(--js-text);
+  color: var(--js-accent);
   text-decoration: underline;
-  text-decoration-color: var(--js-line);
+  text-decoration-color: rgba(31, 94, 82, 0.35);
   text-underline-offset: 2px;
 }
 
@@ -755,11 +789,11 @@
 }
 
 .js-disclaimer {
-  margin: 2.5rem 0 0;
-  padding-top: 1.35rem;
+  margin: 2.3rem 0 0;
+  padding-top: 1.25rem;
   color: var(--js-muted);
   border-top: 1px solid var(--js-line);
-  font-size: 0.8rem;
+  font-size: 0.79rem;
   line-height: 1.7;
 }
 
@@ -776,19 +810,20 @@
   justify-content: space-between;
   gap: 2rem;
   flex-wrap: wrap;
-  margin-top: 3.5rem;
-  padding: 1.6rem 0;
+  margin-top: 3.2rem;
+  padding: 1.5rem 0;
   border-top: 1px solid var(--js-line);
   border-bottom: 1px solid var(--js-line);
 }
 
 .js-cta h2 {
   margin: 0 0 0.35rem;
-  font-family: Georgia, "Times New Roman", "Iowan Old Style", serif;
-  font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+  font-family: inherit;
+  font-size: clamp(1.3rem, 2.2vw, 1.65rem);
   font-weight: 400;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  color: var(--js-ink);
 }
 
 .js-cta p {
@@ -803,18 +838,18 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem 1.25rem;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
 }
 
 .js-cta-links a {
-  color: var(--js-text);
-  border-bottom: 1px solid var(--js-line);
-  text-decoration: none;
+  color: var(--js-accent);
+  text-decoration: underline;
+  text-decoration-color: rgba(31, 94, 82, 0.35);
+  text-underline-offset: 3px;
 }
 
 .js-cta-links a:hover {
-  color: var(--js-accent);
-  border-bottom-color: var(--js-accent);
+  text-decoration-color: var(--js-accent);
 }
 
 /* Responsive ------------------------------------------------------------- */
@@ -822,7 +857,7 @@
 @media (max-width: 900px) {
   .js-hero-grid {
     grid-template-columns: 1fr;
-    gap: 1.25rem;
+    gap: 1.2rem;
   }
 
   .js-workspace {
@@ -835,7 +870,7 @@
 
   .js-method-grid {
     grid-template-columns: 1fr;
-    gap: 2rem;
+    gap: 1.8rem;
   }
 
   .js-method-intro {
@@ -854,25 +889,25 @@
 
   .js-score {
     grid-template-columns: 1fr;
-    gap: 1.25rem;
+    gap: 1.15rem;
   }
 
   .js-score-number span {
-    font-size: 4rem;
+    font-size: 3.8rem;
   }
 
   .js-market {
     grid-template-columns: 1fr;
-    gap: 0.85rem;
+    gap: 0.8rem;
   }
 
   .js-bar-head em {
     display: block;
-    margin: 0.15rem 0 0;
+    margin: 0.12rem 0 0;
   }
 
   .js-list {
-    max-height: 280px;
+    max-height: 270px;
   }
 }
 
