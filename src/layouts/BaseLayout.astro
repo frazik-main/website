@@ -21,6 +21,7 @@ interface Props {
   description?: string;
   locale?: Locale;
   alternatePath?: string;
+  alternatePaths?: Partial<Record<Locale, string>>;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   noindex?: boolean;
   wide?: boolean;
@@ -32,6 +33,7 @@ const {
   description = "Content Knitting and Lead Alchemy",
   locale = "sk",
   alternatePath,
+  alternatePaths,
   jsonLd,
   noindex = false,
   wide = false,
@@ -56,9 +58,11 @@ const localizedRoutes: { sk: string; en: string; sr: string }[] = [
 const currentRoute = localizedRoutes.find((route) => route[locale] === Astro.url.pathname);
 const alternates: Partial<Record<Locale, string>> = currentRoute
   ? { ...currentRoute }
-  : alternatePath
-    ? { [locale]: Astro.url.pathname, [locale === "sk" ? "en" : "sk"]: alternatePath }
-    : {};
+  : alternatePaths
+    ? { ...alternatePaths }
+    : alternatePath
+      ? { [locale]: Astro.url.pathname, [locale === "sk" ? "en" : "sk"]: alternatePath }
+      : {};
 const htmlLang = locale === "sr" ? "sr-Latn" : locale;
 const xDefault = alternates.sk ? new URL(alternates.sk, site) : locale === "sk" ? canonical : undefined;
 ---

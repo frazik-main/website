@@ -1,0 +1,14 @@
+---
+import JobSafePage from "../../../components/JobSafePage.astro";
+import { scoredProfessions, professionSlug } from "../../../data/aiExposure";
+
+export async function getStaticPaths() {
+  return scoredProfessions.map((profession) => ({
+    params: { profession: professionSlug(profession.id) },
+    props: { professionId: profession.id },
+  }));
+}
+
+const { professionId } = Astro.props;
+---
+<JobSafePage locale="en" professionId={professionId} />

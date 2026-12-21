@@ -1,7 +1,8 @@
 import { useMemo, useRef, useState, type CSSProperties } from "react";
 import type { Locale } from "../content/site";
+import { calculatorPath } from "../content/site";
 import { getCalculatorCopy } from "../content/calculatorCopy";
-import { bandFor, exposureWeights, type ScoredProfession } from "../data/aiExposure";
+import { bandFor, exposureWeights, professionSlug, type ScoredProfession } from "../data/aiExposure";
 import { getProfessions } from "../data/localizeProfessions";
 
 const FEATURED = ["predavac", "ucebnik", "programator", "zdravotna-sestra", "uctovnik"];
@@ -39,6 +40,12 @@ interface DetailProps {
   locale: Locale;
 }
 
+function professionUrl(locale: Locale, id: string) {
+  const path = `${calculatorPath[locale]}${professionSlug(id)}/`;
+  if (typeof window === "undefined") return path;
+  return `${window.location.origin}${path}`;
+}
+
 function DetailPanel({ profession, locale }: DetailProps) {
   const copy = getCalculatorCopy(locale);
   const ui = copy.ui;
@@ -46,11 +53,28 @@ function DetailPanel({ profession, locale }: DetailProps) {
   const bandCopy = copy.bands[band.key];
   const demandKey = profession.demand as keyof typeof ui.demandLabels;
   const demandLabel = ui.demandLabels[demandKey] ?? profession.demand;
+  const [copied, setCopied] = useState(false);
+
+  async function copyLink() {
+    const url = professionUrl(locale, profession.id);
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2400);
+    } catch {
+      window.prompt(ui.copyLink, url);
+    }
+  }
 
   return (
     <article className="js-detail" style={{ "--band": band.color } as CSSProperties} aria-live="polite">
       <div className="js-detail-head">
-        <p className="js-detail-sector">{profession.sector}</p>
+        <div className="js-detail-top">
+          <p className="js-detail-sector">{profession.sector}</p>
+          <button type="button" className="js-copy-btn" onClick={copyLink}>
+            {copied ? ui.copiedLink : ui.copyLink}
+          </button>
+        </div>
         <h2>{profession.title}</h2>
       </div>
 
@@ -137,13 +161,13 @@ function DetailPanel({ profession, locale }: DetailProps) {
   );
 }
 
-export default function JobSafeCalculator({ locale = "sk" }: { locale?: Locale }) {
+export default function JobSafeCalculator({ locale = "sk", initialProfession }: { locale?: Locale; initialProfession?: string }) {
   const copy = getCalculatorCopy(locale);
   const ui = copy.ui;
   const [query, setQuery] = useState("");
   const [sector, setSector] = useState("all");
   const [sort, setSort] = useState<SortMode>("title");
-  const [selectedId, setSelectedId] = useState("administrativny-pracovnik");
+  const [selectedId, setSelectedId] = useState(initialProfession ?? "administrativny-pracovnik");
   const detailRef = useRef<HTMLDivElement>(null);
   const compareLocale = locale === "sr" ? "sr" : locale === "sk" ? "sk" : "en";
 
@@ -176,10 +200,16 @@ export default function JobSafeCalculator({ locale = "sk" }: { locale?: Locale }
 
   function selectProfession(id: string) {
     setSelectedId(id);
-    if (typeof window !== "undefined" && window.matchMedia("(max-width: 900px)").matches) {
-      window.setTimeout(() => {
-        detailRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-      }, 40);
+    if (typeof window !== "undefined") {
+      const nextPath = `${calculatorPath[locale]}${professionSlug(id)}/`;
+      if (window.location.pathname !== nextPath) {
+        window.history.replaceState({}, "", nextPath);
+      }
+      if (window.matchMedia("(max-width: 900px)").matches) {
+        window.setTimeout(() => {
+          detailRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 40);
+      }
     }
   }
 
@@ -284,6 +314,7 @@ export default function JobSafeCalculator({ locale = "sk" }: { locale?: Locale }
         <div className="js-detail-wrap" ref={detailRef}>
           {selected ? (
             <DetailPanel key={selected.id} profession={selected} locale={locale} />
+
           ) : (
             <div className="js-detail js-detail-empty">
               <p className="js-detail-sector">{ui.resultSector}</p>

@@ -5,22 +5,41 @@ import JobSafeCalculator from "./JobSafeCalculator";
 import type { Locale } from "../content/site";
 import { calculatorPath, contactFormUrl, securityPath, servicesPath } from "../content/site";
 import { getCalculatorCopy } from "../content/calculatorCopy";
+import { professionSlug } from "../data/aiExposure";
 import { getProfessions } from "../data/localizeProfessions";
 
 interface Props {
   locale?: Locale;
+  professionId?: string;
 }
 
-const { locale = "sk" } = Astro.props;
+const { locale = "sk", professionId } = Astro.props;
 const copy = getCalculatorCopy(locale);
-const professionCount = getProfessions(locale).length;
-const pageUrl = new URL(calculatorPath[locale], Astro.site ?? "https://frazik.com").href;
+const professions = getProfessions(locale);
+const professionCount = professions.length;
+const selectedProfession = professionId ? professions.find((item) => item.id === professionId) : undefined;
+const slug = professionId ? professionSlug(professionId) : "";
+const pagePath = professionId ? `${calculatorPath[locale]}${slug}/` : calculatorPath[locale];
+const pageUrl = new URL(pagePath, Astro.site ?? "https://frazik.com").href;
+const effectiveTitle = selectedProfession
+  ? copy.seoProfessionTitle(selectedProfession.title, selectedProfession.exposure)
+  : copy.seoTitle;
+const effectiveDescription = selectedProfession
+  ? copy.seoProfessionDescription(selectedProfession.title, selectedProfession.why)
+  : copy.seoDescription(professionCount);
+const alternatePaths = professionId
+  ? {
+      sk: `/ai-calculator/${slug}/`,
+      en: `/en/ai-calculator/${slug}/`,
+      sr: `/sr/ai-calculator/${slug}/`,
+    }
+  : undefined;
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  name: copy.appName,
-  description: copy.appDescription,
+  name: effectiveTitle,
+  description: effectiveDescription,
   url: pageUrl,
   applicationCategory: "ReferenceApplication",
   operatingSystem: "Web",
@@ -34,8 +53,9 @@ const jsonLd = {
 <BaseLayout
   locale={locale}
   bodyClass="page-job-safe"
-  title={copy.seoTitle}
-  description={copy.seoDescription(professionCount)}
+  title={effectiveTitle}
+  description={effectiveDescription}
+  alternatePaths={alternatePaths}
   jsonLd={jsonLd}
   wide
 >
@@ -54,7 +74,7 @@ const jsonLd = {
       </div>
     </header>
 
-    <JobSafeCalculator locale={locale} client:load />
+    <JobSafeCalculator locale={locale} initialProfession={professionId} client:load />
 
     <section class="js-method" id="metodika" aria-labelledby="metodika-heading">
       <div class="js-method-grid">

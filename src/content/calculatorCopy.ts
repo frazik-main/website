@@ -7,6 +7,8 @@ export const calculatorCopy = {
     seoTitle: "Je moja práca v bezpečí? — kalkulačka pre Frazik",
     seoDescription: (count: number) =>
       `Zistite, ako veľmi je vaša profesia vystavená umelej inteligencii. ${count} profesií slovenského trhu, rozklad úloh a dáta z Profesia.sk.`,
+    seoProfessionTitle: (title: string, exposure: number) => `${title} a AI: expozícia ${exposure}/100 — kalkulačka pre Frazik`,
+    seoProfessionDescription: (title: string, why: string) => `${title}: ${why}`,
     hero: {
       brand: "Frazik",
       descriptor: "Kalkulačka pre Frazik",
@@ -47,6 +49,8 @@ export const calculatorCopy = {
       sectorNote: "celý trh SR",
       foot: "Expozícia hovorí o podiele úloh, ktoré AI zvládne zrýchliť alebo prebrať. Neznamená, že práca zmizne.",
       footLink: "Ako počítame expozíciu",
+      copyLink: "Kopírovať odkaz",
+      copiedLink: "Odkaz skopírovaný ✓",
       demandLabels: { "vysoký": "vysoký", "stredný": "stredný", "nízky": "nízky" },
       components: {
         textData: { label: "Práca s textom a dátami", note: "" },
@@ -177,6 +181,8 @@ export const calculatorCopy = {
     seoTitle: "Is my job safe? — calculator for Frazik",
     seoDescription: (count: number) =>
       `See how exposed your profession is to artificial intelligence. ${count} Slovak labour-market roles, a task breakdown and data from Profesia.sk.`,
+    seoProfessionTitle: (title: string, exposure: number) => `${title} and AI: ${exposure}/100 exposure — calculator for Frazik`,
+    seoProfessionDescription: (title: string, why: string) => `${title}: ${why}`,
     hero: {
       brand: "Frazik",
       descriptor: "Calculator for Frazik",
@@ -217,6 +223,8 @@ export const calculatorCopy = {
       sectorNote: "whole Slovak market",
       foot: "Exposure describes the share of tasks AI can speed up or take over. It does not mean the job will disappear.",
       footLink: "How we calculate exposure",
+      copyLink: "Copy link",
+      copiedLink: "Link copied ✓",
       demandLabels: { "vysoký": "high", "stredný": "medium", "nízky": "low" },
       components: {
         textData: { label: "Working with text and data", note: "" },
@@ -347,6 +355,8 @@ export const calculatorCopy = {
     seoTitle: "Da li je moj posao bezbedan? — kalkulator za Frazik",
     seoDescription: (count: number) =>
       `Saznajte koliko je vaša profesija izložena veštačkoj inteligenciji. ${count} zanimanja sa slovačkog tržišta rada, razlaganje zadataka i podaci sa Profesia.sk.`,
+    seoProfessionTitle: (title: string, exposure: number) => `${title} i AI: izloženost ${exposure}/100 — kalkulator za Frazik`,
+    seoProfessionDescription: (title: string, why: string) => `${title}: ${why}`,
     hero: {
       brand: "Frazik",
       descriptor: "Kalkulator za Frazik",
@@ -387,6 +397,8 @@ export const calculatorCopy = {
       sectorNote: "celo tržište Slovačke",
       foot: "Izloženost opisuje udeo zadataka koje AI može da ubrza ili preuzme. To ne znači da će posao nestati.",
       footLink: "Kako računamo izloženost",
+      copyLink: "Kopiraj link",
+      copiedLink: "Link kopiran ✓",
       demandLabels: { "vysoký": "visoka", "stredný": "srednja", "nízky": "niska" },
       components: {
         textData: { label: "Rad sa tekstom i podacima", note: "" },

@@ -2220,3 +2220,12 @@ export const professions: Profession[] = [
 ];
 
 export const scoredProfessions: ScoredProfession[] = professions.map(scoreProfession);
+
+export function professionSlug(id: string) {
+  return id
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
