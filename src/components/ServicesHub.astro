@@ -4,6 +4,7 @@ import { scoredProfessions } from "../data/aiExposure";
 import type { Locale } from "../content/site";
 import {
   automationPath,
+  calculatorPath,
   contactFormUrl,
   getCopy,
   hardwarePath,
@@ -30,19 +31,27 @@ const services = [
 const product = copy.products.sentinel;
 const experiment = copy.services.unshredded;
 const professionCount = scoredProfessions.length;
-const game = locale === "sk"
-  ? {
-      number: "Kalkulačka",
-      title: "Je moja práca v bezpečí? — kalkulačka pre Frazik",
-      intro: `Zistite, ako veľmi je vaša profesia vystavená umelej inteligencii. ${professionCount} povolaní, rozklad úloh a dáta z Profesia.sk.`,
-      cta: "Otvoriť kalkulačku",
-    }
-  : {
-      number: "Calculator",
-      title: "Je moja práca v bezpečí? — kalkulačka pre Frazik",
-      intro: `A Slovak-language calculator of AI exposure for ${professionCount} professions on the Slovak job market, with a transparent task breakdown.`,
-      cta: "Open calculator (SK)",
-    };
+const gameByLocale = {
+  sk: {
+    number: "Kalkulačka",
+    title: "Je moja práca v bezpečí? — kalkulačka pre Frazik",
+    intro: `Zistite, ako veľmi je vaša profesia vystavená umelej inteligencii. ${professionCount} povolaní, rozklad úloh a dáta z Profesia.sk.`,
+    cta: "Otvoriť kalkulačku",
+  },
+  en: {
+    number: "Calculator",
+    title: "Is my job safe? — calculator for Frazik",
+    intro: `See how exposed your profession is to artificial intelligence. ${professionCount} Slovak labour-market roles, a task breakdown and data from Profesia.sk.`,
+    cta: "Open calculator",
+  },
+  sr: {
+    number: "Kalkulator",
+    title: "Da li je moj posao bezbedan? — kalkulator za Frazik",
+    intro: `Saznajte koliko je vaša profesija izložena veštačkoj inteligenciji. ${professionCount} zanimanja sa slovačkog tržišta rada, razlaganje zadataka i podaci sa Profesia.sk.`,
+    cta: "Otvori kalkulator",
+  },
+} as const;
+const game = gameByLocale[locale];
 ---
 
 <BaseLayout locale={locale} title={hub.title} description={hub.intro}>
@@ -88,7 +97,7 @@ const game = locale === "sk"
         <h2 id="experiments-heading">{hub.experimentsTitle}</h2>
       </div>
       <div class="service-cards">
-        <a class="service-card" href="/je-moja-praca-v-bezpeci/">
+        <a class="service-card" href={calculatorPath[locale]}>
           <p class="card-number">{game.number}</p>
           <h3>{game.title}</h3>
           <p>{game.intro}</p>

@@ -2,6 +2,7 @@
 import {
   automationPath,
   blogPath,
+  calculatorPath,
   contactFormUrl,
   getCopy,
   hardwarePath,
@@ -9,7 +10,7 @@ import {
   securityPath,
   sentinelPath,
   servicesPath,
-  topicsPath,
+  topicsPathByLocale,
   unshreddedPath,
 } from "../content/site";
 import type { Locale } from "../content/site";
@@ -18,38 +19,76 @@ interface Props {
   locale?: Locale;
 }
 
-const locale = Astro.props.locale ?? "en";
+const locale = Astro.props.locale ?? "sk";
 const copy = getCopy(locale);
-const isSlovak = locale === "sk";
-const text = isSlovak
-  ? "Frazik · Kyberbezpečnosť a bezpečná AI"
-  : "Frazik · Cybersecurity and secure AI";
 
-const labels = isSlovak
-  ? { services: "Služby", product: "Produkt", writing: "Písanie", contact: "Kontakt", overview: "Prehľad služieb", topics: "Témy", blog: "Blog", game: "Je moja práca v bezpečí? · kalkulačka" }
-  : { services: "Services", product: "Product", writing: "Writing", contact: "Contact", overview: "Services overview", topics: "Topics", blog: "Blog", game: "Je moja práca v bezpečí? · kalkulačka" };
+const labelsByLocale: Record<Locale, { services: string; product: string; writing: string; contact: string; overview: string; topics: string; blog: string; game: string; site: string }> = {
+  sk: {
+    services: "Služby",
+    product: "Produkt",
+    writing: "Písanie",
+    contact: "Kontakt",
+    overview: "Prehľad služieb",
+    topics: "Témy",
+    blog: "Blog",
+    game: "Je moja práca v bezpečí? · kalkulačka",
+    site: "Frazik · Kyberbezpečnosť a bezpečná AI",
+  },
+  en: {
+    services: "Services",
+    product: "Product",
+    writing: "Writing",
+    contact: "Contact",
+    overview: "Services overview",
+    topics: "Topics",
+    blog: "Blog",
+    game: "Is my job safe? · calculator",
+    site: "Frazik · Cybersecurity and secure AI",
+  },
+  sr: {
+    services: "Usluge",
+    product: "Proizvod",
+    writing: "Pisanje",
+    contact: "Kontakt",
+    overview: "Pregled usluga",
+    topics: "Teme",
+    blog: "Blog",
+    game: "Da li je moj posao bezbedan? · kalkulator",
+    site: "Frazik · Kibernetička bezbednost i bezbedna AI",
+  },
+};
+const labels = labelsByLocale[locale];
 
-const serviceLinks = isSlovak
-  ? [
-      { label: "Kyberbezpečnosť", href: securityPath.sk },
-      { label: "Súkromná AI", href: hardwarePath.sk },
-      { label: "AI automatizácia", href: automationPath.sk },
-      { label: "Staré systémy", href: legacyPath.sk },
-      { label: "Unshredded Paper", href: unshreddedPath.sk },
-    ]
-  : [
-      { label: "Cybersecurity", href: securityPath.en },
-      { label: "Private AI", href: hardwarePath.en },
-      { label: "AI automation", href: automationPath.en },
-      { label: "Legacy systems", href: legacyPath.en },
-      { label: "Unshredded Paper", href: unshreddedPath.en },
-    ];
+const serviceLinksByLocale: Record<Locale, { label: string; href: string }[]> = {
+  sk: [
+    { label: "Kyberbezpečnosť", href: securityPath.sk },
+    { label: "Súkromná AI", href: hardwarePath.sk },
+    { label: "AI automatizácia", href: automationPath.sk },
+    { label: "Staré systémy", href: legacyPath.sk },
+    { label: "Unshredded Paper", href: unshreddedPath.sk },
+  ],
+  en: [
+    { label: "Cybersecurity", href: securityPath.en },
+    { label: "Private AI", href: hardwarePath.en },
+    { label: "AI automation", href: automationPath.en },
+    { label: "Legacy systems", href: legacyPath.en },
+    { label: "Unshredded Paper", href: unshreddedPath.en },
+  ],
+  sr: [
+    { label: "Kibernetička bezbednost", href: securityPath.sr },
+    { label: "Privatna AI", href: hardwarePath.sr },
+    { label: "AI automatizacija", href: automationPath.sr },
+    { label: "Stari sistemi", href: legacyPath.sr },
+    { label: "Unshredded Paper", href: unshreddedPath.sr },
+  ],
+};
+const serviceLinks = serviceLinksByLocale[locale];
 ---
 
 <footer>
   <div class="container footer-inner">
     <div class="footer-brand">
-      <span>&copy; {new Date().getFullYear()} {text}.</span>
+      <span>&copy; {new Date().getFullYear()} {labels.site}.</span>
     </div>
     <nav class="footer-nav" aria-label="Footer navigation">
       <div class="footer-column">
@@ -62,8 +101,8 @@ const serviceLinks = isSlovak
         <a href={sentinelPath[locale]}>Home Sentinel</a>
         <p class="footer-heading footer-heading-spaced">{labels.writing}</p>
         <a href={blogPath}>{labels.blog}</a>
-        <a href={topicsPath}>{labels.topics}</a>
-        <a href="/je-moja-praca-v-bezpeci/">{labels.game}</a>
+        <a href={topicsPathByLocale[locale]}>{labels.topics}</a>
+        <a href={calculatorPath[locale]}>{labels.game}</a>
       </div>
       <div class="footer-column">
         <p class="footer-heading">{labels.contact}</p>

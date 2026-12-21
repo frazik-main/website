@@ -1,0 +1,61 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PostCard from "./PostCard.astro";
+import { postsForTopic, type Topic } from "../data/topics";
+import type { Locale } from "../content/site";
+import { getCopy, topicsPathByLocale } from "../content/site";
+import { sortPosts } from "../lib/blog";
+
+interface Props {
+  locale?: Locale;
+  topic: Topic;
+}
+
+const { locale = "sk", topic } = Astro.props;
+const copy = getCopy(locale);
+const posts = sortPosts(postsForTopic(await getCollection("blog"), topic));
+const base = topicsPathByLocale[locale];
+
+const labelsByLocale = {
+  sk: {
+    eyebrow: "Téma",
+    back: "← Späť na témy",
+    metaSuffix: "témy",
+    count: (count: number) => (count === 1 ? "1 článok" : count >= 2 && count <= 4 ? `${count} články` : `${count} článkov`),
+  },
+  en: {
+    eyebrow: "Topic",
+    back: "← Back to topics",
+    metaSuffix: "topics",
+    count: (count: number) => (count === 1 ? "1 article" : `${count} articles`),
+  },
+  sr: {
+    eyebrow: "Tema",
+    back: "← Nazad na teme",
+    metaSuffix: "teme",
+    count: (count: number) => (count === 1 ? "1 članak" : count >= 2 && count <= 4 ? `${count} članka` : `${count} članaka`),
+  },
+} as const;
+const labels = labelsByLocale[locale];
+
+const name = locale === "sk" ? topic.nameSk : locale === "sr" ? topic.nameSr : topic.name;
+const description = locale === "sk" ? topic.descriptionSk : locale === "sr" ? topic.descriptionSr : topic.description;
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${name} — ${labels.metaSuffix}`}
+  description={description}
+>
+  <header class="page-header">
+    <p class="eyebrow">{labels.eyebrow}</p>
+    <h1>{name}</h1>
+    <p class="lead">{description}</p>
+    <p class="post-meta">{labels.count(posts.length)} · {copy.home.blogNote}</p>
+  </header>
+  <div class="post-list">
+    {posts.map((post) => <PostCard post={post} locale={locale} />)}
+  </div>
+  <a class="text-link" href={base}>{labels.back}</a>
+</BaseLayout>

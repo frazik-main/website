@@ -1,27 +1,21 @@
 import { useMemo, useRef, useState, type CSSProperties } from "react";
-import {
-  bandFor,
-  exposureWeights,
-  scoredProfessions,
-  type ScoredProfession,
-} from "../data/aiExposure";
+import type { Locale } from "../content/site";
+import { getCalculatorCopy } from "../content/calculatorCopy";
+import { bandFor, exposureWeights, type ScoredProfession } from "../data/aiExposure";
+import { getProfessions } from "../data/localizeProfessions";
 
 const FEATURED = ["predavac", "ucebnik", "programator", "zdravotna-sestra", "uctovnik"];
 
 type SortMode = "title" | "exposure-desc" | "exposure-asc";
 
-const COMPONENTS: {
-  key: "textData" | "routine" | "digital" | "physical";
-  label: string;
-  weight: number;
-  color: string;
-  note?: string;
-}[] = [
-  { key: "textData", label: "Práca s textom a dátami", weight: exposureWeights.textData, color: "#1f5e52" },
-  { key: "routine", label: "Rutinnosť a opakovateľnosť", weight: exposureWeights.routine, color: "#4d7a70" },
-  { key: "digital", label: "Digitálny výstup", weight: exposureWeights.digital, color: "#6b7f95" },
-  { key: "physical", label: "Fyzická prítomnosť", weight: exposureWeights.physical, color: "#9aa8a2", note: "znižuje expozíciu" },
-];
+const COMPONENT_COLORS = {
+  textData: "#1f5e52",
+  routine: "#4d7a70",
+  digital: "#6b7f95",
+  physical: "#9aa8a2",
+} as const;
+
+const COMPONENT_KEYS = ["textData", "routine", "digital", "physical"] as const;
 
 function normalize(value: string) {
   return value
@@ -34,8 +28,24 @@ function percentLabel(weight: number) {
   return `${Math.round(weight * 100)} %`;
 }
 
-function DetailPanel({ profession }: { profession: ScoredProfession }) {
+function intlLocale(locale: Locale) {
+  if (locale === "sk") return "sk-SK";
+  if (locale === "sr") return "sr-RS";
+  return "en-US";
+}
+
+interface DetailProps {
+  profession: ScoredProfession;
+  locale: Locale;
+}
+
+function DetailPanel({ profession, locale }: DetailProps) {
+  const copy = getCalculatorCopy(locale);
+  const ui = copy.ui;
   const band = bandFor(profession.exposure);
+  const bandCopy = copy.bands[band.key];
+  const demandKey = profession.demand as keyof typeof ui.demandLabels;
+  const demandLabel = ui.demandLabels[demandKey] ?? profession.demand;
 
   return (
     <article className="js-detail" style={{ "--band": band.color } as CSSProperties} aria-live="polite">
@@ -47,10 +57,10 @@ function DetailPanel({ profession }: { profession: ScoredProfession }) {
       <div className="js-score">
         <div className="js-score-number">
           <span>{profession.exposure}</span>
-          <small>/ 100</small>
+          <small>{ui.scoreSuffix}</small>
         </div>
         <div className="js-score-note">
-          <p className="js-score-band">{band.label} expozícia</p>
+          <p className="js-score-band">{ui.scoreBand(bandCopy.label)}</p>
           <div className="js-scale" aria-hidden="true">
             <div className="js-scale-track">
               <span className="js-scale-marker" style={{ left: `${profession.exposure}%` }} />
@@ -64,97 +74,103 @@ function DetailPanel({ profession }: { profession: ScoredProfession }) {
               <span>100</span>
             </div>
           </div>
-          <p className="js-band-blurb">{band.blurb}</p>
+          <p className="js-band-blurb">{bandCopy.blurb}</p>
         </div>
       </div>
 
       <div className="js-detail-section">
-        <h3>Prečo tento výsledok</h3>
+        <h3>{ui.whyTitle}</h3>
         <p className="js-why">{profession.why}</p>
         <div className="js-bars">
-          {COMPONENTS.map((component) => {
-            const value = profession[component.key];
+          {COMPONENT_KEYS.map((key) => {
+            const value = profession[key];
+            const component = ui.components[key];
+            const weight = exposureWeights[key];
             return (
-              <div className="js-bar-row" key={component.key}>
+              <div className="js-bar-row" key={key}>
                 <div className="js-bar-head">
                   <span>
                     {component.label}
-                    <em>váha {percentLabel(component.weight)}{component.note ? ` · ${component.note}` : ""}</em>
+                    <em>
+                      {ui.weightLabel} {percentLabel(weight)}
+                      {component.note ? ` · ${component.note}` : ""}
+                    </em>
                   </span>
                   <strong>{value}</strong>
                 </div>
                 <div className="js-bar">
-                  <i style={{ width: `${value}%`, background: component.color }} />
+                  <i style={{ width: `${value}%`, background: COMPONENT_COLORS[key] }} />
                 </div>
               </div>
             );
           })}
         </div>
         <p className="js-formula">
-          0,38 × text a dáta + 0,27 × rutina + 0,20 × digitál + 0,15 × (100 − fyzická práca) ={" "}
-          <strong>{profession.exposure}</strong>
+          {ui.formula} = <strong>{profession.exposure}</strong>
         </p>
       </div>
 
       <div className="js-market">
         <div>
-          <span>Priemerná ponúkaná mzda</span>
-          <strong>{profession.salary.toLocaleString("sk-SK")} €</strong>
-          <small>hrubá / mesiac, orientačne</small>
+          <span>{ui.salaryLabel}</span>
+          <strong>{profession.salary.toLocaleString(intlLocale(locale))} €</strong>
+          <small>{ui.salaryNote}</small>
         </div>
         <div>
-          <span>Dopyt na Profesii</span>
-          <strong>{profession.demand}</strong>
-          <small>orientačne</small>
+          <span>{ui.demandLabel}</span>
+          <strong>{demandLabel}</strong>
+          <small>{ui.demandNote}</small>
         </div>
         <div>
-          <span>Oblasť</span>
+          <span>{ui.sectorLabel}</span>
           <strong>{profession.sector}</strong>
-          <small>celý trh SR</small>
+          <small>{ui.sectorNote}</small>
         </div>
       </div>
 
       {profession.marketNote && <p className="js-market-note">{profession.marketNote}</p>}
 
       <p className="js-detail-foot">
-        Expozícia hovorí o podiele úloh, ktoré AI zvládne zrýchliť alebo prebrať. Neznamená, že práca
-        zmizne. <a href="#metodika">Ako počítame expozíciu</a>
+        {ui.foot} <a href="#metodika">{ui.footLink}</a>
       </p>
     </article>
   );
 }
 
-export default function JobSafeCalculator() {
+export default function JobSafeCalculator({ locale = "sk" }: { locale?: Locale }) {
+  const copy = getCalculatorCopy(locale);
+  const ui = copy.ui;
   const [query, setQuery] = useState("");
-  const [sector, setSector] = useState("Všetky");
+  const [sector, setSector] = useState("all");
   const [sort, setSort] = useState<SortMode>("title");
   const [selectedId, setSelectedId] = useState("administrativny-pracovnik");
   const detailRef = useRef<HTMLDivElement>(null);
+  const compareLocale = locale === "sr" ? "sr" : locale === "sk" ? "sk" : "en";
 
   const sorted = useMemo(
-    () => [...scoredProfessions].sort((left, right) => left.title.localeCompare(right.title, "sk")),
-    [],
+    () => [...getProfessions(locale)].sort((left, right) => left.title.localeCompare(right.title, compareLocale)),
+    [locale, compareLocale],
   );
   const sectors = useMemo(
-    () => ["Všetky", ...Array.from(new Set(sorted.map((item) => item.sector))).sort((a, b) => a.localeCompare(b, "sk"))],
-    [sorted],
+    () => Array.from(new Set(sorted.map((item) => item.sector))).sort((a, b) => a.localeCompare(b, compareLocale)),
+    [sorted, compareLocale],
   );
 
   const filtered = useMemo(() => {
     const needle = normalize(query.trim());
     const matches = sorted.filter((item) => {
-      if (sector !== "Všetky" && item.sector !== sector) return false;
+      if (sector !== "all" && item.sector !== sector) return false;
       if (!needle) return true;
       return normalize(`${item.title} ${item.sector}`).includes(needle);
     });
     if (sort === "exposure-desc") {
-      return [...matches].sort((left, right) => right.exposure - left.exposure || left.title.localeCompare(right.title, "sk"));
+      return [...matches].sort((left, right) => right.exposure - left.exposure || left.title.localeCompare(right.title, compareLocale));
     }
     if (sort === "exposure-asc") {
-      return [...matches].sort((left, right) => left.exposure - right.exposure || left.title.localeCompare(right.title, "sk"));
+      return [...matches].sort((left, right) => left.exposure - right.exposure || left.title.localeCompare(right.title, compareLocale));
     }
     return matches;
-  }, [query, sector, sort, sorted]);
+  }, [query, sector, sort, sorted, compareLocale]);
 
   const selected = filtered.find((item) => item.id === selectedId) ?? filtered[0] ?? null;
 
@@ -169,7 +185,7 @@ export default function JobSafeCalculator() {
 
   function pickFeatured(id: string) {
     setQuery("");
-    setSector("Všetky");
+    setSector("all");
     selectProfession(id);
   }
 
@@ -178,9 +194,9 @@ export default function JobSafeCalculator() {
   );
 
   return (
-    <section className="js-calculator" aria-label="Kalkulačka expozície práce">
+    <section className="js-calculator" aria-label={ui.sectionLabel}>
       <div className="js-featured">
-        <span className="js-featured-label">Často hľadané</span>
+        <span className="js-featured-label">{ui.featuredLabel}</span>
         <div className="js-featured-list">
           {featured.map((item) => (
             <button
@@ -196,10 +212,10 @@ export default function JobSafeCalculator() {
       </div>
 
       <div className="js-workspace">
-        <aside className="js-index" aria-label="Zoznam profesií">
+        <aside className="js-index" aria-label={ui.listLabel}>
           <div className="js-index-head">
             <label className="js-search">
-              <span className="sr-only">Hľadať profesiu</span>
+              <span className="sr-only">{ui.searchLabel}</span>
               <svg viewBox="0 0 20 20" aria-hidden="true">
                 <circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
                 <path d="M12.8 12.8 17 17" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
@@ -208,32 +224,33 @@ export default function JobSafeCalculator() {
                 type="search"
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder="Hľadať profesiu…"
+                placeholder={ui.searchPlaceholder}
                 autoComplete="off"
               />
             </label>
             <div className="js-filter-row">
               <label className="js-select-wrap">
-                <span className="sr-only">Oblasť</span>
+                <span className="sr-only">{ui.areaLabel}</span>
                 <select value={sector} onChange={(event) => setSector(event.target.value)}>
+                  <option value="all">{ui.allSectors}</option>
                   {sectors.map((item) => (
                     <option key={item} value={item}>{item}</option>
                   ))}
                 </select>
               </label>
               <label className="js-select-wrap">
-                <span className="sr-only">Zoradenie</span>
+                <span className="sr-only">{ui.sortLabel}</span>
                 <select value={sort} onChange={(event) => setSort(event.target.value as SortMode)}>
-                  <option value="title">Názov (A–Z)</option>
-                  <option value="exposure-desc">Expozícia: od najvyššej</option>
-                  <option value="exposure-asc">Expozícia: od najnižšej</option>
+                  <option value="title">{ui.sortTitle}</option>
+                  <option value="exposure-desc">{ui.sortExposureDesc}</option>
+                  <option value="exposure-asc">{ui.sortExposureAsc}</option>
                 </select>
               </label>
             </div>
-            <p className="js-count-row">{filtered.length} z {sorted.length} profesií</p>
+            <p className="js-count-row">{ui.countLabel(filtered.length, sorted.length)}</p>
           </div>
 
-          <div className="js-list" role="listbox" aria-label="Profesie">
+          <div className="js-list" role="listbox" aria-label={ui.listLabel}>
             {filtered.length > 0 ? (
               filtered.map((item) => {
                 const band = bandFor(item.exposure);
@@ -259,24 +276,19 @@ export default function JobSafeCalculator() {
                 );
               })
             ) : (
-              <p className="js-empty">
-                Pre zadaný výraz sa nenašla žiadna profesia. Skúste iné slovo alebo zvoľte oblasť „Všetky“.
-              </p>
+              <p className="js-empty">{ui.emptyList}</p>
             )}
           </div>
         </aside>
 
         <div className="js-detail-wrap" ref={detailRef}>
           {selected ? (
-            <DetailPanel key={selected.id} profession={selected} />
+            <DetailPanel key={selected.id} profession={selected} locale={locale} />
           ) : (
             <div className="js-detail js-detail-empty">
-              <p className="js-detail-sector">Výsledok</p>
-              <h2>Zadajte iný výraz</h2>
-              <p>
-                Pre tento výraz momentálne nemáme profesiu v databáze. Skúste všeobecnejší názov, napríklad
-                „učiteľ“, „účtovník“ alebo „vodič“.
-              </p>
+              <p className="js-detail-sector">{ui.resultSector}</p>
+              <h2>{ui.emptyTitle}</h2>
+              <p>{ui.emptyText}</p>
             </div>
           )}
         </div>

@@ -1,7 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import type { Locale } from "../content/site";
-import { getCopy, topicsPath } from "../content/site";
+import { getCopy, topicsPathByLocale } from "../content/site";
 import { postsForTopic, topics } from "../data/topics";
 import { postPath, sortPosts } from "../lib/blog";
 
@@ -16,8 +16,8 @@ const copy = getCopy(locale).servicesHub;
 const posts = topicData
   ? sortPosts(postsForTopic(await getCollection("blog"), topicData)).slice(0, 3)
   : [];
-const topicName = locale === "sk" ? topicData?.nameSk : topicData?.name;
-const dateLocale = locale === "sk" ? "sk-SK" : "en-US";
+const topicName = locale === "sk" ? topicData?.nameSk : locale === "sr" ? topicData?.nameSr : topicData?.name;
+const dateLocale = locale === "sk" ? "sk-SK" : locale === "sr" ? "sr-RS" : "en-US";
 ---
 
 {topicData && posts.length > 0 && (
@@ -36,6 +36,6 @@ const dateLocale = locale === "sk" ? "sk-SK" : "en-US";
         </li>
       ))}
     </ul>
-    <a class="text-link" href={`${topicsPath}${topicData.slug}/`}>{copy.viewAll} →</a>
+    <a class="text-link" href={`${topicsPathByLocale[locale]}${topicData.slug}/`}>{copy.viewAll} →</a>
   </section>
 )}

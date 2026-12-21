@@ -10,7 +10,7 @@ interface Props {
 
 const { post, locale = "en" } = Astro.props;
 const tags = postTags(post.data.tags);
-const dateLocale = locale === "sk" ? "sk-SK" : "en-US";
+const dateLocale = locale === "sk" ? "sk-SK" : locale === "sr" ? "sr-RS" : "en-US";
 ---
 
 <article class="post-card">

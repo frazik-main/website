@@ -1,10 +1,6 @@
 ---
-import { getCollection } from "astro:content";
-import BaseLayout from "../../layouts/BaseLayout.astro";
-import PostCard from "../../components/PostCard.astro";
-import { postsForTopic, topics } from "../../data/topics";
-import { getCopy } from "../../content/site";
-import { sortPosts } from "../../lib/blog";
+import TopicPage from "../../components/TopicPage.astro";
+import { topics } from "../../data/topics";
 
 export async function getStaticPaths() {
   return topics.map((topic) => ({
@@ -14,25 +10,5 @@ export async function getStaticPaths() {
 }
 
 const { topic } = Astro.props;
-const posts = sortPosts(postsForTopic(await getCollection("blog"), topic));
-const copy = getCopy("sk");
-const count = posts.length;
-const countLabel = count === 1 ? "článok" : count >= 2 && count <= 4 ? "články" : "článkov";
 ---
-
-<BaseLayout
-  locale="sk"
-  title={`${topic.nameSk} — témy`}
-  description={topic.descriptionSk}
->
-  <header class="page-header">
-    <p class="eyebrow">Téma</p>
-    <h1>{topic.nameSk}</h1>
-    <p class="lead">{topic.descriptionSk}</p>
-    <p class="post-meta">{count} {countLabel} · {copy.home.blogNote}</p>
-  </header>
-  <div class="post-list">
-    {posts.map((post) => <PostCard post={post} locale="sk" />)}
-  </div>
-  <a class="text-link" href="/topics/">← Späť na témy</a>
-</BaseLayout>
+<TopicPage locale="sk" topic={topic} />

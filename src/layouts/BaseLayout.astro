@@ -3,6 +3,18 @@ import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import type { Locale } from "../content/site";
+import {
+  automationPath,
+  calculatorPath,
+  hardwarePath,
+  legacyPath,
+  localeHomePath,
+  securityPath,
+  sentinelPath,
+  servicesPath,
+  topicsPathByLocale,
+  unshreddedPath,
+} from "../content/site";
 
 interface Props {
   title?: string;
@@ -18,7 +30,7 @@ interface Props {
 const {
   title = "Frazik",
   description = "Content Knitting and Lead Alchemy",
-  locale = "en",
+  locale = "sk",
   alternatePath,
   jsonLd,
   noindex = false,
@@ -28,13 +40,31 @@ const {
 
 const site = Astro.site ?? new URL("https://frazik.com");
 const canonical = new URL(Astro.url.pathname, site);
-const otherLocale = locale === "sk" ? "en" : "sk";
-const alternate = alternatePath ? new URL(alternatePath, site) : undefined;
-const xDefault = locale === "sk" ? canonical : alternate;
+
+const localizedRoutes: { sk: string; en: string; sr: string }[] = [
+  localeHomePath,
+  servicesPath,
+  securityPath,
+  hardwarePath,
+  automationPath,
+  legacyPath,
+  unshreddedPath,
+  sentinelPath,
+  calculatorPath,
+  topicsPathByLocale,
+];
+const currentRoute = localizedRoutes.find((route) => route[locale] === Astro.url.pathname);
+const alternates: Partial<Record<Locale, string>> = currentRoute
+  ? { ...currentRoute }
+  : alternatePath
+    ? { [locale]: Astro.url.pathname, [locale === "sk" ? "en" : "sk"]: alternatePath }
+    : {};
+const htmlLang = locale === "sr" ? "sr-Latn" : locale;
+const xDefault = alternates.sk ? new URL(alternates.sk, site) : locale === "sk" ? canonical : undefined;
 ---
 
 <!doctype html>
-<html lang={locale}>
+<html lang={htmlLang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
@@ -43,8 +73,17 @@ const xDefault = locale === "sk" ? canonical : alternate;
     <meta name="generator" content={Astro.generator} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={canonical.href} />
-    {alternate && <link rel="alternate" hreflang={otherLocale} href={alternate.href} />}
-    {alternate && <link rel="alternate" hreflang={locale} href={canonical.href} />}
+    {(["sk", "en", "sr"] as Locale[]).map((item) => {
+      const path = alternates[item];
+      if (!path) return null;
+      return (
+        <link
+          rel="alternate"
+          hreflang={item === "sr" ? "sr-Latn" : item}
+          href={new URL(path, site).href}
+        />
+      );
+    })}
     {xDefault && <link rel="alternate" hreflang="x-default" href={xDefault.href} />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Frazik" />

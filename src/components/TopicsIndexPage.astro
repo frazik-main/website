@@ -1,0 +1,92 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { postsForTopic, topics } from "../data/topics";
+import type { Locale } from "../content/site";
+import { getCopy, topicsPathByLocale } from "../content/site";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "sk" } = Astro.props;
+const copy = getCopy(locale);
+const posts = await getCollection("blog");
+const base = topicsPathByLocale[locale];
+
+const labelsByLocale = {
+  sk: {
+    eyebrow: "Témy",
+    title: "Prehľadajte podľa témy",
+    lead: "Výbery článkov, ktoré spájajú služby s poznámkami, z ktorých vychádzajú.",
+    back: "← Späť na všetky články",
+    view: "Zobraziť tému",
+    metaTitle: "Témy",
+    metaDescription: "Tematické rozcestníky spájajúce služby Frazik s praktickými inžinierskymi poznámkami.",
+  },
+  en: {
+    eyebrow: "Topics",
+    title: "Browse by topic",
+    lead: "Curated reading lists that connect the services with the writing behind them.",
+    back: "← Back to all posts",
+    view: "Browse topic",
+    metaTitle: "Topics",
+    metaDescription: "Topic hubs connecting Frazik services with practical engineering notes.",
+  },
+  sr: {
+    eyebrow: "Teme",
+    title: "Pregledajte po temama",
+    lead: "Tematski izbori članaka koji povezuju usluge sa beleškama iz prakse.",
+    back: "← Nazad na sve članke",
+    view: "Prikaži temu",
+    metaTitle: "Teme",
+    metaDescription: "Tematski centri koji povezuju usluge Frazika sa praktičnim inženjerskim beleškama.",
+  },
+} as const;
+const labels = labelsByLocale[locale];
+
+function topicName(topic: (typeof topics)[number]) {
+  if (locale === "sk") return topic.nameSk;
+  if (locale === "sr") return topic.nameSr;
+  return topic.name;
+}
+function topicDescription(topic: (typeof topics)[number]) {
+  if (locale === "sk") return topic.descriptionSk;
+  if (locale === "sr") return topic.descriptionSr;
+  return topic.description;
+}
+function countLabel(count: number) {
+  if (locale === "en") return count === 1 ? "1 article" : `${count} articles`;
+  if (locale === "sk") return count === 1 ? "1 článok" : count >= 2 && count <= 4 ? `${count} články` : `${count} článkov`;
+  return count === 1 ? "1 članak" : count >= 2 && count <= 4 ? `${count} članka` : `${count} članaka`;
+}
+
+const items = topics.map((topic) => ({
+  ...topic,
+  count: postsForTopic(posts, topic).length,
+}));
+---
+
+<BaseLayout
+  locale={locale}
+  title={labels.metaTitle}
+  description={labels.metaDescription}
+>
+  <header class="page-header">
+    <p class="eyebrow">{labels.eyebrow}</p>
+    <h1>{labels.title}</h1>
+    <p class="lead">{labels.lead}</p>
+    <p class="post-meta">{copy.home.blogNote}</p>
+  </header>
+  <div class="service-cards">
+    {items.map((topic) => (
+      <a class="service-card" href={`${base}${topic.slug}/`}>
+        <p class="card-number">{countLabel(topic.count)}</p>
+        <h3>{topicName(topic)}</h3>
+        <p>{topicDescription(topic)}</p>
+        <span class="text-link">{labels.view} {topicName(topic)} →</span>
+      </a>
+    ))}
+  </div>
+  <a class="text-link" href="/blog/">{labels.back}</a>
+</BaseLayout>

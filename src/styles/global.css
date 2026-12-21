@@ -26,6 +26,9 @@ a:hover { text-decoration: underline; }
 .nav-links a.active, .nav-links a:hover { color: var(--theme); }
 .nav-links a.nav-game { color: var(--theme); }
 .nav-links a.nav-game:hover { color: #8e0787; }
+.lang-switch { display: inline-flex; align-items: center; gap: 0.4rem; }
+.nav-links .lang-switch a { font-size: 0.74rem; letter-spacing: 0.04em; }
+.nav-links .lang-switch a.lang-current { color: var(--text); font-weight: 600; }
 .ai-promo-card { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; margin-top: 3rem; padding: 1.6rem 1.8rem; color: #fff; background: radial-gradient(70% 120% at 100% 0%, rgba(255, 61, 154, 0.35), transparent 55%), #0b0710; border-radius: 22px; }
 .ai-promo-card .eyebrow { color: #ff8fc4; }
 .ai-promo-card h2 { margin: 0.35rem 0 0.4rem; font-size: 1.5rem; font-weight: 400; line-height: 1.2; }

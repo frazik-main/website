@@ -1,42 +1,74 @@
-export type Locale = "en" | "sk";
+import { srCopy } from "./siteSr";
+
+export type Locale = "sk" | "en" | "sr";
 export const contactFormUrl = "https://tally.so/r/gD8EO4";
 export const securityPath = {
-  en: "/en/cybersecurity/",
   sk: "/kyberneticka-bezpecnost/",
+  en: "/en/cybersecurity/",
+  sr: "/sr/cybersecurity/",
 } as const;
 
 export const sentinelPath = {
-  en: "/en/home-sentinel/",
   sk: "/home-sentinel/",
+  en: "/en/home-sentinel/",
+  sr: "/sr/home-sentinel/",
 } as const;
 
 export const legacyPath = {
-  en: "/en/legacy-systems/",
   sk: "/legacy-systemy/",
+  en: "/en/legacy-systems/",
+  sr: "/sr/legacy-systems/",
 } as const;
 
 export const unshreddedPath = {
-  en: "/en/unshredded-paper/",
   sk: "/unshredded-paper/",
+  en: "/en/unshredded-paper/",
+  sr: "/sr/unshredded-paper/",
 } as const;
 
 export const servicesPath = {
-  en: "/en/services/",
   sk: "/services/",
+  en: "/en/services/",
+  sr: "/sr/services/",
 } as const;
 
 export const hardwarePath = {
-  en: "/en/hardware/",
   sk: "/hardware/",
+  en: "/en/hardware/",
+  sr: "/sr/hardware/",
 } as const;
 
 export const automationPath = {
-  en: "/en/automation/",
   sk: "/automation/",
+  en: "/en/automation/",
+  sr: "/sr/automation/",
+} as const;
+
+export const calculatorPath = {
+  sk: "/ai-calculator/",
+  en: "/en/ai-calculator/",
+  sr: "/sr/ai-calculator/",
 } as const;
 
 export const blogPath = "/blog/";
 export const topicsPath = "/topics/";
+export const topicsPathByLocale: Record<Locale, string> = {
+  sk: "/topics/",
+  en: "/en/topics/",
+  sr: "/sr/topics/",
+};
+
+export const localeHomePath: Record<Locale, string> = {
+  sk: "/",
+  en: "/en/",
+  sr: "/sr/",
+};
+
+export const localeLabels: Record<Locale, string> = {
+  sk: "SK",
+  en: "EN",
+  sr: "SR",
+};
 
 export const siteCopy = {
   en: {
@@ -457,6 +489,7 @@ export const siteCopy = {
       },
     },
   },
+  sr: srCopy,
 } as const;
 
 export function getCopy(locale: Locale) {
