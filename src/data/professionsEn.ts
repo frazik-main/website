@@ -706,6 +706,26 @@ export const professionsEn: Record<string, { title: string; why: string }> = {
     title: "AI Developer (MLOps)",
     why: "Building and maintaining AI pipelines, deploying models and monitoring are digital and highly automatable; reliability and integration into operations decide.",
   },
+  "pilot": {
+    title: "Commercial Airline Pilot",
+    why: "AI speeds up flight planning, communication and monitoring, but flying the aircraft, emergency decisions and responsibility for passengers remain with the pilot.",
+  },
+  "letuska": {
+    title: "Flight Attendant",
+    why: "Safety and passenger care in the cabin are physical and personal; AI mainly helps with rosters and information.",
+  },
+  "mechanik-lietadiel": {
+    title: "Aircraft Mechanic / Aviation Technician",
+    why: "Diagnostics and documentation get faster, but physical inspection, repair and responsibility for airworthiness stay with the technician.",
+  },
+  "riadici-letovej-prevadzky": {
+    title: "Air Traffic Controller",
+    why: "AI sorts flight data and flags risks, but safe real-time control and communication with pilots require human judgement.",
+  },
+  "letecky-dispecer": {
+    title: "Flight Dispatcher",
+    why: "Flight, fuel and weather planning is data- and text-heavy and greatly accelerated by AI; operational decisions remain with the dispatcher.",
+  },
 };
 
 export const sectorEn: Record<string, string> = {
@@ -734,6 +754,7 @@ export const sectorEn: Record<string, string> = {
   "Veda": "Science",
   "Inžinierstvo": "Engineering",
   "Cestovný ruch": "Tourism",
+  "Letectvo": "Aviation",
 };
 
 export const marketNoteEn: Record<string, string> = {

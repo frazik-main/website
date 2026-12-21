@@ -178,6 +178,11 @@ export const professionsSr: Record<string, { title: string; why: string }> = {
   "bezpecnostny-inzinier": { title: "Bezbednosni inženjer", why: "AI ubrzava reviziju, skripte i dokumentaciju, ali dizajn odbrane i reakcija na incident zahtevaju iskustvo." },
   "ciso": { title: "Menadžer sajber bezbednosti (CISO)", why: "Materijale i izveštaje za upravu obavlja AI, ali upravljanje rizikom, krizna komunikacija i odgovornost su na čoveku." },
   "ai-developer": { title: "AI developer (MLOps)", why: "Izgradnja i održavanje AI pipeline-ova, uvođenje modela i monitoring su digitalni i visoko automatizovani; odlučuju pouzdanost i integracija u produkciju." },
+  "pilot": { title: "Pilot putničkog aviona", why: "AI ubrzava planiranje leta, komunikaciju i praćenje, ali upravljanje avionom, odluke u nuždi i odgovornost za putnike ostaju na pilotu." },
+  "letuska": { title: "Stjuardesa / stjuard", why: "Bezbednost i briga o putnicima u kabini su fizički i lični; AI uglavnom pomaže sa rasporedom i informacijama." },
+  "mechanik-lietadiel": { title: "Mehaničar aviona", why: "Dijagnostika i dokumentacija se ubrzavaju, ali fizička provera, popravka i odgovornost za plovidbenost aviona ostaju na tehničaru." },
+  "riadici-letovej-prevadzky": { title: "Kontrolor letenja", why: "AI sortira podatke o letovima i ukazuje na rizike, ali bezbedno upravljanje u realnom vremenu i komunikacija sa pilotima zahtevaju ljudsku procenu." },
+  "letecky-dispecer": { title: "Dispečer leta / planer letova", why: "Planiranje ruta, goriva i vremenskih uslova je podatkovno i tekstualno zahtevno i AI ga znatno ubrzava; operativne odluke ostaju na dispečeru." },
 };
 
 export const sectorSr: Record<string, string> = {
@@ -206,6 +211,7 @@ export const sectorSr: Record<string, string> = {
   "Veda": "Nauka",
   "Inžinierstvo": "Inženjerstvo",
   "Cestovný ruch": "Turizam",
+  "Letectvo": "Vazduhoplovstvo",
 };
 
 export const marketNoteSr: Record<string, string> = {
