@@ -1,4 +1,4 @@
-/* Is my job safe? — kalkulačka pre Frazik
+/* Je moja práca v bezpečí? — kalkulačka pre Frazik
    Editorial layout: teplý papier, ink panel, tlmené dáta, žiadne efekty navyše. */
 
 .page-job-safe {
@@ -70,10 +70,10 @@
 .js-hero h1 {
   margin: 0;
   font-family: Georgia, "Times New Roman", "Iowan Old Style", serif;
-  font-size: clamp(3rem, 7.4vw, 5.4rem);
+  font-size: clamp(2.6rem, 6vw, 4.5rem);
   font-weight: 400;
-  line-height: 0.98;
-  letter-spacing: -0.035em;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
   color: var(--js-text);
 }
 

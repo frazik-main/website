@@ -6,12 +6,12 @@ import { scoredProfessions } from "../data/aiExposure";
 import { contactFormUrl } from "../content/site";
 
 const professionCount = scoredProfessions.length;
-const pageUrl = new URL("/is-my-job-safe/", Astro.site ?? "https://frazik.com").href;
+const pageUrl = new URL("/je-moja-praca-v-bezpeci/", Astro.site ?? "https://frazik.com").href;
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  name: "Is my job safe? — kalkulačka pre Frazik",
+  name: "Je moja práca v bezpečí? — kalkulačka pre Frazik",
   description: "Kalkulačka expozície práce voči umelej inteligencii pre slovenský trh práce.",
   url: pageUrl,
   applicationCategory: "ReferenceApplication",
@@ -26,7 +26,7 @@ const jsonLd = {
 <BaseLayout
   locale="sk"
   bodyClass="page-job-safe"
-  title="Is my job safe? — kalkulačka pre Frazik"
+  title="Je moja práca v bezpečí? — kalkulačka pre Frazik"
   description={`Zistite, ako veľmi je vaša profesia vystavená umelej inteligencii. ${professionCount} profesií slovenského trhu, rozklad úloh a dáta z Profesia.sk.`}
   jsonLd={jsonLd}
   wide
@@ -39,7 +39,7 @@ const jsonLd = {
         <span>Dáta k roku 2025</span>
       </div>
       <div class="js-hero-grid">
-        <h1>Is my job <em>safe?</em></h1>
+        <h1>Je moja práca<br /><em>v bezpečí?</em></h1>
         <div class="js-hero-side">
           <p class="js-hero-lead">Zistite, ako veľmi je vaša profesia na slovenskom trhu vystavená umelej inteligencii.</p>
           <p class="js-hero-text">
@@ -157,7 +157,7 @@ const jsonLd = {
       </div>
 
       <p class="js-disclaimer">
-        <strong>Dôležité:</strong> Is my job safe? (kalkulačka pre Frazik) je vzdelávacia pomôcka
+        <strong>Dôležité:</strong> Je moja práca v bezpečí? (kalkulačka pre Frazik) je vzdelávacia pomôcka
         a experiment Frazika. Skóre je zjednodušený model určený na zamyslenie a rozhovor
         o budúcnosti práce — nie je kariérnym, investičným ani právnym poradenstvom a nepredpovedá stratu
         konkrétneho zamestnania. Profesia.sk je obchodná značka spoločnosti Alma Career; táto kalkulačka
