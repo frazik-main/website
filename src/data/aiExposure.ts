@@ -2205,6 +2205,18 @@ export const professions: Profession[] = [
     digital: 75,
     physical: 30,
   },
+  {
+    id: "ai-developer",
+    title: "AI developer (MLOps)",
+    sector: "IT",
+    salary: 3200,
+    demand: "vysoký",
+    why: "Stavba a údržba AI pipelineov, nasadzovanie modelov a monitoring sú digitálne a vysoko automatizovateľné; rozhoduje spoľahlivosť a integrácia do prevádzky.",
+    textData: 70,
+    routine: 50,
+    digital: 98,
+    physical: 5,
+  },
 ];
 
 export const scoredProfessions: ScoredProfession[] = professions.map(scoreProfession);
