@@ -12,6 +12,7 @@ interface Props {
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   noindex?: boolean;
   wide?: boolean;
+  bodyClass?: string;
 }
 
 const {
@@ -22,6 +23,7 @@ const {
   jsonLd,
   noindex = false,
   wide = false,
+  bodyClass,
 } = Astro.props;
 
 const site = Astro.site ?? new URL("https://frazik.com");
@@ -53,7 +55,7 @@ const xDefault = locale === "sk" ? canonical : alternate;
     <title>{title} | Frazik</title>
     {jsonLd && <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />}
   </head>
-  <body>
+  <body class={bodyClass}>
     <Header locale={locale} />
     <main class:list={["container", { "container-wide": wide }]}>
       <slot />
