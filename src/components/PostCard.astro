@@ -1,20 +1,23 @@
 ---
 import type { BlogPost } from "../lib/blog";
+import type { Locale } from "../content/site";
 import { canonicalTag, postPath, postTags, tagPath } from "../lib/blog";
 
 interface Props {
   post: BlogPost;
+  locale?: Locale;
 }
 
-const { post } = Astro.props;
+const { post, locale = "en" } = Astro.props;
 const tags = postTags(post.data.tags);
+const dateLocale = locale === "sk" ? "sk-SK" : "en-US";
 ---
 
 <article class="post-card">
   <h2><a href={postPath(post)}>{post.data.title ?? post.id}</a></h2>
   {post.data.description && <p>{post.data.description}</p>}
   <p class="post-meta">
-    {post.data.date?.toLocaleDateString("en-US", {
+    {post.data.date?.toLocaleDateString(dateLocale, {
       year: "numeric",
       month: "long",
       day: "numeric",

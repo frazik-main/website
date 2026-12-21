@@ -14,19 +14,21 @@ export async function getStaticPaths() {
 
 const { category } = Astro.props;
 const count = category.posts.length;
+const countLabel = count === 1 ? "článok" : count >= 2 && count <= 4 ? "články" : "článkov";
 ---
 
 <BaseLayout
-  title={`${category.name} articles`}
-  description={`${count} ${count === 1 ? "article" : "articles"} in the ${category.name} category on Frazik.`}
+  locale="sk"
+  title={`${category.name} — články`}
+  description={`${count} ${countLabel} v kategórii ${category.name} na Fraziku.`}
 >
   <header class="page-header">
-    <p class="eyebrow">Category</p>
+    <p class="eyebrow">Kategória</p>
     <h1>{category.name}</h1>
-    <p>{count} {count === 1 ? "article" : "articles"} in this category.</p>
+    <p>{count} {countLabel} v tejto kategórii.</p>
   </header>
   <div class="post-list">
-    {category.posts.map((post) => <PostCard post={post} />)}
+    {category.posts.map((post) => <PostCard post={post} locale="sk" />)}
   </div>
-  <a class="text-link" href="/blog/">← Back to all posts</a>
+  <a class="text-link" href="/blog/">← Späť na všetky články</a>
 </BaseLayout>

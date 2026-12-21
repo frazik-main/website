@@ -10,26 +10,28 @@ interface Props {
   locale?: Locale;
 }
 
-const { topic, locale = "en" } = Astro.props;
+const { topic, locale = "sk" } = Astro.props;
 const topicData = topics.find((item) => item.slug === topic);
 const copy = getCopy(locale).servicesHub;
 const posts = topicData
   ? sortPosts(postsForTopic(await getCollection("blog"), topicData)).slice(0, 3)
   : [];
+const topicName = locale === "sk" ? topicData?.nameSk : topicData?.name;
+const dateLocale = locale === "sk" ? "sk-SK" : "en-US";
 ---
 
 {topicData && posts.length > 0 && (
   <section class="related-reading" aria-labelledby={`related-${topicData.slug}`}>
     <div class="section-heading">
       <p class="eyebrow">{copy.related}</p>
-      <h2 id={`related-${topicData.slug}`}>{topicData.name}</h2>
+      <h2 id={`related-${topicData.slug}`}>{topicName}</h2>
     </div>
     <ul class="related-list">
       {posts.map((post) => (
         <li>
           <a href={postPath(post)}>{post.data.title ?? post.id}</a>
           {post.data.date && (
-            <span>{post.data.date.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}</span>
+            <span>{post.data.date.toLocaleDateString(dateLocale, { year: "numeric", month: "long", day: "numeric" })}</span>
           )}
         </li>
       ))}

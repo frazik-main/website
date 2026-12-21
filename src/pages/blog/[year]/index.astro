@@ -15,19 +15,22 @@ export async function getStaticPaths() {
 }
 
 const { year, posts } = Astro.props;
+const count = posts.length;
+const countLabel = count === 1 ? "článok" : count >= 2 && count <= 4 ? "články" : "článkov";
 ---
 
 <BaseLayout
-  title={`${year} archive`}
-  description={`${posts.length} ${posts.length === 1 ? "article" : "articles"} published on Frazik in ${year}.`}
+  locale="sk"
+  title={`Archív ${year}`}
+  description={`${count} ${countLabel} publikovaných na Fraziku v roku ${year}.`}
 >
   <header class="page-header">
-    <p class="eyebrow">Archive</p>
+    <p class="eyebrow">Archív</p>
     <h1>{year}</h1>
-    <p>{posts.length} {posts.length === 1 ? "article" : "articles"} published this year.</p>
+    <p>{count} {countLabel} publikovaných v tomto roku.</p>
   </header>
   <div class="post-list">
-    {posts.map((post) => <PostCard post={post} />)}
+    {posts.map((post) => <PostCard post={post} locale="sk" />)}
   </div>
-  <a class="text-link" href="/blog/">← Back to all posts</a>
+  <a class="text-link" href="/blog/">← Späť na všetky články</a>
 </BaseLayout>

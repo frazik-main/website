@@ -60,6 +60,10 @@ const prefix = locale === "sk" ? "" : "/en";
     <a class="service-card" href={unshreddedPath[locale]}><p class="card-number">Lab</p><h3>{copy.services.unshredded.title}</h3><p>{copy.services.unshredded.intro}</p><span class="text-link">{copy.services.unshredded.cta} →</span></a>
   </section>
   <section class="process-section"><div class="section-heading"><p class="eyebrow">{copy.home.processEyebrow}</p><h2>{copy.home.processTitle}</h2></div><div class="process-grid">{copy.home.process.map(([number, title, text]) => <div class="process-card"><span>{number}</span><h3>{title}</h3><p>{text}</p></div>)}</div></section>
-  <section class="latest-posts" aria-labelledby="latest-heading"><div class="section-heading"><p class="eyebrow">{copy.home.blogEyebrow}</p><h2 id="latest-heading">{copy.home.blogTitle}</h2></div>{posts.map((post) => <PostCard post={post} />)}<a class="text-link" href="/blog/">{copy.home.blogCta} →</a></section>
+  {locale === "en" ? (
+    <section class="latest-posts" aria-labelledby="latest-heading"><div class="section-heading"><p class="eyebrow">{copy.home.blogEyebrow}</p><h2 id="latest-heading">{copy.home.blogTitle}</h2></div>{posts.map((post) => <PostCard post={post} />)}<a class="text-link" href="/blog/">{copy.home.blogCta} →</a></section>
+  ) : (
+    <section class="latest-posts" aria-labelledby="latest-heading"><div class="section-heading"><p class="eyebrow">{copy.home.blogEyebrow}</p><h2 id="latest-heading">{copy.home.blogTitle}</h2></div><p>{copy.home.blogNote}</p><a class="text-link" href="/blog/">{copy.home.blogCta} →</a></section>
+  )}
   <section class="callout" id="contact"><h2>{copy.home.ctaTitle}</h2><p>{copy.home.ctaText}</p><a class="button" href={contactFormUrl} target="_blank" rel="noreferrer">{copy.home.contactCta} <span aria-hidden="true">→</span></a></section>
 </BaseLayout>

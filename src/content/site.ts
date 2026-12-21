@@ -69,6 +69,7 @@ export const siteCopy = {
       ],
       experimentsEyebrow: "Lab",
       experimentsTitle: "Open experiments",
+      blogNote: "Older technical articles are published in English.",
       blogEyebrow: "Writing",
       blogTitle: "Practical notes on cybersecurity, DevSecOps, and responsible AI.",
       blogCta: "View all posts",
@@ -252,7 +253,7 @@ export const siteCopy = {
   sk: {
     languageName: "Slovenčina",
     languagePath: "/sk/",
-    nav: { about: "O Fraziku", services: "Služby", sentinel: "Sentinel", blog: "Blog (EN)", contact: "Začať rozhovor" },
+    nav: { about: "O Fraziku", services: "Služby", sentinel: "Sentinel", blog: "Blog", contact: "Začať rozhovor" },
     home: {
       eyebrow: "Kyberbezpečnosť · bezpečná AI · praktické inžinierstvo",
       title: "Budujte bezpečné systémy. Využívajte AI s istotou.",
@@ -275,9 +276,10 @@ export const siteCopy = {
       process: [["01", "Porozumieť", "Zmapujeme systémy, riziká, vývojové procesy, dáta a obchodné priority."], ["02", "Uprednostniť", "Dohodneme primerané opatrenia a konkrétny plán bez zbytočného brzdenia tímu."], ["03", "Zlepšiť", "Zmeny zrealizujeme, zdokumentujeme a overíme; tím dostane praktické odporúčania do budúcnosti."]],
       experimentsEyebrow: "Lab",
       experimentsTitle: "Otvorené experimenty",
+      blogNote: "Staršie technické články sú publikované v angličtine.",
       blogEyebrow: "Písanie",
       blogTitle: "Praktické poznatky o kyberbezpečnosti, DevSecOps a zodpovednej AI.",
-      blogCta: "Zobraziť všetky články",
+      blogCta: "Prejsť na blog",
       ctaTitle: "Chcete zvýšiť odolnosť svojich systémov?",
       ctaText: "Začnime rozhovorom o vašom softvéri, infraštruktúre, bezpečnostných prioritách alebo plánoch s AI.",
       contactCta: "Napíšte mi o vašom projekte",

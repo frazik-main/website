@@ -3,28 +3,30 @@ import { getCollection } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PostCard from "../../components/PostCard.astro";
 import { categoryPath, collectCategories, sortPosts } from "../../lib/blog";
-import { topicsPath } from "../../content/site";
+import { getCopy, topicsPath } from "../../content/site";
 
 const posts = sortPosts(await getCollection("blog"));
 const categories = collectCategories(posts).sort((left, right) => right.posts.length - left.posts.length || left.name.localeCompare(right.name));
+const copy = getCopy("sk");
 ---
 
-<BaseLayout title="Cybersecurity, DevSecOps, and AI engineering" description="Practical notes on application security, DevSecOps, private AI, and responsible AI engineering.">
+<BaseLayout locale="sk" title="Kyberbezpečnosť, DevSecOps a AI inžinierstvo" description="Praktické poznámky o bezpečnosti aplikácií, DevSecOps, súkromnej AI a zodpovednom inžinierstve.">
   <header class="page-header">
-    <p class="eyebrow">Frazik · Engineering notes</p>
-    <h1>Cybersecurity, DevSecOps, and AI engineering</h1>
-    <p>Practical lessons for building and operating secure software—and adopting AI with care.</p>
+    <p class="eyebrow">Frazik · Inžinierske poznámky</p>
+    <h1>Kyberbezpečnosť, DevSecOps a AI inžinierstvo</h1>
+    <p>Praktické skúsenosti s bezpečným vývojom softvéru a rozumným nasadením AI.</p>
+    <p class="post-meta">{copy.home.blogNote}</p>
   </header>
   <section class="category-overview" aria-labelledby="categories-heading">
-    <p class="eyebrow" id="categories-heading">Categories</p>
+    <p class="eyebrow" id="categories-heading">Kategórie</p>
     <ul class="term-list">
       {categories.map((category) => (
         <li><a href={categoryPath(category.slug)}>{category.name} <span>{category.posts.length}</span></a></li>
       ))}
     </ul>
-    <a class="text-link" href={topicsPath}>Browse topic hubs →</a>
+    <a class="text-link" href={topicsPath}>Prehľadať témy →</a>
   </section>
   <div class="post-list">
-    {posts.map((post) => <PostCard post={post} />)}
+    {posts.map((post) => <PostCard post={post} locale="sk" />)}
   </div>
 </BaseLayout>

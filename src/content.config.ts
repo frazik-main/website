@@ -11,6 +11,7 @@ const blog = defineCollection({
     tags: z.union([z.string(), z.array(z.string())]).optional(),
     categories: z.union([z.string(), z.array(z.string())]).optional(),
     layout: z.string().optional(),
+    lang: z.string().optional(),
   }),
 });
 
