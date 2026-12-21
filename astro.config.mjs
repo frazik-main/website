@@ -102,6 +102,7 @@ const redirects = {
   '/sk': '/',
   '/sk/automation': '/automation/',
   '/sk/hardware': '/hardware/',
+  '/ai-expozicia': '/is-my-job-safe/',
   ...Object.fromEntries(
     Object.entries(categoryAlias)
       .filter(([from, to]) => from !== to)

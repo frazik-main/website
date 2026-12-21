@@ -17,12 +17,24 @@ body { margin: 0; padding-top: 56px; min-width: 320px; line-height: 1.5; }
 a { color: var(--theme); text-decoration: none; }
 a:hover { text-decoration: underline; }
 .container, .nav-inner, .footer-inner { width: min(var(--max-width), calc(100% - 2rem)); margin-inline: auto; }
+.container.container-wide { width: min(1120px, calc(100% - 2rem)); }
 .navbar { position: fixed; z-index: 10; inset: 0 0 auto; height: 56px; background: color-mix(in srgb, var(--bg) 94%, transparent); border-bottom: 1px solid var(--divider); backdrop-filter: blur(8px); }
 .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 100%; }
 .brand { color: var(--text); font-size: 1.1rem; font-weight: 300; }
 .nav-links { display: flex; gap: clamp(0.85rem, 1.2vw, 1.05rem); }
 .nav-links a { color: var(--muted); font-size: 0.9rem; white-space: nowrap; }
 .nav-links a.active, .nav-links a:hover { color: var(--theme); }
+.nav-links a.nav-game { color: var(--theme); }
+.nav-links a.nav-game:hover { color: #8e0787; }
+.ai-promo-card { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; margin-top: 3rem; padding: 1.6rem 1.8rem; color: #fff; background: radial-gradient(70% 120% at 100% 0%, rgba(255, 61, 154, 0.35), transparent 55%), #0b0710; border-radius: 22px; }
+.ai-promo-card .eyebrow { color: #ff8fc4; }
+.ai-promo-card h2 { margin: 0.35rem 0 0.4rem; font-size: 1.5rem; font-weight: 400; line-height: 1.2; }
+.ai-promo-card p { max-width: 520px; margin: 0; color: rgba(255, 255, 255, 0.68); font-size: 0.9rem; line-height: 1.55; }
+.ai-promo-card .button { flex-shrink: 0; color: #120b1b; background: #fff; }
+.ai-promo-card .button:hover { color: #120b1b; background: #fff0f8; }
+@media (max-width: 700px) {
+  .ai-promo-card { flex-direction: column; align-items: flex-start; }
+}
 main.container { min-height: calc(100vh - 140px); padding-block: 4rem; }
 .hero { display: grid; grid-template-columns: 1fr 290px; gap: 4rem; align-items: center; min-height: 400px; }
 .hero h1, .page-header h1, .post-header h1 { margin: 0.25rem 0 1rem; font-size: clamp(2.25rem, 6vw, 4rem); font-weight: 300; line-height: 1.1; }

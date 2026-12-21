@@ -28,6 +28,19 @@ const services = [
 ];
 const product = copy.products.sentinel;
 const experiment = copy.services.unshredded;
+const game = locale === "sk"
+  ? {
+      number: "Hra",
+      title: "Is my job safe? — calculator for Frazik",
+      intro: "Interaktívna hra a kalkulačka o tom, ako AI zasiahne slovenský trh práce. 5 kôl, 60+ profesií a skóre, ktoré vás prekvapí.",
+      cta: "Zahrať sa",
+    }
+  : {
+      number: "Game",
+      title: "Is my job safe? — calculator for Frazik",
+      intro: "An interactive Slovak-language game and calculator about how AI affects the local job market. 5 rounds, 60+ professions and a transparent score.",
+      cta: "Play (SK)",
+    };
 ---
 
 <BaseLayout locale={locale} title={hub.title} description={hub.intro}>
@@ -72,12 +85,20 @@ const experiment = copy.services.unshredded;
         <p class="eyebrow">{hub.experimentsEyebrow}</p>
         <h2 id="experiments-heading">{hub.experimentsTitle}</h2>
       </div>
-      <a class="service-card" href={unshreddedPath[locale]}>
-        <p class="card-number">Lab</p>
-        <h3>{experiment.title}</h3>
-        <p>{experiment.intro}</p>
-        <span class="text-link">{experiment.cta} →</span>
-      </a>
+      <div class="service-cards">
+        <a class="service-card" href="/is-my-job-safe/">
+          <p class="card-number">{game.number}</p>
+          <h3>{game.title}</h3>
+          <p>{game.intro}</p>
+          <span class="text-link">{game.cta} →</span>
+        </a>
+        <a class="service-card" href={unshreddedPath[locale]}>
+          <p class="card-number">Lab</p>
+          <h3>{experiment.title}</h3>
+          <p>{experiment.intro}</p>
+          <span class="text-link">{experiment.cta} →</span>
+        </a>
+      </div>
     </section>
 
     <section class="callout" id="contact">

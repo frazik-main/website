@@ -13,8 +13,8 @@ const isSlovak = locale === "sk";
 const homePath = isSlovak ? "/" : "/en/";
 
 const copy = isSlovak
-  ? { about: "O Fraziku", services: "Služby", sentinel: "Sentinel", blog: "Blog", contact: "Kontakt", switch: "English" }
-  : { about: "About", services: "Services", sentinel: "Sentinel", blog: "Blog", contact: "Contact", switch: "Slovenčina" };
+  ? { about: "O Fraziku", services: "Služby", sentinel: "Sentinel", game: "Is my job safe?", blog: "Blog", contact: "Kontakt", switch: "English" }
+  : { about: "About", services: "Services", sentinel: "Sentinel", game: "Is my job safe?", blog: "Blog", contact: "Contact", switch: "Slovenčina" };
 
 const servicePrefixes = [
   "/services",
@@ -33,6 +33,7 @@ const servicePrefixes = [
 const isServices = servicePrefixes.some((prefix) => currentPath.includes(prefix));
 const isSentinel = currentPath.includes("/home-sentinel");
 const isBlog = currentPath.startsWith("/blog") || currentPath.startsWith(topicsPath);
+const isGame = currentPath.startsWith("/is-my-job-safe");
 const isAbout = currentPath === homePath;
 ---
 
@@ -44,6 +45,7 @@ const isAbout = currentPath === homePath;
         <a class:list={{ active: isAbout }} href={homePath}>{copy.about}</a>
         <a class:list={{ active: isServices }} href={servicesPath[isSlovak ? "sk" : "en"]}>{copy.services}</a>
         <a class:list={{ active: isSentinel }} href={sentinelPath[isSlovak ? "sk" : "en"]}>{copy.sentinel}</a>
+        <a class:list={{ active: isGame, "nav-game": true }} href="/is-my-job-safe/">{copy.game}</a>
         <a class:list={{ active: isBlog }} href={blogPath}>{copy.blog}</a>
         <a href={contactFormUrl} target="_blank" rel="noreferrer">{copy.contact}</a>
         <a class="language-link" href={isSlovak ? "/en/" : "/"}>{copy.switch}</a>

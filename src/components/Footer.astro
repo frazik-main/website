@@ -26,8 +26,8 @@ const text = isSlovak
   : "Frazik · Cybersecurity and secure AI";
 
 const labels = isSlovak
-  ? { services: "Služby", product: "Produkt", writing: "Písanie", contact: "Kontakt", overview: "Prehľad služieb", topics: "Témy", blog: "Blog" }
-  : { services: "Services", product: "Product", writing: "Writing", contact: "Contact", overview: "Services overview", topics: "Topics", blog: "Blog" };
+  ? { services: "Služby", product: "Produkt", writing: "Písanie", contact: "Kontakt", overview: "Prehľad služieb", topics: "Témy", blog: "Blog", game: "Is my job safe? · kalkulačka" }
+  : { services: "Services", product: "Product", writing: "Writing", contact: "Contact", overview: "Services overview", topics: "Topics", blog: "Blog", game: "Is my job safe? · calculator" };
 
 const serviceLinks = isSlovak
   ? [
@@ -63,6 +63,7 @@ const serviceLinks = isSlovak
         <p class="footer-heading footer-heading-spaced">{labels.writing}</p>
         <a href={blogPath}>{labels.blog}</a>
         <a href={topicsPath}>{labels.topics}</a>
+        <a href="/is-my-job-safe/">{labels.game}</a>
       </div>
       <div class="footer-column">
         <p class="footer-heading">{labels.contact}</p>

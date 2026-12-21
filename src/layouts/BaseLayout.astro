@@ -11,6 +11,7 @@ interface Props {
   alternatePath?: string;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   noindex?: boolean;
+  wide?: boolean;
 }
 
 const {
@@ -20,6 +21,7 @@ const {
   alternatePath,
   jsonLd,
   noindex = false,
+  wide = false,
 } = Astro.props;
 
 const site = Astro.site ?? new URL("https://frazik.com");
@@ -53,7 +55,7 @@ const xDefault = locale === "sk" ? canonical : alternate;
   </head>
   <body>
     <Header locale={locale} />
-    <main class="container">
+    <main class:list={["container", { "container-wide": wide }]}>
       <slot />
     </main>
     <Footer locale={locale} />
