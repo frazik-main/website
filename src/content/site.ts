@@ -20,11 +20,29 @@ export const unshreddedPath = {
   sk: "/unshredded-paper/",
 } as const;
 
+export const servicesPath = {
+  en: "/en/services/",
+  sk: "/services/",
+} as const;
+
+export const hardwarePath = {
+  en: "/en/hardware/",
+  sk: "/hardware/",
+} as const;
+
+export const automationPath = {
+  en: "/en/automation/",
+  sk: "/automation/",
+} as const;
+
+export const blogPath = "/blog/";
+export const topicsPath = "/topics/";
+
 export const siteCopy = {
   en: {
     languageName: "English",
     languagePath: "/",
-    nav: { about: "About", security: "Cybersecurity", sentinel: "Sentinel", hardware: "Private AI", automation: "AI automation", legacy: "Legacy systems", unshredded: "Unshredded Paper", blog: "Blog", contact: "Start a conversation" },
+    nav: { about: "About", services: "Services", sentinel: "Sentinel", blog: "Blog", contact: "Start a conversation" },
     home: {
       eyebrow: "Cybersecurity · secure AI · practical engineering",
       title: "Build secure systems. Put AI to work with confidence.",
@@ -49,6 +67,8 @@ export const siteCopy = {
         ["02", "Prioritize", "We agree on proportionate controls and a focused plan—security improvement without needless friction."],
         ["03", "Improve", "We implement, document, and verify changes, with a clear path for your team to maintain them."],
       ],
+      experimentsEyebrow: "Lab",
+      experimentsTitle: "Open experiments",
       blogEyebrow: "Writing",
       blogTitle: "Practical notes on cybersecurity, DevSecOps, and responsible AI.",
       blogCta: "View all posts",
@@ -192,6 +212,18 @@ export const siteCopy = {
         serviceAlternateName: "Shredded document reconstruction",
       },
     },
+    servicesHub: {
+      eyebrow: "Services · Product · Experiments",
+      title: "What Frazik can help with.",
+      intro: "Engineering services for software, infrastructure, and AI—one product for the home network, and one open experiment. Each has its own page so you can start where it fits.",
+      servicesEyebrow: "Services",
+      servicesTitle: "Engineering help",
+      productEyebrow: "Product",
+      experimentsEyebrow: "Experiment",
+      experimentsTitle: "Open experiments",
+      related: "Related reading",
+      viewAll: "View all related posts",
+    },
     products: {
       sentinel: {
         eyebrow: "Frazik Home Sentinel · product",
@@ -220,7 +252,7 @@ export const siteCopy = {
   sk: {
     languageName: "Slovenčina",
     languagePath: "/sk/",
-    nav: { about: "O Fraziku", security: "Kyberbezpečnosť", sentinel: "Sentinel", hardware: "Súkromná AI", automation: "AI automatizácia", legacy: "Staré systémy", unshredded: "Unshredded Paper", blog: "Blog", contact: "Začať rozhovor" },
+    nav: { about: "O Fraziku", services: "Služby", sentinel: "Sentinel", blog: "Blog (EN)", contact: "Začať rozhovor" },
     home: {
       eyebrow: "Kyberbezpečnosť · bezpečná AI · praktické inžinierstvo",
       title: "Budujte bezpečné systémy. Využívajte AI s istotou.",
@@ -241,6 +273,8 @@ export const siteCopy = {
       processEyebrow: "Sústredený proces",
       processTitle: "Od pochopenia rizík k dlhodobému zlepšeniu.",
       process: [["01", "Porozumieť", "Zmapujeme systémy, riziká, vývojové procesy, dáta a obchodné priority."], ["02", "Uprednostniť", "Dohodneme primerané opatrenia a konkrétny plán bez zbytočného brzdenia tímu."], ["03", "Zlepšiť", "Zmeny zrealizujeme, zdokumentujeme a overíme; tím dostane praktické odporúčania do budúcnosti."]],
+      experimentsEyebrow: "Lab",
+      experimentsTitle: "Otvorené experimenty",
       blogEyebrow: "Písanie",
       blogTitle: "Praktické poznatky o kyberbezpečnosti, DevSecOps a zodpovednej AI.",
       blogCta: "Zobraziť všetky články",
@@ -383,6 +417,18 @@ export const siteCopy = {
         serviceType: "Rekonštrukcia skartovaných dokumentov",
         serviceAlternateName: "Rekonštrukcia skartovaných dokumentov",
       },
+    },
+    servicesHub: {
+      eyebrow: "Služby · Produkt · Experimenty",
+      title: "S čím vám Frazik pomôže.",
+      intro: "Inžinierske služby pre softvér, infraštruktúru a AI – jeden produkt pre domácu sieť a jeden otvorený experiment. Každý má vlastnú stránku, takže začnite tam, kde vám to sedí.",
+      servicesEyebrow: "Služby",
+      servicesTitle: "Inžinierska pomoc",
+      productEyebrow: "Produkt",
+      experimentsEyebrow: "Experiment",
+      experimentsTitle: "Otvorené experimenty",
+      related: "Súvisiace čítanie",
+      viewAll: "Zobraziť všetky súvisiace články",
     },
     products: {
       sentinel: {

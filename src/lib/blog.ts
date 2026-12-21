@@ -1,4 +1,5 @@
 import type { CollectionEntry } from "astro:content";
+import { categoryGroups, tagGroups } from "../data/taxonomy.mjs";
 
 export type BlogPost = CollectionEntry<"blog">;
 
@@ -6,6 +7,17 @@ export interface BlogTerm {
   slug: string;
   name: string;
   posts: BlogPost[];
+}
+
+interface CanonicalTerm {
+  slug: string;
+  name: string;
+}
+
+interface TaxonomyGroup {
+  slug: string;
+  name: string;
+  members: readonly string[];
 }
 
 export function postSlug(post: BlogPost) {
@@ -23,14 +35,6 @@ function splitTerms(value: string | string[] | undefined) {
     .filter(Boolean);
 }
 
-export function postTags(value: string | string[] | undefined) {
-  return splitTerms(value);
-}
-
-export function postCategories(value: string | string[] | undefined) {
-  return splitTerms(value);
-}
-
 export function slugify(value: string) {
   return value
     .normalize("NFKD")
@@ -38,6 +42,55 @@ export function slugify(value: string) {
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
+}
+
+function buildTermMap(groups: readonly TaxonomyGroup[]) {
+  const map = new Map<string, CanonicalTerm>();
+  for (const group of groups) {
+    const term = { slug: group.slug, name: group.name };
+    map.set(group.slug, term);
+    map.set(slugify(group.name), term);
+    for (const member of group.members) {
+      map.set(member, term);
+    }
+  }
+  return map;
+}
+
+const categoryMap = buildTermMap(categoryGroups);
+const tagMap = buildTermMap(tagGroups);
+
+export function canonicalCategory(value: string) {
+  const slug = slugify(value);
+  return categoryMap.get(slug) ?? { slug, name: value };
+}
+
+export function canonicalTag(value: string) {
+  const slug = slugify(value);
+  return tagMap.get(slug) ?? { slug, name: value };
+}
+
+function uniqueCanonicalTerms(
+  value: string | string[] | undefined,
+  canonical: (term: string) => CanonicalTerm,
+) {
+  const seen = new Set<string>();
+  const terms: CanonicalTerm[] = [];
+  for (const raw of splitTerms(value)) {
+    const term = canonical(raw);
+    if (!term.slug || seen.has(term.slug)) continue;
+    seen.add(term.slug);
+    terms.push(term);
+  }
+  return terms;
+}
+
+export function postTags(value: string | string[] | undefined) {
+  return uniqueCanonicalTerms(value, canonicalTag).map((term) => term.name);
+}
+
+export function postCategories(value: string | string[] | undefined) {
+  return uniqueCanonicalTerms(value, canonicalCategory).map((term) => term.name);
 }
 
 export function postPath(post: BlogPost) {
@@ -62,39 +115,35 @@ export function sortPosts(posts: BlogPost[]) {
   );
 }
 
-function collectTerms(posts: BlogPost[], getValues: (post: BlogPost) => string[]): BlogTerm[] {
-  const groups = new Map<string, { names: Map<string, number>; posts: Map<string, BlogPost> }>();
+function collectCanonicalTerms(
+  posts: BlogPost[],
+  getValues: (post: BlogPost) => string[],
+  canonical: (term: string) => CanonicalTerm,
+): BlogTerm[] {
+  const groups = new Map<string, { name: string; posts: Map<string, BlogPost> }>();
 
   for (const post of posts) {
     for (const value of getValues(post)) {
-      const slug = slugify(value);
-      if (!slug) continue;
-
-      let group = groups.get(slug);
+      const term = canonical(value);
+      if (!term.slug) continue;
+      let group = groups.get(term.slug);
       if (!group) {
-        group = { names: new Map(), posts: new Map() };
-        groups.set(slug, group);
+        group = { name: term.name, posts: new Map() };
+        groups.set(term.slug, group);
       }
-
-      group.names.set(value, (group.names.get(value) ?? 0) + 1);
       group.posts.set(post.id, post);
     }
   }
 
   return [...groups.entries()]
-    .map(([slug, group]) => {
-      const [name] = [...group.names.entries()].sort(
-        (left, right) => right[1] - left[1] || left[0].localeCompare(right[0]),
-      )[0];
-      return { slug, name, posts: [...group.posts.values()] };
-    })
+    .map(([slug, group]) => ({ slug, name: group.name, posts: [...group.posts.values()] }))
     .sort((left, right) => left.name.localeCompare(right.name));
 }
 
 export function collectTags(posts: BlogPost[]) {
-  return collectTerms(posts, (post) => postTags(post.data.tags));
+  return collectCanonicalTerms(posts, (post) => splitTerms(post.data.tags), canonicalTag);
 }
 
 export function collectCategories(posts: BlogPost[]) {
-  return collectTerms(posts, (post) => postCategories(post.data.categories));
+  return collectCanonicalTerms(posts, (post) => splitTerms(post.data.categories), canonicalCategory);
 }

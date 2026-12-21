@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import RelatedReading from "./RelatedReading.astro";
 import type { Locale } from "../content/site";
 import { contactFormUrl, getCopy } from "../content/site";
 
@@ -55,7 +56,8 @@ const content = copy.products[product];
       </ul>
     </section>
 
-    <section class="callout" id="contact">
+    <RelatedReading topic="cybersecurity" locale={locale} />
+<section class="callout" id="contact">
       <p class="eyebrow">{content.pilotEyebrow}</p>
       <h2>{content.pilotTitle}</h2>
       <p>{content.pilotText}</p>

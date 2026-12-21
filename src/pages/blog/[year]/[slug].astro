@@ -2,12 +2,13 @@
 import { getCollection, render } from "astro:content";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import {
+  canonicalCategory,
+  canonicalTag,
   categoryPath,
   postCategories,
   postSlug,
   postTags,
   postYear,
-  slugify,
   tagPath,
 } from "../../../lib/blog";
 
@@ -42,7 +43,7 @@ const categories = postCategories(post.data.categories);
             {tags.map((tag, index) => (
               <>
                 {index > 0 && " · "}
-                <a href={tagPath(slugify(tag))}>{tag}</a>
+                <a href={tagPath(canonicalTag(tag).slug)}>{tag}</a>
               </>
             ))}
           </span>
@@ -54,7 +55,7 @@ const categories = postCategories(post.data.categories);
           {categories.map((category, index) => (
             <>
               {index > 0 && " · "}
-              <a href={categoryPath(slugify(category))}>{category}</a>
+              <a href={categoryPath(canonicalCategory(category).slug)}>{category}</a>
             </>
           ))}
         </p>

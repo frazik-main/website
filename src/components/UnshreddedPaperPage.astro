@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import RelatedReading from "./RelatedReading.astro";
 import type { Locale } from "../content/site";
 import { contactFormUrl, getCopy, unshreddedPath } from "../content/site";
 
@@ -138,7 +139,8 @@ const jsonLd = [
       </div>
     </section>
 
-    <section class="callout" id="contact">
+    <RelatedReading topic="ai" locale={locale} />
+<section class="callout" id="contact">
       <h2>{content.ctaTitle}</h2>
       <p>{content.ctaText}</p>
       <a class="button" href={contactFormUrl} target="_blank" rel="noreferrer">{content.cta} <span aria-hidden="true">→</span></a>

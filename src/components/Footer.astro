@@ -1,11 +1,73 @@
 ---
+import {
+  automationPath,
+  blogPath,
+  contactFormUrl,
+  getCopy,
+  hardwarePath,
+  legacyPath,
+  securityPath,
+  sentinelPath,
+  servicesPath,
+  topicsPath,
+  unshreddedPath,
+} from "../content/site";
+import type { Locale } from "../content/site";
+
+interface Props {
+  locale?: Locale;
+}
+
 const locale = Astro.props.locale ?? "en";
-const text = locale === "sk"
+const copy = getCopy(locale);
+const isSlovak = locale === "sk";
+const text = isSlovak
   ? "Frazik · Kyberbezpečnosť a bezpečná AI"
   : "Frazik · Cybersecurity and secure AI";
+
+const labels = isSlovak
+  ? { services: "Služby", product: "Produkt", writing: "Písanie", contact: "Kontakt", overview: "Prehľad služieb", topics: "Témy", blog: "Blog (EN)" }
+  : { services: "Services", product: "Product", writing: "Writing", contact: "Contact", overview: "Services overview", topics: "Topics", blog: "Blog" };
+
+const serviceLinks = isSlovak
+  ? [
+      { label: "Kyberbezpečnosť", href: securityPath.sk },
+      { label: "Súkromná AI", href: hardwarePath.sk },
+      { label: "AI automatizácia", href: automationPath.sk },
+      { label: "Staré systémy", href: legacyPath.sk },
+      { label: "Unshredded Paper", href: unshreddedPath.sk },
+    ]
+  : [
+      { label: "Cybersecurity", href: securityPath.en },
+      { label: "Private AI", href: hardwarePath.en },
+      { label: "AI automation", href: automationPath.en },
+      { label: "Legacy systems", href: legacyPath.en },
+      { label: "Unshredded Paper", href: unshreddedPath.en },
+    ];
 ---
+
 <footer>
   <div class="container footer-inner">
-    <span>&copy; {new Date().getFullYear()} {text}.</span>
+    <div class="footer-brand">
+      <span>&copy; {new Date().getFullYear()} {text}.</span>
+    </div>
+    <nav class="footer-nav" aria-label="Footer navigation">
+      <div class="footer-column">
+        <p class="footer-heading">{labels.services}</p>
+        <a href={servicesPath[locale]}>{labels.overview}</a>
+        {serviceLinks.map((link) => <a href={link.href}>{link.label}</a>)}
+      </div>
+      <div class="footer-column">
+        <p class="footer-heading">{labels.product}</p>
+        <a href={sentinelPath[locale]}>Home Sentinel</a>
+        <p class="footer-heading footer-heading-spaced">{labels.writing}</p>
+        <a href={blogPath}>{labels.blog}</a>
+        <a href={topicsPath}>{labels.topics}</a>
+      </div>
+      <div class="footer-column">
+        <p class="footer-heading">{labels.contact}</p>
+        <a href={contactFormUrl} target="_blank" rel="noreferrer">{copy.nav.contact}</a>
+      </div>
+    </nav>
   </div>
 </footer>

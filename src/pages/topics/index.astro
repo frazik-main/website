@@ -1,0 +1,31 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { postsForTopic, topics } from "../../data/topics";
+import { topicsPath } from "../../content/site";
+
+const posts = await getCollection("blog");
+const items = topics.map((topic) => ({ ...topic, count: postsForTopic(posts, topic).length }));
+---
+
+<BaseLayout
+  title="Topics"
+  description="Topic hubs connecting Frazik services with practical engineering notes."
+>
+  <header class="page-header">
+    <p class="eyebrow">Topics</p>
+    <h1>Browse by topic</h1>
+    <p class="lead">Curated reading lists that connect the services with the writing behind them.</p>
+  </header>
+  <div class="service-cards">
+    {items.map((topic) => (
+      <a class="service-card" href={`${topicsPath}${topic.slug}/`}>
+        <p class="card-number">{topic.count} {topic.count === 1 ? "article" : "articles"}</p>
+        <h3>{topic.name}</h3>
+        <p>{topic.description}</p>
+        <span class="text-link">Browse {topic.name} →</span>
+      </a>
+    ))}
+  </div>
+  <a class="text-link" href="/blog/">← Back to all posts</a>
+</BaseLayout>

@@ -19,6 +19,7 @@ const count = tag.posts.length;
 <BaseLayout
   title={`${tag.name} articles`}
   description={`${count} ${count === 1 ? "article" : "articles"} about ${tag.name} on Frazik.`}
+  noindex={count < 2}
 >
   <header class="page-header">
     <p class="eyebrow">Topic</p>

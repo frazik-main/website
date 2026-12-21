@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import RelatedReading from "./RelatedReading.astro";
 import type { Locale } from "../content/site";
 import { contactFormUrl, getCopy, legacyPath } from "../content/site";
 
@@ -103,6 +104,7 @@ const jsonLd = [
       </div>
     </section>
 
+    <RelatedReading topic="legacy-systems" locale={locale} />
     <section class="callout" id="contact">
       <h2>{copy.home.ctaTitle}</h2>
       <p>{copy.home.ctaText}</p>

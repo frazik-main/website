@@ -1,6 +1,6 @@
 ---
 import type { BlogPost } from "../lib/blog";
-import { postPath, postTags, slugify, tagPath } from "../lib/blog";
+import { canonicalTag, postPath, postTags, tagPath } from "../lib/blog";
 
 interface Props {
   post: BlogPost;
@@ -25,7 +25,7 @@ const tags = postTags(post.data.tags);
         {tags.map((tag, index) => (
           <>
             {index > 0 && " · "}
-            <a href={tagPath(slugify(tag))}>{tag}</a>
+            <a href={tagPath(canonicalTag(tag).slug)}>{tag}</a>
           </>
         ))}
       </span>

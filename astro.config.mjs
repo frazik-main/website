@@ -3,10 +3,32 @@ import { defineConfig } from 'astro/config';
 
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
+import { categoryGroups, tagGroups } from './src/data/taxonomy.mjs';
+
+/**
+ * Build a map of every legacy term slug to its current canonical slug.
+ * @param {{ slug: string, name: string, members: readonly string[] }[]} groups
+ * @returns {Record<string, string>}
+ */
+function aliasMap(groups) {
+  /** @type {Record<string, string>} */
+  const map = {};
+  for (const group of groups) {
+    map[group.slug] = group.slug;
+    for (const member of group.members) {
+      if (member !== group.slug) map[member] = group.slug;
+    }
+  }
+  return map;
+}
+
+const categoryAlias = aliasMap(categoryGroups);
+const tagAlias = aliasMap(tagGroups);
 
 // The old Jekyll site split multi-word tags and generated a page per word.
-// Redirect those legacy URLs to the closest current tag page.
-const legacyTagRedirects = {
+// Redirect those legacy URLs to the closest current canonical tag page.
+/** @type {Record<string, string>} */
+const legacySplitTagRedirects = {
   '2d': '2d-game',
   advice: 'career-advice',
   analysis: 'salary-analysis',
@@ -64,9 +86,31 @@ const legacyTagRedirects = {
   wirth: 'niklaus-wirth',
 };
 
-const redirects = {
+const tagRedirects = {
   ...Object.fromEntries(
-    Object.entries(legacyTagRedirects).map(([from, to]) => [`/blog/tag/${from}`, `/blog/tag/${to}/`]),
+    Object.entries(legacySplitTagRedirects).map(([from, to]) => [from, tagAlias[to] ?? to]),
+  ),
+  ...Object.fromEntries(
+    tagGroups.flatMap((group) =>
+      group.members.filter((member) => member !== group.slug).map((member) => [member, group.slug]),
+    ),
+  ),
+};
+
+const redirects = {
+  // Old /sk/* routes duplicated the Slovak pages that already live at the root.
+  '/sk': '/',
+  '/sk/automation': '/automation/',
+  '/sk/hardware': '/hardware/',
+  ...Object.fromEntries(
+    Object.entries(categoryAlias)
+      .filter(([from, to]) => from !== to)
+      .map(([from, to]) => [`/blog/category/${from}`, `/blog/category/${to}/`]),
+  ),
+  ...Object.fromEntries(
+    Object.entries(tagRedirects)
+      .filter(([from, to]) => from !== to)
+      .map(([from, to]) => [`/blog/tag/${from}`, `/blog/tag/${to}/`]),
   ),
   // The old Jekyll blog paginated the list at /blog/page/N/.
   ...Object.fromEntries(

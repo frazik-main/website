@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import RelatedReading from "./RelatedReading.astro";
 import type { Locale } from "../content/site";
 import { contactFormUrl, getCopy } from "../content/site";
 
@@ -12,6 +13,7 @@ const { locale = "en", service } = Astro.props;
 const copy = getCopy(locale);
 const content = copy.services[service];
 const contactHref = contactFormUrl;
+const topicByService = { security: "cybersecurity", hardware: "ai", automation: "ai" } as const;
 ---
 
 <BaseLayout locale={locale} title={content.title} description={content.intro}>
@@ -37,6 +39,7 @@ const contactHref = contactFormUrl;
         {content.steps.map((step, index) => <div class="process-card"><span>0{index + 1}</span><p>{step}</p></div>)}
       </div>
     </section>
+    <RelatedReading topic={topicByService[service]} locale={locale} />
     <section class="callout" id="contact">
       <h2>{copy.home.ctaTitle}</h2>
       <p>{copy.home.ctaText}</p>
