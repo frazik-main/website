@@ -3,11 +3,11 @@ import type { Locale } from "./site";
 export const calculatorCopy = {
   sk: {
     appName: "Je moja práca v bezpečí? — kalkulačka pre Frazik",
-    appDescription: "Kalkulačka expozície práce voči umelej inteligencii pre slovenský trh práce.",
+    appDescription: "Kalkulačka vystavenia práce voči umelej inteligencii pre slovenský trh práce.",
     seoTitle: "Je moja práca v bezpečí? — kalkulačka pre Frazik",
     seoDescription: (count: number) =>
       `Zistite, ako veľmi je vaša profesia vystavená umelej inteligencii. ${count} profesií slovenského trhu, rozklad úloh a dáta z Profesia.sk.`,
-    seoProfessionTitle: (title: string, exposure: number) => `${title} a AI: expozícia ${exposure}/100 — kalkulačka pre Frazik`,
+    seoProfessionTitle: (title: string, exposure: number) => `${title} a AI: vystavenie ${exposure}/100 — kalkulačka pre Frazik`,
     seoProfessionDescription: (title: string, why: string) => `${title}: ${why}`,
     hero: {
       brand: "Frazik",
@@ -16,10 +16,10 @@ export const calculatorCopy = {
       line2: "v bezpečí?",
       lead: "Zistite, ako veľmi je vaša profesia na slovenskom trhu vystavená umelej inteligencii.",
       text: (count: number) =>
-        `Vyberte si z ${count} povolaní, pozrite si mieru expozície, rozklad pracovných úloh a trhové údaje. Bez registrácie a bez odhadovania — výsledok hneď.`,
+        `Vyberte si z ${count} povolaní, pozrite si mieru vystavenia, rozklad pracovných úloh a trhové údaje. Bez registrácie a bez odhadovania — výsledok hneď.`,
     },
     ui: {
-      sectionLabel: "Kalkulačka expozície práce",
+      sectionLabel: "Kalkulačka vystavenia práce AI",
       featuredLabel: "Často hľadané",
       searchLabel: "Hľadať profesiu",
       searchPlaceholder: "Hľadať profesiu…",
@@ -27,8 +27,8 @@ export const calculatorCopy = {
       allSectors: "Všetky",
       sortLabel: "Zoradenie",
       sortTitle: "Názov (A–Z)",
-      sortExposureDesc: "Expozícia: od najvyššej",
-      sortExposureAsc: "Expozícia: od najnižšej",
+      sortExposureDesc: "Vystavenie: od najvyššieho",
+      sortExposureAsc: "Vystavenie: od najnižšieho",
       countLabel: (shown: number, total: number) => `${shown} z ${total} profesií`,
       listLabel: "Profesie",
       emptyList: "Pre zadaný výraz sa nenašla žiadna profesia. Skúste iné slovo alebo zvoľte oblasť „Všetky“.",
@@ -36,10 +36,10 @@ export const calculatorCopy = {
       emptyTitle: "Zadajte iný výraz",
       emptyText: "Pre tento výraz momentálne nemáme profesiu v databáze. Skúste všeobecnejší názov, napríklad „učiteľ“, „účtovník“ alebo „vodič“.",
       scoreSuffix: "/ 100",
-      scoreBand: (label: string) => `${label} expozícia`,
+      scoreBand: (label: string) => `${label} miera vystavenia`,
       whyTitle: "Prečo tento výsledok",
       weightLabel: "váha",
-      physicalNote: "znižuje expozíciu",
+      physicalNote: "znižuje vystavenie",
       formula: "0,38 × text a dáta + 0,27 × rutina + 0,20 × digitál + 0,15 × (100 − fyzická práca)",
       salaryLabel: "Priemerná ponúkaná mzda",
       salaryNote: "hrubá / mesiac, orientačne",
@@ -47,8 +47,8 @@ export const calculatorCopy = {
       demandNote: "orientačne",
       sectorLabel: "Oblasť",
       sectorNote: "celý trh SR",
-      foot: "Expozícia hovorí o podiele úloh, ktoré AI zvládne zrýchliť alebo prebrať. Neznamená, že práca zmizne.",
-      footLink: "Ako počítame expozíciu",
+      foot: "Vystavenie vyjadruje podiel úloh, ktoré AI zvládne zrýchliť alebo prebrať. Neznamená, že práca zmizne.",
+      footLink: "Ako počítame vystavenie",
       copyLink: "Kopírovať odkaz",
       copiedLink: "Odkaz skopírovaný ✓",
       demandLabels: { "vysoký": "vysoký", "stredný": "stredný", "nízky": "nízky" },
@@ -56,7 +56,7 @@ export const calculatorCopy = {
         textData: { label: "Práca s textom a dátami", note: "" },
         routine: { label: "Rutinnosť a opakovateľnosť", note: "" },
         digital: { label: "Digitálny výstup", note: "" },
-        physical: { label: "Fyzická prítomnosť", note: "znižuje expozíciu" },
+        physical: { label: "Fyzická prítomnosť", note: "znižuje vystavenie" },
       },
     },
     bands: {
@@ -83,18 +83,18 @@ export const calculatorCopy = {
     },
     method: {
       kicker: "Metodika a zdroje",
-      title: "Ako počítame expozíciu",
-      lead: "Expozícia nie je predpoveď, že práca zmizne. Je to odhad, akú veľkú časť pracovných úloh vie súčasná umelá inteligencia zrýchliť, prebrať alebo zásadne zmeniť.",
+      title: "Ako počítame vystavenie",
+      lead: "Vystavenie nie je predpoveď, že práca zmizne. Je to odhad, akú veľkú časť pracovných úloh vie súčasná umelá inteligencia zrýchliť, prebrať alebo zásadne zmeniť.",
       items: [
         {
           number: "01",
           title: "Čo skóre znamená",
-          text: "Číslo od 0 do 100 vyjadruje mieru expozície úloh. Vysoké číslo znamená, že AI dokáže ovplyvniť veľkú časť každodennej práce — nie automatické rušenie pozície. Nízke číslo znamená, že práca stojí na fyzickej prítomnosti, rukách alebo zodpovednosti v reálnom prostredí.",
+          text: "Číslo od 0 do 100 vyjadruje mieru vystavenia úloh voči AI. Vysoké číslo znamená, že AI dokáže ovplyvniť veľkú časť každodennej práce — nie automatické rušenie pozície. Nízke číslo znamená, že práca stojí na fyzickej prítomnosti, rukách alebo zodpovednosti v reálnom prostredí.",
         },
         {
           number: "02",
           title: "Model úloh",
-          text: "Každú profesiu hodnotíme v štyroch zložkách: práca s textom a dátami, rutinnosť a opakovateľnosť, digitálny výstup a fyzická prítomnosť. Prvé tri expozíciu zvyšujú, fyzická práca ju znižuje. Hodnoty vychádzajú z odborného zaradenia typických úloh profesie podľa verejných klasifikácií.",
+          text: "Každú profesiu hodnotíme v štyroch zložkách: práca s textom a dátami, rutinnosť a opakovateľnosť, digitálny výstup a fyzická prítomnosť. Prvé tri vystavenie zvyšujú, fyzická práca ho znižuje. Hodnoty vychádzajú z odborného zaradenia typických úloh profesie podľa verejných klasifikácií.",
         },
         {
           number: "03",
@@ -104,10 +104,10 @@ export const calculatorCopy = {
         {
           number: "04",
           title: "Verejný výskum",
-          text: "Klasifikácia úloh sa opiera o index expozície Medzinárodnej organizácie práce (ILO, 2025) pre ISCO-08, štúdiu „GPTs are GPTs“ (Eloundou et al., 2023), Frey & Osborne (2013) a meranie expozície OECD (2026).",
+          text: "Klasifikácia úloh sa opiera o index vystavenia Medzinárodnej organizácie práce (ILO, 2025) pre ISCO-08, štúdiu „GPTs are GPTs“ (Eloundou et al., 2023), Frey & Osborne (2013) a meranie vystavenia OECD (2026).",
         },
       ],
-      formula: "expozícia = 0,38 × text a dáta + 0,27 × rutina + 0,20 × digitálny výstup + 0,15 × (100 − fyzická práca)",
+      formula: "vystavenie = 0,38 × text a dáta + 0,27 × rutina + 0,20 × digitálny výstup + 0,15 × (100 − fyzická práca)",
       sources: [
         {
           title: "Profesia.sk / Alma Career — Rok 2025 na Profesii:",
@@ -129,7 +129,7 @@ export const calculatorCopy = {
         },
         {
           title: "ILO (2025) — Generative AI and Jobs:",
-          text: "gradienty expozície na úrovni ISCO-08 (napr. úradníci na zadávanie dát 0,70; pisári 0,65; účtovnícki úradníci 0,64; predajcovia v call centrách 0,61; vývojári webu 0,60; prekladatelia 0,59).",
+          text: "gradienty vystavenia na úrovni ISCO-08 (napr. úradníci na zadávanie dát 0,70; pisári 0,65; účtovnícki úradníci 0,64; predajcovia v call centrách 0,61; vývojári webu 0,60; prekladatelia 0,59).",
           links: [
             {
               label: "ilo.org",
@@ -154,7 +154,7 @@ export const calculatorCopy = {
         },
         {
           title: "OECD (2026) — The OECD AI Exposure Measure:",
-          text: "rámec expozície s dôrazom na úsudok, zodpovednosť, sociálnu interakciu a fyzickú prácu.",
+          text: "rámec vystavenia s dôrazom na úsudok, zodpovednosť, sociálnu interakciu a fyzickú prácu.",
           links: [
             {
               label: "oecd.org",
