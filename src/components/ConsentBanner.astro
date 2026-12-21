@@ -1,0 +1,141 @@
+---
+import type { Locale } from "../content/site";
+import { gtmId, privacyPath } from "../content/site";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "sk" } = Astro.props;
+
+const copyByLocale = {
+  sk: {
+    label: "Nastavenia cookies",
+    title: "Súhlas s analytikou",
+    text: "Používame iba Google Analytics na meranie návštevnosti Fraziku. Bez tvojho súhlasu sa žiadne analytické cookies nenačítajú.",
+    more: "Viac o ochrane údajov",
+    reject: "Odmietnuť",
+    accept: "Prijať analytiku",
+  },
+  en: {
+    label: "Cookie settings",
+    title: "Analytics consent",
+    text: "We only use Google Analytics to measure traffic to Frazik. No analytics cookies are loaded without your consent.",
+    more: "More about privacy",
+    reject: "Reject",
+    accept: "Accept analytics",
+  },
+  sr: {
+    label: "Podešavanja kolačića",
+    title: "Saglasnost za analitiku",
+    text: "Koristimo samo Google Analytics za merenje posećenosti Frazika. Bez tvoje saglasnosti ne učitavaju se nikakvi analitički kolačići.",
+    more: "Više o privatnosti",
+    reject: "Odbij",
+    accept: "Prihvati analitiku",
+  },
+} as const;
+
+const copy = copyByLocale[locale];
+---
+
+<div class="consent-banner" id="cookie-consent" role="dialog" aria-live="polite" aria-label={copy.label} data-gtm-id={gtmId} hidden>
+  <div class="consent-inner">
+    <div class="consent-text">
+      <p class="consent-title">{copy.title}</p>
+      <p>{copy.text} <a href={privacyPath[locale]}>{copy.more}</a>.</p>
+    </div>
+    <div class="consent-actions">
+      <button type="button" class="consent-btn consent-reject" data-consent="denied">{copy.reject}</button>
+      <button type="button" class="consent-btn consent-accept" data-consent="granted">{copy.accept}</button>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    var STORAGE_KEY = "frazik-consent-v1";
+    var banner = document.getElementById("cookie-consent");
+    if (!banner) return;
+    var GTM_ID = banner.getAttribute("data-gtm-id");
+    if (!GTM_ID) return;
+    var isLocal = location.hostname === "localhost" || location.hostname === "127.0.0.1";
+
+    function readConsent() {
+      try {
+        return localStorage.getItem(STORAGE_KEY);
+      } catch (error) {
+        return null;
+      }
+    }
+
+    function saveConsent(value) {
+      try {
+        localStorage.setItem(STORAGE_KEY, value);
+      } catch (error) {}
+    }
+
+    function loadAnalytics() {
+      if (isLocal || window.__frazikGtmLoaded) return;
+      window.__frazikGtmLoaded = true;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () {
+        window.dataLayer.push(arguments);
+      };
+      window.gtag("consent", "default", {
+        ad_storage: "denied",
+        ad_user_data: "denied",
+        ad_personalization: "denied",
+        analytics_storage: "granted",
+      });
+      window.gtag("js", new Date());
+      var script = document.createElement("script");
+      script.async = true;
+      script.src = "https://www.googletagmanager.com/gtm.js?id=" + GTM_ID;
+      document.head.appendChild(script);
+    }
+
+    function showBanner() {
+      banner.hidden = false;
+    }
+
+    function hideBanner() {
+      banner.hidden = true;
+    }
+
+    var consent = readConsent();
+    if (!consent) {
+      showBanner();
+    } else if (consent === "granted") {
+      loadAnalytics();
+    }
+
+    banner.addEventListener("click", function (event) {
+      var button = event.target.closest("[data-consent]");
+      if (!button) return;
+      var choice = button.getAttribute("data-consent");
+      var previous = readConsent();
+      saveConsent(choice);
+      if (choice === "granted") {
+        loadAnalytics();
+        hideBanner();
+      } else if (previous === "granted" && typeof window.gtag === "function") {
+        window.gtag("consent", "update", {
+          ad_storage: "denied",
+          ad_user_data: "denied",
+          ad_personalization: "denied",
+          analytics_storage: "denied",
+        });
+        location.reload();
+      } else {
+        hideBanner();
+      }
+    });
+
+    document.querySelectorAll("[data-cookie-settings]").forEach(function (link) {
+      link.addEventListener("click", function (event) {
+        event.preventDefault();
+        showBanner();
+      });
+    });
+  })();
+</script>

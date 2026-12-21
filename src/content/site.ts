@@ -52,6 +52,12 @@ export const calculatorPath = {
 
 export const blogPath = "/blog/";
 export const topicsPath = "/topics/";
+export const gtmId = "GTM-WQNQH59S";
+export const privacyPath = {
+  sk: "/privacy/",
+  en: "/en/privacy/",
+  sr: "/sr/privacy/",
+} as const;
 export const topicsPathByLocale: Record<Locale, string> = {
   sk: "/topics/",
   en: "/en/topics/",

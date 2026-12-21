@@ -8,6 +8,7 @@ import {
   hardwarePath,
   legacyPath,
   securityPath,
+  privacyPath,
   sentinelPath,
   servicesPath,
   topicsPathByLocale,
@@ -22,7 +23,7 @@ interface Props {
 const locale = Astro.props.locale ?? "sk";
 const copy = getCopy(locale);
 
-const labelsByLocale: Record<Locale, { services: string; product: string; writing: string; contact: string; overview: string; topics: string; blog: string; game: string; site: string }> = {
+const labelsByLocale: Record<Locale, { services: string; product: string; writing: string; contact: string; overview: string; topics: string; blog: string; game: string; site: string; privacy: string; cookies: string }> = {
   sk: {
     services: "Služby",
     product: "Produkt",
@@ -33,6 +34,8 @@ const labelsByLocale: Record<Locale, { services: string; product: string; writin
     blog: "Blog",
     game: "Je moja práca v bezpečí? · kalkulačka",
     site: "Frazik · Kyberbezpečnosť a bezpečná AI",
+    privacy: "Ochrana údajov",
+    cookies: "Nastavenia cookies",
   },
   en: {
     services: "Services",
@@ -44,6 +47,8 @@ const labelsByLocale: Record<Locale, { services: string; product: string; writin
     blog: "Blog",
     game: "Is my job safe? · calculator",
     site: "Frazik · Cybersecurity and secure AI",
+    privacy: "Privacy",
+    cookies: "Cookie settings",
   },
   sr: {
     services: "Usluge",
@@ -55,6 +60,8 @@ const labelsByLocale: Record<Locale, { services: string; product: string; writin
     blog: "Blog",
     game: "Da li je moj posao bezbedan? · kalkulator",
     site: "Frazik · Kibernetička bezbednost i bezbedna AI",
+    privacy: "Privatnost",
+    cookies: "Podešavanja kolačića",
   },
 };
 const labels = labelsByLocale[locale];
@@ -107,6 +114,9 @@ const serviceLinks = serviceLinksByLocale[locale];
       <div class="footer-column">
         <p class="footer-heading">{labels.contact}</p>
         <a href={contactFormUrl} target="_blank" rel="noreferrer">{copy.nav.contact}</a>
+        <p class="footer-heading footer-heading-spaced">{labels.privacy}</p>
+        <a href={privacyPath[locale]}>{labels.privacy}</a>
+        <a href="#" data-cookie-settings>{labels.cookies}</a>
       </div>
     </nav>
   </div>
