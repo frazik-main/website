@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import type { Locale } from "../content/site";
 import { calculatorPath } from "../content/site";
 import { getCalculatorCopy } from "../content/calculatorCopy";
@@ -35,18 +35,27 @@ function intlLocale(locale: Locale) {
   return "en-US";
 }
 
-interface DetailProps {
-  profession: ScoredProfession;
-  locale: Locale;
+function sortQuery(sort: SortMode) {
+  return sort === "title" ? "" : `?sort=${sort}`;
 }
 
-function professionUrl(locale: Locale, id: string) {
-  const path = `${calculatorPath[locale]}${professionSlug(id)}/`;
+function professionUrl(locale: Locale, id: string, sort: SortMode) {
+  const path = `${calculatorPath[locale]}${professionSlug(id)}/${sortQuery(sort)}`;
   if (typeof window === "undefined") return path;
   return `${window.location.origin}${path}`;
 }
 
-function DetailPanel({ profession, locale }: DetailProps) {
+function isSortMode(value: string | null): value is SortMode {
+  return value === "title" || value === "exposure-desc" || value === "exposure-asc";
+}
+
+interface DetailProps {
+  profession: ScoredProfession;
+  locale: Locale;
+  sort: SortMode;
+}
+
+function DetailPanel({ profession, locale, sort }: DetailProps) {
   const copy = getCalculatorCopy(locale);
   const ui = copy.ui;
   const band = bandFor(profession.exposure);
@@ -56,7 +65,7 @@ function DetailPanel({ profession, locale }: DetailProps) {
   const [copied, setCopied] = useState(false);
 
   async function copyLink() {
-    const url = professionUrl(locale, profession.id);
+    const url = professionUrl(locale, profession.id, sort);
     try {
       await navigator.clipboard.writeText(url);
       setCopied(true);
@@ -171,6 +180,11 @@ export default function JobSafeCalculator({ locale = "sk", initialProfession }: 
   const detailRef = useRef<HTMLDivElement>(null);
   const compareLocale = locale === "sr" ? "sr" : locale === "sk" ? "sk" : "en";
 
+  useEffect(() => {
+    const value = new URLSearchParams(window.location.search).get("sort");
+    if (isSortMode(value) && value !== "title") setSort(value);
+  }, []);
+
   const sorted = useMemo(
     () => [...getProfessions(locale)].sort((left, right) => left.title.localeCompare(right.title, compareLocale)),
     [locale, compareLocale],
@@ -198,13 +212,24 @@ export default function JobSafeCalculator({ locale = "sk", initialProfession }: 
 
   const selected = filtered.find((item) => item.id === selectedId) ?? filtered[0] ?? null;
 
+  function updateUrl(pathname: string, nextSort: SortMode) {
+    if (typeof window === "undefined") return;
+    const nextUrl = `${pathname}${sortQuery(nextSort)}`;
+    const currentUrl = `${window.location.pathname}${window.location.search}`;
+    if (currentUrl !== nextUrl) {
+      window.history.replaceState({}, "", nextUrl);
+    }
+  }
+
+  function handleSortChange(nextSort: SortMode) {
+    setSort(nextSort);
+    updateUrl(window.location.pathname, nextSort);
+  }
+
   function selectProfession(id: string) {
     setSelectedId(id);
     if (typeof window !== "undefined") {
-      const nextPath = `${calculatorPath[locale]}${professionSlug(id)}/`;
-      if (window.location.pathname !== nextPath) {
-        window.history.replaceState({}, "", nextPath);
-      }
+      updateUrl(`${calculatorPath[locale]}${professionSlug(id)}/`, sort);
       if (window.matchMedia("(max-width: 900px)").matches) {
         window.setTimeout(() => {
           detailRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -270,7 +295,7 @@ export default function JobSafeCalculator({ locale = "sk", initialProfession }: 
               </label>
               <label className="js-select-wrap">
                 <span className="sr-only">{ui.sortLabel}</span>
-                <select value={sort} onChange={(event) => setSort(event.target.value as SortMode)}>
+                <select value={sort} onChange={(event) => handleSortChange(event.target.value as SortMode)}>
                   <option value="title">{ui.sortTitle}</option>
                   <option value="exposure-desc">{ui.sortExposureDesc}</option>
                   <option value="exposure-asc">{ui.sortExposureAsc}</option>
@@ -313,7 +338,7 @@ export default function JobSafeCalculator({ locale = "sk", initialProfession }: 
 
         <div className="js-detail-wrap" ref={detailRef}>
           {selected ? (
-            <DetailPanel key={selected.id} profession={selected} locale={locale} />
+            <DetailPanel key={selected.id} profession={selected} locale={locale} sort={sort} />
 
           ) : (
             <div className="js-detail js-detail-empty">
