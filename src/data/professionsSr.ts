@@ -183,6 +183,8 @@ export const professionsSr: Record<string, { title: string; why: string }> = {
   "mechanik-lietadiel": { title: "Mehaničar aviona", why: "Dijagnostika i dokumentacija se ubrzavaju, ali fizička provera, popravka i odgovornost za plovidbenost aviona ostaju na tehničaru." },
   "riadici-letovej-prevadzky": { title: "Kontrolor letenja", why: "AI sortira podatke o letovima i ukazuje na rizike, ali bezbedno upravljanje u realnom vremenu i komunikacija sa pilotima zahtevaju ljudsku procenu." },
   "letecky-dispecer": { title: "Dispečer leta / planer letova", why: "Planiranje ruta, goriva i vremenskih uslova je podatkovno i tekstualno zahtevno i AI ga znatno ubrzava; operativne odluke ostaju na dispečeru." },
+  "it-administrator": { title: "IT administrator", why: "Upravljanje korisnicima, mrežama, uređajima i softverom je digitalno i rutinsko; AI ubrzava skripte, tikete i dokumentaciju, ali reakcija na ispad i bezbednost ostaju na čoveku." },
+  "pocitacovy-technik": { title: "Serviser računara / kompjuterski tehničar", why: "Dijagnostika i instalacija softvera su delimično automatizovane, ali zamena komponenti, lemljenje i fizička popravka hardvera zahtevaju veštinu ruku." },
 };
 
 export const sectorSr: Record<string, string> = {

@@ -726,6 +726,14 @@ export const professionsEn: Record<string, { title: string; why: string }> = {
     title: "Flight Dispatcher",
     why: "Flight, fuel and weather planning is data- and text-heavy and greatly accelerated by AI; operational decisions remain with the dispatcher.",
   },
+  "it-administrator": {
+    title: "IT Administrator",
+    why: "Managing users, networks, devices and software is digital and routine; AI speeds up scripts, tickets and documentation, but incident response and security remain with people.",
+  },
+  "pocitacovy-technik": {
+    title: "Computer Technician / PC Repair",
+    why: "Diagnostics and software installation are partly automatable, but replacing components, soldering and physical hardware repair require hands-on skill.",
+  },
 };
 
 export const sectorEn: Record<string, string> = {

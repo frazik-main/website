@@ -2277,6 +2277,30 @@ export const professions: Profession[] = [
     digital: 80,
     physical: 25,
   },
+  {
+    id: "it-administrator",
+    title: "IT administrátor / správca IT",
+    sector: "IT",
+    salary: 2000,
+    demand: "vysoký",
+    why: "Správa používateľov, sietí, zariadení a softvéru je digitálna a rutinná; AI urýchli skripty, tickety aj dokumentáciu, no zásah pri výpadku a bezpečnosť zostávajú na človeku.",
+    textData: 58,
+    routine: 68,
+    digital: 92,
+    physical: 15,
+  },
+  {
+    id: "pocitacovy-technik",
+    title: "Počítačový technik / servis počítačov",
+    sector: "IT",
+    salary: 1400,
+    demand: "stredný",
+    why: "Diagnostika a inštalácia softvéru sú čiastočne automatizovateľné, ale výmena komponentov, spájkovanie a fyzická oprava hardvéru vyžadujú zručnosť.",
+    textData: 32,
+    routine: 55,
+    digital: 50,
+    physical: 80,
+  },
 ];
 
 export const scoredProfessions: ScoredProfession[] = professions.map(scoreProfession);
