@@ -130,6 +130,10 @@ function DetailPanel({ profession, locale, sort }: DetailProps) {
               <span>{advice.leverage}</span>
               <p>{advice.profile.leverage}</p>
             </div>
+            <div className="js-resilience-pivot">
+              <span>{advice.pivot}</span>
+              <p>{advice.profile.pivot}</p>
+            </div>
           </div>
         </section>
       )}

@@ -114,6 +114,7 @@ interface ResilienceLabels {
   focus: string;
   training: string;
   leverage: string;
+  pivot: string;
 }
 
 interface ResilienceProfileText {
@@ -129,6 +130,7 @@ const labels: Record<Locale, ResilienceLabels> = {
     focus: "Zamerajte sa na",
     training: "Školte sa v",
     leverage: "Najväčší zmysel má",
+    pivot: "Kam smerovať a na čo sa preskoliť",
   },
   en: {
     kicker: "Advice for exposed professions",
@@ -136,6 +138,7 @@ const labels: Record<Locale, ResilienceLabels> = {
     focus: "Focus on",
     training: "Train in",
     leverage: "Highest leverage move",
+    pivot: "Where to move and what to reskill into",
   },
   sr: {
     kicker: "Savet za izložene profesije",
@@ -143,6 +146,7 @@ const labels: Record<Locale, ResilienceLabels> = {
     focus: "Fokusirajte se na",
     training: "Obucite se u",
     leverage: "Najveći efekat ima",
+    pivot: "Kuda se usmeriti i na šta se prekvalifikovati",
   },
 };
 
@@ -320,12 +324,57 @@ const profiles: Record<Locale, Record<ResilienceProfile, ResilienceProfileText>>
   },
 };
 
+const pivots: Record<Locale, Record<ResilienceProfile, string>> = {
+  sk: {
+    admin: "Procesný špecialista, analytik prevádzkových dát alebo asistent projektového manažéra; pri záujme o IT tester softvéru, dátový analytik alebo správca nástrojov (Power Platform, ERP).",
+    finance: "Kontrolór alebo interný audítor, finančný analytik v controllingu, dátový analytik v finance alebo daňový poradca; ďalej certifikácia ACCA, CIA alebo daňové poradenstvo.",
+    legal: "Právnik s úzkou špecializáciou (IT a IP, compliance, M&A), mediátor, zmluvný alebo compliance špecialista; alternatíva je právna technológia a správa zmlúv.",
+    content: "Content stratég, brand manažér, marketingový analytik alebo produktový marketér; technickejší smer je UX obsah, video s AI pipeline alebo performance marketing.",
+    sales: "Správca kľúčových zákazníkov, obchodný alebo rozvojový manažér, produktový špecialista či nákupca; pomôže kurz vyjednávania a cudzí jazyk.",
+    tech: "Senior vývojár, softvérový alebo cloud architekt, bezpečnostný inžinier, ML/AI inžinier alebo technický produktový manažér; alternatíva je rola tech leada alebo konzultanta.",
+    security: "Bezpečnostný architekt, cloud security alebo AppSec inžinier, vedúci incident response alebo CISO; smerom k riadeniu rizika a súladu (GRC).",
+    management: "Prevádzkový alebo obchodný riaditeľ, vlastník procesu či konzultant pre zmenu; pri záujme o dáta produktový alebo projektový manažér s dátovou expertízou.",
+    education: "Edukačný dizajnér, tvorca kurzov, mentor alebo kouč, špecialista na vzdelávanie dospelých či online vzdelávanie; alternatíva je rozvoj ľudí v HR.",
+    logistics: "Disponent alebo špeditér s medzinárodnou agendou, dispečer, špecialista na dodávateľský reťazec alebo controlling logistiky; doplniť analytiku a prácu s TMS/ERP.",
+    aviation: "Bezpečnostný manažér alebo inšpektor, špecialista na ľudské faktory či automatizáciu riadenia; príbuzné je plánovanie a riadenie prevádzky (dispečing, ATC).",
+  },
+  en: {
+    admin: "Process specialist, operations data analyst or project management assistant; if interested in IT, software tester, data analyst or low code tool administrator (Power Platform, ERP).",
+    finance: "Controller or internal auditor, financial analyst in controlling, data analyst in finance or tax adviser; next step is ACCA, CIA or tax advisory certification.",
+    legal: "Lawyer with a focused specialisation (IT and IP, compliance, M&A), mediator, contract or compliance specialist; an alternative is legal technology and contract management.",
+    content: "Content strategist, brand manager, marketing analyst or product marketer; a more technical route is UX content, video with AI pipelines or performance marketing.",
+    sales: "Key account manager, business development or sales manager, product specialist or buyer; negotiation training and a foreign language help.",
+    tech: "Senior developer, software or cloud architect, security engineer, ML/AI engineer or technical product manager; an alternative is tech lead or consultant.",
+    security: "Security architect, cloud security or AppSec engineer, incident response lead or CISO; move toward risk management and compliance (GRC).",
+    management: "Operations or commercial director, process owner or change consultant; if you enjoy data, product or project manager with data expertise.",
+    education: "Learning designer, course creator, mentor or coach, adult education or online learning specialist; an alternative is people development in HR.",
+    logistics: "Freight forwarder or dispatcher with international accounts, supply chain specialist or logistics controller; add analytics and TMS/ERP skills.",
+    aviation: "Safety manager or inspector, human factors or automation oversight specialist; related paths are operations planning and dispatch or air traffic control.",
+  },
+  sr: {
+    admin: "Specijalista za procese, analitičar operativnih podataka ili asistent projektnog menadžera; ako vas zanima IT, tester softvera, analitičar podataka ili administrator low code alata (Power Platform, ERP).",
+    finance: "Kontrolor ili interni revizor, finansijski analitičar u kontrolingu, analitičar podataka u finansijama ili poreski savetnik; sledeći korak je ACCA, CIA ili sertifikat za poresko savetovanje.",
+    legal: "Pravnik sa uskom specijalizacijom (IT i IP, compliance, M&A), medijator, specijalista za ugovore ili compliance; alternativa je pravna tehnologija i upravljanje ugovorima.",
+    content: "Content strateg, brend menadžer, marketing analitičar ili produkt marketing menadžer; tehničkiji smer je UX sadržaj, video sa AI pipeline-ovima ili performance marketing.",
+    sales: "Menadžer ključnih klijenata, poslovni menadžer ili menadžer razvoja, produkt specijalista ili nabavljač; pomaže obuka iz pregovaranja i strani jezik.",
+    tech: "Senior developer, softverski ili cloud arhitekta, bezbednosni inženjer, ML/AI inženjer ili tehnički produkt menadžer; alternativa je tech lead ili konsultant.",
+    security: "Bezbednosni arhitekta, cloud security ili AppSec inženjer, vođa reakcije na incidente ili CISO; smer ka upravljanju rizikom i usklađenosti (GRC).",
+    management: "Operativni ili komercijalni direktor, vlasnik procesa ili konsultant za promene; ako vas zanimaju podaci, produkt ili projekt menadžer sa podatkovnom ekspertizom.",
+    education: "Dizajner učenja, tvorac kurseva, mentor ili coach, specijalista za obrazovanje odraslih ili online učenje; alternativa je razvoj ljudi u HR-u.",
+    logistics: "Špediter ili dispečer sa međunarodnim klijentima, specijalista za lanac snabdevanja ili kontroling logistike; dodajte analitiku i rad u TMS/ERP sistemima.",
+    aviation: "Bezbednosni menadžer ili inspektor, specijalista za ljudske faktore ili nadzor automatizacije; srodni smerovi su planiranje i upravljanje operacijama (dispečing, ATC).",
+  },
+};
+
 export function getResilienceAdvice(locale: Locale, professionId: string, exposure: number) {
   if (exposure < resilienceThreshold) return null;
   const profileKey = resilienceProfileByProfession[professionId];
   if (!profileKey) return null;
   return {
     ...labels[locale],
-    profile: profiles[locale][profileKey],
+    profile: {
+      ...profiles[locale][profileKey],
+      pivot: pivots[locale][profileKey],
+    },
   };
 }

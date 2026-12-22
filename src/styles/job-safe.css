@@ -615,6 +615,12 @@
   font-weight: 500;
 }
 
+.js-resilience-pivot {
+  grid-column: 1 / -1;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(31, 94, 82, 0.18);
+}
+
 .js-detail-section {
   padding: 1.5rem 0;
   border-bottom: 1px solid var(--js-line);
