@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import SecurityCharts from "./SecurityCharts.astro";
 import { scoredProfessions } from "../data/aiExposure";
 import type { Locale } from "../content/site";
 import {
@@ -34,19 +35,19 @@ const professionCount = scoredProfessions.length;
 const gameByLocale = {
   sk: {
     number: "Kalkulačka",
-    title: "AI riziko kalkulačka",
+    title: "Je moja práca v bezpečí? — kalkulačka pre Frazik",
     intro: `Zistite, ako veľmi je vaša profesia vystavená umelej inteligencii. ${professionCount} povolaní, rozklad úloh a dáta z Profesia.sk.`,
     cta: "Otvoriť kalkulačku",
   },
   en: {
     number: "Calculator",
-    title: "AI Risk Calculator",
+    title: "Is my job safe? — calculator for Frazik",
     intro: `See how exposed your profession is to artificial intelligence. ${professionCount} Slovak labour-market roles, a task breakdown and data from Profesia.sk.`,
     cta: "Open calculator",
   },
   sr: {
     number: "Kalkulator",
-    title: "AI kalkulator rizika",
+    title: "Da li je moj posao bezbedan? — kalkulator za Frazik",
     intro: `Saznajte koliko je vaša profesija izložena veštačkoj inteligenciji. ${professionCount} zanimanja sa slovačkog tržišta rada, razlaganje zadataka i podaci sa Profesia.sk.`,
     cta: "Otvori kalkulator",
   },
@@ -78,6 +79,8 @@ const game = gameByLocale[locale];
         ))}
       </div>
     </section>
+
+    <SecurityCharts locale={locale} />
 
     <section class="product-feature" aria-labelledby="product-heading">
       <div>

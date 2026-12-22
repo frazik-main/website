@@ -1,0 +1,589 @@
+---
+import type { Locale } from "../content/site";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "sk" } = Astro.props;
+
+const enisaUrl = "https://enisa.europa.eu/sites/default/files/2025-10/ENISA%20Threat%20Landscape%202025%20Booklet.pdf";
+const dbirUrl = "https://www.verizon.com/business/resources/reports/2025-dbir-data-breach-investigations-report.pdf";
+
+const copyByLocale = {
+  sk: {
+    eyebrow: "Kyberbezpečnosť v číslach",
+    title: "Dáta, ktoré stoja za rozhodnutiami",
+    lead: "Dva nezávislé verejné reporty ukazujú, kde sa incidenty naozaj začínajú. Bez strašenia, s uvedeným zdrojom.",
+    enisa: {
+      source: "ENISA · Threat Landscape 2025",
+      title: "Väčšina útokov začína pri človeku",
+      text: "Šesť z desiatich prvotných prienikov v EÚ sa začalo phishingom alebo sociálnym inžinierstvom. Nie prelomením firewallu.",
+      aria: "Mriežka 100 bodov: 60 phishing a sociálne inžinierstvo, 21 zneužitie zraniteľností, 10 botnety, 9 ostatné",
+      legend: [
+        ["phish", "Phishing a sociálne inžinierstvo", "60 %"],
+        ["vuln", "Zneužitie zraniteľností", "21 %"],
+        ["botnet", "Botnety", "10 %"],
+        ["other", "Ostatné", "9 %"],
+      ],
+      note: "Zaokrúhlené na celé percentá. Phishing zahŕňa malspam, vishing a malvertising. Zdroj:",
+    },
+    third: {
+      source: "Verizon DBIR 2025",
+      title: "Každý tretí incident má účasť tretej strany",
+      text: "Podiel incidentov, pri ktorých bola zapojená tretia strana, sa medziročne zdvojnásobil.",
+      bar2024: "2024",
+      bar2025: "2025",
+      badge: "2× nárast",
+      note: "Zdroj:",
+    },
+    vectors: {
+      source: "Verizon DBIR 2025",
+      title: "Tri najčastejšie vstupy útočníka",
+      text: "Podiel prvotných vektorov pri ohrozených údajoch.",
+      labels: [
+        ["credential", "Ukradnuté prihlasovacie údaje", "22 %"],
+        ["vuln", "Zneužitie zraniteľností", "20 %"],
+        ["phish", "Phishing", "16 %"],
+      ],
+      note: "Zdroj:",
+    },
+    disclaimer:
+      "Grafy vychádzajú z verejných reportov ENISA Threat Landscape 2025 a Verizon Data Breach Investigations Report 2025. Čísla sú zaokrúhlené a opisujú zistenia v skúmaných vzorkách, nie každý incident na svete.",
+  },
+  en: {
+    eyebrow: "Cybersecurity in numbers",
+    title: "The data behind the decisions",
+    lead: "Two independent public reports show where incidents really begin. No fear, sources included.",
+    enisa: {
+      source: "ENISA · Threat Landscape 2025",
+      title: "Most attacks start with a person",
+      text: "Six out of ten initial intrusions in the EU started with phishing or social engineering. Not with breaking through a firewall.",
+      aria: "Grid of 100 dots: 60 phishing and social engineering, 21 vulnerability exploitation, 10 botnets, 9 other",
+      legend: [
+        ["phish", "Phishing and social engineering", "60 %"],
+        ["vuln", "Vulnerability exploitation", "21 %"],
+        ["botnet", "Botnets", "10 %"],
+        ["other", "Other", "9 %"],
+      ],
+      note: "Rounded to whole percentages. Phishing includes malspam, vishing and malvertising. Source:",
+    },
+    third: {
+      source: "Verizon DBIR 2025",
+      title: "One in three incidents involves a third party",
+      text: "The share of incidents involving a third party doubled year on year.",
+      bar2024: "2024",
+      bar2025: "2025",
+      badge: "2× increase",
+      note: "Source:",
+    },
+    vectors: {
+      source: "Verizon DBIR 2025",
+      title: "The three most common attacker entry points",
+      text: "Share of initial vectors in breaches.",
+      labels: [
+        ["credential", "Stolen credentials", "22 %"],
+        ["vuln", "Vulnerability exploitation", "20 %"],
+        ["phish", "Phishing", "16 %"],
+      ],
+      note: "Source:",
+    },
+    disclaimer:
+      "Charts are based on the public ENISA Threat Landscape 2025 and Verizon Data Breach Investigations Report 2025. Figures are rounded and describe findings within the studied samples, not every incident worldwide.",
+  },
+  sr: {
+    eyebrow: "Kibernetička bezbednost u brojevima",
+    title: "Podaci koji stoje iza odluka",
+    lead: "Dva nezavisna javna izveštaja pokazuju gde incidenti zaista počinju. Bez zastrašivanja, sa navedenim izvorom.",
+    enisa: {
+      source: "ENISA · Threat Landscape 2025",
+      title: "Većina napada počinje kod čoveka",
+      text: "Šest od deset prvobitnih prodora u EU počelo je phishingom ili socijalnim inženjeringom. Ne probijanjem firewall-a.",
+      aria: "Mreža od 100 tačaka: 60 phishing i socijalni inženjering, 21 iskorišćavanje ranjivosti, 10 botneti, 9 ostalo",
+      legend: [
+        ["phish", "Phishing i socijalni inženjering", "60 %"],
+        ["vuln", "Iskorišćavanje ranjivosti", "21 %"],
+        ["botnet", "Botneti", "10 %"],
+        ["other", "Ostalo", "9 %"],
+      ],
+      note: "Zaokruženo na cele procente. Phishing obuhvata malspam, vishing i malvertising. Izvor:",
+    },
+    third: {
+      source: "Verizon DBIR 2025",
+      title: "Svaki treći incident uključuje treću stranu",
+      text: "Udeo incidenata u kojima je učestvovala treća strana udvostručio se u odnosu na prethodnu godinu.",
+      bar2024: "2024",
+      bar2025: "2025",
+      badge: "2× rast",
+      note: "Izvor:",
+    },
+    vectors: {
+      source: "Verizon DBIR 2025",
+      title: "Tri najčešća ulaza za napadača",
+      text: "Udeo prvobitnih vektora kod kompromitovanih podataka.",
+      labels: [
+        ["credential", "Ukradeni podaci za prijavu", "22 %"],
+        ["vuln", "Iskorišćavanje ranjivosti", "20 %"],
+        ["phish", "Phishing", "16 %"],
+      ],
+      note: "Izvor:",
+    },
+    disclaimer:
+      "Grafike se zasnivaju na javnim izveštajima ENISA Threat Landscape 2025 i Verizon Data Breach Investigations Report 2025. Brojevi su zaokruženi i opisuju nalaze u istraživanim uzorcima, ne svaki incident u svetu.",
+  },
+} as const;
+
+const copy = copyByLocale[locale];
+
+const dots = [
+  ...Array.from({ length: 60 }, () => "phish"),
+  ...Array.from({ length: 21 }, () => "vuln"),
+  ...Array.from({ length: 10 }, () => "botnet"),
+  ...Array.from({ length: 9 }, () => "other"),
+];
+---
+
+<section class="fz-charts" aria-labelledby="fz-charts-heading">
+  <div class="fz-charts-head">
+    <p class="eyebrow">{copy.eyebrow}</p>
+    <h2 id="fz-charts-heading">{copy.title}</h2>
+    <p>{copy.lead}</p>
+  </div>
+
+  <article class="fz-card fz-card-wide fz-card-enisa">
+    <div class="fz-card-copy">
+      <p class="fz-source">{copy.enisa.source}</p>
+      <h3>{copy.enisa.title}</h3>
+      <p>{copy.enisa.text}</p>
+    </div>
+    <div class="fz-enisa-body">
+      <div class="fz-dots" role="img" aria-label={copy.enisa.aria}>
+        {dots.map((kind) => <i class={`fz-dot fz-dot-${kind}`} />)}
+      </div>
+      <div class="fz-legend">
+        <div class="fz-big-stat">
+          <strong>60<span>%</span></strong>
+          <small>{copy.enisa.legend[0][1]}</small>
+        </div>
+        <ul>
+          {copy.enisa.legend.map(([kind, label, value]) => (
+            <li>
+              <span class={`fz-key fz-key-${kind}`} />
+              <span class="fz-legend-label">{label}</span>
+              <strong>{value}</strong>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+    <p class="fz-note">
+      {copy.enisa.note}{" "}
+      <a href={enisaUrl} target="_blank" rel="noreferrer">ENISA Threat Landscape 2025</a>
+    </p>
+  </article>
+
+  <div class="fz-two">
+    <article class="fz-card fz-card-third">
+      <p class="fz-source">{copy.third.source}</p>
+      <h3>{copy.third.title}</h3>
+      <p>{copy.third.text}</p>
+      <div class="fz-compare">
+        <span class="fz-badge">{copy.third.badge}</span>
+        <div class="fz-compare-row">
+          <span class="fz-compare-year">{copy.third.bar2024}</span>
+          <div class="fz-track"><i style="--bar: 50%" /></div>
+          <strong>15 %</strong>
+        </div>
+        <div class="fz-compare-row fz-compare-row-strong">
+          <span class="fz-compare-year">{copy.third.bar2025}</span>
+          <div class="fz-track"><i style="--bar: 100%" /></div>
+          <strong>30 %</strong>
+        </div>
+      </div>
+      <p class="fz-note">
+        {copy.third.note}{" "}
+        <a href={dbirUrl} target="_blank" rel="noreferrer">Verizon DBIR 2025</a>
+      </p>
+    </article>
+
+    <article class="fz-card fz-card-vectors">
+      <p class="fz-source">{copy.vectors.source}</p>
+      <h3>{copy.vectors.title}</h3>
+      <p>{copy.vectors.text}</p>
+      <div class="fz-vectors">
+        {copy.vectors.labels.map(([kind, label, value]) => (
+          <div class="fz-vector-row">
+            <div class="fz-vector-head">
+              <span>{label}</span>
+              <strong>{value}</strong>
+            </div>
+            <div class="fz-track">
+              <i class={`fz-fill-${kind}`} style={`--bar: ${value.replace(" %", "%")}`} />
+            </div>
+          </div>
+        ))}
+      </div>
+      <p class="fz-note">
+        {copy.vectors.note}{" "}
+        <a href={dbirUrl} target="_blank" rel="noreferrer">Verizon DBIR 2025</a>
+      </p>
+    </article>
+  </div>
+
+  <p class="fz-disclaimer">{copy.disclaimer}</p>
+</section>
+
+<style>
+  .fz-charts {
+    margin-top: 5rem;
+    padding-top: 2.8rem;
+    border-top: 1px solid var(--divider);
+    --fz-green: #1f5e52;
+    --fz-ochre: #b08a3e;
+    --fz-slate: #6b7f95;
+    --fz-other: #dcd9d1;
+    --fz-ink: #1b1d1e;
+    --fz-muted: #656a69;
+    --fz-line: rgba(23, 25, 26, 0.11);
+    --fz-surface: #fbfaf7;
+  }
+
+  .fz-charts-head {
+    max-width: 640px;
+    margin-bottom: 1.75rem;
+  }
+
+  .fz-charts-head h2 {
+    margin: 0.3rem 0 0.7rem;
+    font-size: clamp(1.9rem, 3.6vw, 2.5rem);
+    font-weight: 300;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    color: var(--fz-ink);
+  }
+
+  .fz-charts-head p:not(.eyebrow) {
+    margin: 0;
+    color: var(--fz-muted);
+    font-size: 0.96rem;
+    line-height: 1.65;
+  }
+
+  .fz-card {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(1.3rem, 2.6vw, 1.85rem);
+    background: #fff;
+    border: 1px solid var(--fz-line);
+    border-radius: 14px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+  }
+
+  .fz-card h3 {
+    margin: 0.35rem 0 0.5rem;
+    color: var(--fz-ink);
+    font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -0.025em;
+  }
+
+  .fz-card p:not(.fz-source):not(.fz-note) {
+    margin: 0;
+    color: var(--fz-muted);
+    font-size: 0.88rem;
+    line-height: 1.6;
+  }
+
+  .fz-source {
+    margin: 0;
+    color: var(--fz-muted);
+    font-size: 0.67rem;
+    font-weight: 600;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+  }
+
+  .fz-note {
+    margin: auto 0 0;
+    padding-top: 1rem;
+    color: #8f9493;
+    font-size: 0.72rem;
+    line-height: 1.55;
+  }
+
+  .fz-note a {
+    color: var(--fz-ink);
+    text-decoration: underline;
+    text-decoration-color: rgba(27, 29, 30, 0.3);
+    text-underline-offset: 2px;
+  }
+
+  .fz-card-enisa {
+    border-top: 3px solid var(--fz-green);
+  }
+
+  .fz-card-wide {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: 1rem 2.5rem;
+    align-items: center;
+    margin-bottom: 1.1rem;
+  }
+
+  .fz-card-enisa .fz-note {
+    grid-column: 1 / -1;
+    margin-top: 0.4rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--fz-line);
+  }
+
+  .fz-card-copy {
+    align-self: start;
+  }
+
+  .fz-enisa-body {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: clamp(1.25rem, 3vw, 2.25rem);
+    align-items: center;
+    padding: 1rem 1.15rem;
+    background: var(--fz-surface);
+    border: 1px solid rgba(23, 25, 26, 0.07);
+    border-radius: 10px;
+  }
+
+  .fz-dots {
+    display: grid;
+    grid-template-columns: repeat(10, 17px);
+    gap: 5px;
+  }
+
+  .fz-dot {
+    display: block;
+    width: 17px;
+    height: 17px;
+    border-radius: 3px;
+  }
+
+  .fz-dot-phish, .fz-key-phish { background: var(--fz-green); }
+  .fz-dot-vuln, .fz-key-vuln { background: var(--fz-ochre); }
+  .fz-dot-botnet, .fz-key-botnet { background: var(--fz-slate); }
+  .fz-dot-other, .fz-key-other { background: var(--fz-other); }
+
+  .fz-big-stat {
+    margin-bottom: 0.95rem;
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid var(--fz-line);
+  }
+
+  .fz-big-stat strong {
+    display: block;
+    color: var(--fz-green);
+    font-size: clamp(2.8rem, 5vw, 3.8rem);
+    font-weight: 300;
+    line-height: 0.95;
+    letter-spacing: -0.045em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .fz-big-stat strong span {
+    margin-left: 0.15rem;
+    font-size: 0.42em;
+    font-weight: 400;
+    vertical-align: 0.45em;
+    letter-spacing: 0;
+  }
+
+  .fz-big-stat small {
+    display: block;
+    margin-top: 0.35rem;
+    color: var(--fz-muted);
+    font-size: 0.74rem;
+    line-height: 1.4;
+  }
+
+  .fz-legend ul {
+    display: grid;
+    gap: 0.45rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .fz-legend li {
+    display: grid;
+    grid-template-columns: 9px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.55rem;
+    color: var(--fz-muted);
+    font-size: 0.77rem;
+    line-height: 1.35;
+  }
+
+  .fz-legend li strong {
+    color: var(--fz-ink);
+    font-size: 0.78rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .fz-key {
+    display: block;
+    width: 9px;
+    height: 9px;
+    border-radius: 2px;
+  }
+
+  .fz-two {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.1rem;
+  }
+
+  .fz-card-third {
+    border-top: 3px solid var(--fz-ochre);
+  }
+
+  .fz-card-vectors {
+    border-top: 3px solid var(--fz-slate);
+  }
+
+  .fz-compare {
+    position: relative;
+    display: grid;
+    gap: 0.8rem;
+    margin: 1.4rem 0 1rem;
+    padding: 1.15rem 1rem 1.05rem;
+    background: var(--fz-surface);
+    border: 1px solid rgba(23, 25, 26, 0.07);
+    border-radius: 10px;
+  }
+
+  .fz-badge {
+    position: absolute;
+    top: -0.7rem;
+    right: 0.9rem;
+    padding: 0.2rem 0.55rem;
+    color: #fff;
+    background: var(--fz-ochre);
+    border-radius: 99px;
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+
+  .fz-compare-row {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr) 2.6rem;
+    align-items: center;
+    gap: 0.65rem;
+    color: var(--fz-muted);
+    font-size: 0.75rem;
+  }
+
+  .fz-compare-row strong {
+    color: var(--fz-muted);
+    font-size: 0.78rem;
+    font-weight: 500;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .fz-compare-row-strong {
+    color: var(--fz-ink);
+    font-weight: 600;
+  }
+
+  .fz-compare-row-strong strong {
+    color: var(--fz-ink);
+    font-weight: 600;
+  }
+
+  .fz-track {
+    height: 9px;
+    overflow: hidden;
+    background: #eceae4;
+    border-radius: 99px;
+  }
+
+  .fz-track i {
+    display: block;
+    width: var(--bar);
+    height: 100%;
+    background: var(--fz-ochre);
+    border-radius: inherit;
+    opacity: 0.45;
+  }
+
+  .fz-compare-row-strong .fz-track i {
+    opacity: 1;
+  }
+
+  .fz-vectors {
+    display: grid;
+    gap: 1rem;
+    margin: 1.35rem 0 1rem;
+    padding: 1.15rem 1rem 1.2rem;
+    background: var(--fz-surface);
+    border: 1px solid rgba(23, 25, 26, 0.07);
+    border-radius: 10px;
+  }
+
+  .fz-vector-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.42rem;
+    color: var(--fz-ink);
+    font-size: 0.79rem;
+  }
+
+  .fz-vector-head strong {
+    font-size: 0.8rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .fz-vectors .fz-track i {
+    opacity: 1;
+  }
+
+  .fz-fill-credential { background: var(--fz-slate); }
+  .fz-fill-vuln { background: var(--fz-ochre); }
+  .fz-fill-phish { background: var(--fz-green); }
+
+  .fz-disclaimer {
+    max-width: 760px;
+    margin: 1.4rem 0 0;
+    color: #8f9493;
+    font-size: 0.76rem;
+    line-height: 1.65;
+  }
+
+  @media (max-width: 860px) {
+    .fz-card-wide {
+      grid-template-columns: 1fr;
+    }
+
+    .fz-two {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .fz-enisa-body {
+      grid-template-columns: 1fr;
+    }
+
+    .fz-dots {
+      grid-template-columns: repeat(10, 20px);
+    }
+
+    .fz-dot {
+      width: 20px;
+      height: 20px;
+    }
+  }
+</style>

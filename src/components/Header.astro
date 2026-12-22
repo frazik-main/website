@@ -19,9 +19,9 @@ const locale = Astro.props.locale ?? "sk";
 const homePath = localeHomePath[locale];
 
 const copyByLocale: Record<Locale, { about: string; services: string; sentinel: string; game: string; blog: string; contact: string }> = {
-  sk: { about: "O Fraziku", services: "Služby", sentinel: "Sentinel", game: "Kalkulačka", blog: "Blog", contact: "Kontakt" },
-  en: { about: "About", services: "Services", sentinel: "Sentinel", game: "Calculator", blog: "Blog", contact: "Contact" },
-  sr: { about: "O Fraziku", services: "Usluge", sentinel: "Sentinel", game: "Kalkulator", blog: "Blog", contact: "Kontakt" },
+  sk: { about: "O Fraziku", services: "Služby", sentinel: "Sentinel", game: "AI riziko kalkulačka", blog: "Blog", contact: "Kontakt" },
+  en: { about: "About", services: "Services", sentinel: "Sentinel", game: "AI risk calculator", blog: "Blog", contact: "Contact" },
+  sr: { about: "O Fraziku", services: "Usluge", sentinel: "Sentinel", game: "AI kalkulator rizika", blog: "Blog", contact: "Kontakt" },
 };
 const copy = copyByLocale[locale];
 
