@@ -2,18 +2,18 @@ import type { Locale } from "./site";
 
 export const calculatorCopy = {
   sk: {
-    appName: "Je moja práca v bezpečí? — kalkulačka pre Frazik",
+    appName: "AI riziko kalkulačka pre Frazik",
     appDescription: "Kalkulačka vystavenia práce voči umelej inteligencii pre slovenský trh práce.",
-    seoTitle: "Je moja práca v bezpečí? — kalkulačka pre Frazik",
+    seoTitle: "AI riziko kalkulačka — ako je vaša práca vystavená AI",
     seoDescription: (count: number) =>
       `Zistite, ako veľmi je vaša profesia vystavená umelej inteligencii. ${count} profesií slovenského trhu, rozklad úloh a dáta z Profesia.sk.`,
-    seoProfessionTitle: (title: string, exposure: number) => `${title} a AI: vystavenie ${exposure}/100 — kalkulačka pre Frazik`,
+    seoProfessionTitle: (title: string, exposure: number) => `${title} a AI: vystavenie ${exposure}/100 — AI riziko kalkulačka`,
     seoProfessionDescription: (title: string, why: string) => `${title}: ${why}`,
     hero: {
       brand: "Frazik",
       descriptor: "Kalkulačka pre Frazik",
-      line1: "Je moja práca",
-      line2: "v bezpečí?",
+      line1: "AI riziko",
+      line2: "kalkulačka",
       lead: "Zistite, ako veľmi je vaša profesia na slovenskom trhu vystavená umelej inteligencii.",
       text: (count: number) =>
         `Vyberte si z ${count} povolaní, pozrite si mieru vystavenia, rozklad pracovných úloh a trhové údaje. Bez registrácie a bez odhadovania — výsledok hneď.`,
@@ -165,7 +165,7 @@ export const calculatorCopy = {
       ],
       disclaimerStrong: "Dôležité:",
       disclaimer:
-        "Je moja práca v bezpečí? (kalkulačka pre Frazik) je vzdelávacia pomôcka a experiment Frazika. Skóre je zjednodušený model určený na zamyslenie a rozhovor o budúcnosti práce — nie je kariérnym, investičným ani právnym poradenstvom a nepredpovedá stratu konkrétneho zamestnania. Profesia.sk je obchodná značka spoločnosti Alma Career; táto kalkulačka s ňou nie je nijako spojená ani ňou schválená.",
+        "AI riziko kalkulačka (Frazik) je vzdelávacia pomôcka a experiment Frazika. Skóre je zjednodušený model určený na zamyslenie a rozhovor o budúcnosti práce — nie je kariérnym, investičným ani právnym poradenstvom a nepredpovedá stratu konkrétneho zamestnania. Profesia.sk je obchodná značka spoločnosti Alma Career; táto kalkulačka s ňou nie je nijako spojená ani ňou schválená.",
     },
     cta: {
       title: "Potrebujete s AI vo firme poradiť?",
@@ -176,18 +176,18 @@ export const calculatorCopy = {
     },
   },
   en: {
-    appName: "Is my job safe? — calculator for Frazik",
+    appName: "AI Risk Calculator for Frazik",
     appDescription: "AI exposure calculator for the Slovak labour market.",
-    seoTitle: "Is my job safe? — calculator for Frazik",
+    seoTitle: "AI Risk Calculator — how exposed is your job to AI",
     seoDescription: (count: number) =>
       `See how exposed your profession is to artificial intelligence. ${count} Slovak labour-market roles, a task breakdown and data from Profesia.sk.`,
-    seoProfessionTitle: (title: string, exposure: number) => `${title} and AI: ${exposure}/100 exposure — calculator for Frazik`,
+    seoProfessionTitle: (title: string, exposure: number) => `${title} and AI: ${exposure}/100 exposure — AI Risk Calculator`,
     seoProfessionDescription: (title: string, why: string) => `${title}: ${why}`,
     hero: {
       brand: "Frazik",
       descriptor: "Calculator for Frazik",
-      line1: "Is my job",
-      line2: "safe?",
+      line1: "AI Risk",
+      line2: "Calculator",
       lead: "See how exposed your profession is to artificial intelligence on the Slovak labour market.",
       text: (count: number) =>
         `Choose from ${count} professions, review the exposure score, the task breakdown and labour-market data. No registration and no guessing — get the result immediately.`,
@@ -339,7 +339,7 @@ export const calculatorCopy = {
       ],
       disclaimerStrong: "Important:",
       disclaimer:
-        "Is my job safe? (calculator for Frazik) is an educational tool and an experiment by Frazik. The score is a simplified model meant to prompt reflection and conversation about the future of work — it is not career, investment or legal advice and does not predict the loss of any specific job. Profesia.sk is a trademark of Alma Career; this calculator is not affiliated with or endorsed by the company.",
+        "AI Risk Calculator (Frazik) is an educational tool and an experiment by Frazik. The score is a simplified model meant to prompt reflection and conversation about the future of work — it is not career, investment or legal advice and does not predict the loss of any specific job. Profesia.sk is a trademark of Alma Career; this calculator is not affiliated with or endorsed by the company.",
     },
     cta: {
       title: "Need advice on AI in your company?",
@@ -350,18 +350,18 @@ export const calculatorCopy = {
     },
   },
   sr: {
-    appName: "Da li je moj posao bezbedan? — kalkulator za Frazik",
+    appName: "AI kalkulator rizika za Frazik",
     appDescription: "Kalkulator izloženosti posla veštačkoj inteligenciji za tržište rada Slovačke.",
-    seoTitle: "Da li je moj posao bezbedan? — kalkulator za Frazik",
+    seoTitle: "AI kalkulator rizika — koliko je vaš posao izložen AI",
     seoDescription: (count: number) =>
       `Saznajte koliko je vaša profesija izložena veštačkoj inteligenciji. ${count} zanimanja sa slovačkog tržišta rada, razlaganje zadataka i podaci sa Profesia.sk.`,
-    seoProfessionTitle: (title: string, exposure: number) => `${title} i AI: izloženost ${exposure}/100 — kalkulator za Frazik`,
+    seoProfessionTitle: (title: string, exposure: number) => `${title} i AI: izloženost ${exposure}/100 — AI kalkulator rizika`,
     seoProfessionDescription: (title: string, why: string) => `${title}: ${why}`,
     hero: {
       brand: "Frazik",
       descriptor: "Kalkulator za Frazik",
-      line1: "Da li je moj posao",
-      line2: "bezbedan?",
+      line1: "AI kalkulator",
+      line2: "rizika",
       lead: "Saznajte koliko je vaša profesija izložena veštačkoj inteligenciji na slovačkom tržištu rada.",
       text: (count: number) =>
         `Izaberite jednu od ${count} profesija, pogledajte nivo izloženosti, razlaganje radnih zadataka i podatke o tržištu. Bez registracije i bez pogađanja — rezultat odmah.`,
@@ -513,7 +513,7 @@ export const calculatorCopy = {
       ],
       disclaimerStrong: "Važno:",
       disclaimer:
-        "Da li je moj posao bezbedan? (kalkulator za Frazik) je obrazovna pomoć i eksperiment Frazika. Rezultat je pojednostavljen model namenjen razmišljanju i razgovoru o budućnosti rada — nije karijerno, investiciono ni pravno savetovanje i ne predviđa gubitak konkretnog radnog mesta. Profesia.sk je trgovačka marka kompanije Alma Career; ovaj kalkulator nije povezan sa njom niti je ona odobrila.",
+        "AI kalkulator rizika (Frazik) je obrazovna pomoć i eksperiment Frazika. Rezultat je pojednostavljen model namenjen razmišljanju i razgovoru o budućnosti rada — nije karijerno, investiciono ni pravno savetovanje i ne predviđa gubitak konkretnog radnog mesta. Profesia.sk je trgovačka marka kompanije Alma Career; ovaj kalkulator nije povezan sa njom niti je ona odobrila.",
     },
     cta: {
       title: "Potrebna vam je pomoć sa AI u firmi?",
