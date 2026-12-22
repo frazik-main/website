@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react"
 import type { Locale } from "../content/site";
 import { calculatorPath } from "../content/site";
 import { getCalculatorCopy } from "../content/calculatorCopy";
+import { getResilienceAdvice } from "../content/resilienceAdvice";
 import { bandFor, exposureWeights, professionSlug, type ScoredProfession } from "../data/aiExposure";
 import { getProfessions } from "../data/localizeProfessions";
 
@@ -62,6 +63,7 @@ function DetailPanel({ profession, locale, sort }: DetailProps) {
   const bandCopy = copy.bands[band.key];
   const demandKey = profession.demand as keyof typeof ui.demandLabels;
   const demandLabel = ui.demandLabels[demandKey] ?? profession.demand;
+  const advice = getResilienceAdvice(locale, profession.id, profession.exposure);
   const [copied, setCopied] = useState(false);
 
   async function copyLink() {
@@ -110,6 +112,27 @@ function DetailPanel({ profession, locale, sort }: DetailProps) {
           <p className="js-band-blurb">{bandCopy.blurb}</p>
         </div>
       </div>
+
+      {advice && (
+        <section className="js-resilience" aria-labelledby={`resilience-${profession.id}`}>
+          <p className="js-resilience-kicker">{advice.kicker}</p>
+          <h3 id={`resilience-${profession.id}`}>{advice.title}</h3>
+          <div className="js-resilience-grid">
+            <div>
+              <span>{advice.focus}</span>
+              <p>{advice.profile.focus}</p>
+            </div>
+            <div>
+              <span>{advice.training}</span>
+              <p>{advice.profile.training}</p>
+            </div>
+            <div className="js-resilience-key">
+              <span>{advice.leverage}</span>
+              <p>{advice.profile.leverage}</p>
+            </div>
+          </div>
+        </section>
+      )}
 
       <div className="js-detail-section">
         <h3>{ui.whyTitle}</h3>
