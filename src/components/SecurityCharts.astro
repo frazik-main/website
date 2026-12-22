@@ -48,6 +48,31 @@ const copyByLocale = {
       ],
       note: "Zdroj:",
     },
+    ransomware: {
+      source: "Verizon DBIR 2025",
+      title: "Ransomware je v 44 % incidentov",
+      text: "Ransomware bol prítomný takmer v každom druhom skúmanom incidente. Častejšie než vlani, no obete čoraz častejšie odmietajú platiť.",
+      aria: "Graf: 44 % incidentov malo prítomný ransomware",
+      caption: "Podiel incidentov s ransomware",
+      facts: [
+        ["Rok 2024", "32 %"],
+        ["Obete, ktoré odmietli platiť", "64 %"],
+        ["Medián výkupného", "115 000 $"],
+      ],
+      note: "Zdroj:",
+    },
+    ddos: {
+      source: "ENISA · Threat Landscape 2025",
+      title: "DDoS dominuje počtom incidentov",
+      text: "Takmer štyri z piatich hlásených incidentov v EÚ boli DDoS útoky. Väčšinou išlo o útoky s nízkym dopadom, no dokážu odstaviť službu na hodiny.",
+      aria: "Graf: 77 % hlásených incidentov v EÚ boli DDoS útoky",
+      caption: "Podiel DDoS na hlásených incidentoch",
+      facts: [
+        ["Najviac zasiahnutý sektor", "Verejná správa 38,5 %"],
+        ["Hlavný pôvodca útokov", "Hacktivisti"],
+      ],
+      note: "Zdroj:",
+    },
     disclaimer:
       "Grafy vychádzajú z verejných reportov ENISA Threat Landscape 2025 a Verizon Data Breach Investigations Report 2025. Čísla sú zaokrúhlené a opisujú zistenia v skúmaných vzorkách, nie každý incident na svete.",
   },
@@ -85,6 +110,31 @@ const copyByLocale = {
         ["credential", "Stolen credentials", "22 %"],
         ["vuln", "Vulnerability exploitation", "20 %"],
         ["phish", "Phishing", "16 %"],
+      ],
+      note: "Source:",
+    },
+    ransomware: {
+      source: "Verizon DBIR 2025",
+      title: "Ransomware appears in 44% of incidents",
+      text: "Ransomware was present in almost every second incident studied. More often than last year, yet victims increasingly refuse to pay.",
+      aria: "Chart: 44% of incidents involved ransomware",
+      caption: "Share of incidents with ransomware",
+      facts: [
+        ["Year 2024", "32 %"],
+        ["Victims who refused to pay", "64 %"],
+        ["Median ransom payment", "$115,000"],
+      ],
+      note: "Source:",
+    },
+    ddos: {
+      source: "ENISA · Threat Landscape 2025",
+      title: "DDoS dominates incident volume",
+      text: "Almost four in five reported incidents in the EU were DDoS attacks. Most had low impact, yet they can take a service offline for hours.",
+      aria: "Chart: 77% of reported incidents in the EU were DDoS attacks",
+      caption: "Share of DDoS in reported incidents",
+      facts: [
+        ["Most targeted sector", "Public administration 38.5%"],
+        ["Main source of attacks", "Hacktivists"],
       ],
       note: "Source:",
     },
@@ -128,6 +178,31 @@ const copyByLocale = {
       ],
       note: "Izvor:",
     },
+    ransomware: {
+      source: "Verizon DBIR 2025",
+      title: "Ransomware je u 44 % incidenata",
+      text: "Ransomware je bio prisutan u skoro svakom drugom istraživanom incidentu. Češće nego prošle godine, ali žrtve sve češće odbijaju da plate.",
+      aria: "Grafikon: 44 % incidenata je uključivalo ransomware",
+      caption: "Udeo incidenata sa ransomware-om",
+      facts: [
+        ["Godina 2024", "32 %"],
+        ["Žrtve koje su odbile da plate", "64 %"],
+        ["Medijana otkupnine", "115.000 $"],
+      ],
+      note: "Izvor:",
+    },
+    ddos: {
+      source: "ENISA · Threat Landscape 2025",
+      title: "DDoS dominira brojem incidenata",
+      text: "Skoro četiri od pet prijavljenih incidenata u EU bili su DDoS napadi. Uglavnom sa malim uticajem, ali mogu oboriti uslugu na satima.",
+      aria: "Grafikon: 77 % prijavljenih incidenata u EU bili su DDoS napadi",
+      caption: "Udeo DDoS-a u prijavljenim incidentima",
+      facts: [
+        ["Najviše pogođen sektor", "Javna uprava 38,5 %"],
+        ["Glavni izvor napada", "Haktivisti"],
+      ],
+      note: "Izvor:",
+    },
     disclaimer:
       "Grafike se zasnivaju na javnim izveštajima ENISA Threat Landscape 2025 i Verizon Data Breach Investigations Report 2025. Brojevi su zaokruženi i opisuju nalaze u istraživanim uzorcima, ne svaki incident u svetu.",
   },
@@ -143,7 +218,7 @@ const dots = [
 ];
 ---
 
-<section class="fz-charts" aria-labelledby="fz-charts-heading">
+<section class="fz-charts" id="data" aria-labelledby="fz-charts-heading">
   <div class="fz-charts-head">
     <p class="eyebrow">{copy.eyebrow}</p>
     <h2 id="fz-charts-heading">{copy.title}</h2>
@@ -230,6 +305,54 @@ const dots = [
     </article>
   </div>
 
+  <div class="fz-two">
+    <article class="fz-card fz-card-ransomware">
+      <p class="fz-source">{copy.ransomware.source}</p>
+      <h3>{copy.ransomware.title}</h3>
+      <p>{copy.ransomware.text}</p>
+      <div class="fz-stat-body">
+        <div class="fz-donut-col">
+          <div class="fz-donut" role="img" aria-label={copy.ransomware.aria} style="--pct: 44%; --donut: var(--fz-rose)">
+            <span><strong>44</strong><small>%</small></span>
+          </div>
+          <p class="fz-donut-caption">{copy.ransomware.caption}</p>
+        </div>
+        <div class="fz-facts">
+          {copy.ransomware.facts.map(([label, value]) => (
+            <div><span>{label}</span><strong>{value}</strong></div>
+          ))}
+        </div>
+      </div>
+      <p class="fz-note">
+        {copy.ransomware.note}{" "}
+        <a href={dbirUrl} target="_blank" rel="noreferrer">Verizon DBIR 2025</a>
+      </p>
+    </article>
+
+    <article class="fz-card fz-card-ddos">
+      <p class="fz-source">{copy.ddos.source}</p>
+      <h3>{copy.ddos.title}</h3>
+      <p>{copy.ddos.text}</p>
+      <div class="fz-stat-body">
+        <div class="fz-donut-col">
+          <div class="fz-donut" role="img" aria-label={copy.ddos.aria} style="--pct: 77%; --donut: var(--fz-green)">
+            <span><strong>77</strong><small>%</small></span>
+          </div>
+          <p class="fz-donut-caption">{copy.ddos.caption}</p>
+        </div>
+        <div class="fz-facts">
+          {copy.ddos.facts.map(([label, value]) => (
+            <div><span>{label}</span><strong>{value}</strong></div>
+          ))}
+        </div>
+      </div>
+      <p class="fz-note">
+        {copy.ddos.note}{" "}
+        <a href={enisaUrl} target="_blank" rel="noreferrer">ENISA Threat Landscape 2025</a>
+      </p>
+    </article>
+  </div>
+
   <p class="fz-disclaimer">{copy.disclaimer}</p>
 </section>
 
@@ -238,9 +361,11 @@ const dots = [
     margin-top: 5rem;
     padding-top: 2.8rem;
     border-top: 1px solid var(--divider);
+    scroll-margin-top: 80px;
     --fz-green: #1f5e52;
     --fz-ochre: #b08a3e;
     --fz-slate: #6b7f95;
+    --fz-rose: #a63d5b;
     --fz-other: #dcd9d1;
     --fz-ink: #1b1d1e;
     --fz-muted: #656a69;
@@ -553,6 +678,117 @@ const dots = [
   .fz-fill-credential { background: var(--fz-slate); }
   .fz-fill-vuln { background: var(--fz-ochre); }
   .fz-fill-phish { background: var(--fz-green); }
+
+  .fz-two + .fz-two {
+    margin-top: 1.1rem;
+  }
+
+  .fz-card-ransomware {
+    border-top: 3px solid var(--fz-rose);
+  }
+
+  .fz-card-ddos {
+    border-top: 3px solid var(--fz-green);
+  }
+
+  .fz-stat-body {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 1.25rem;
+    align-items: center;
+    margin: 1.35rem 0 1rem;
+    padding: 1.05rem 1rem;
+    background: var(--fz-surface);
+    border: 1px solid rgba(23, 25, 26, 0.07);
+    border-radius: 10px;
+  }
+
+  .fz-donut-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 130px;
+  }
+
+  .fz-donut {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 120px;
+    height: 120px;
+    background: conic-gradient(var(--donut) 0 var(--pct), #eceae4 var(--pct) 100%);
+    border-radius: 50%;
+  }
+
+  .fz-donut::before {
+    content: "";
+    position: absolute;
+    inset: 13px;
+    background: var(--fz-surface);
+    border-radius: 50%;
+  }
+
+  .fz-donut span {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: baseline;
+    gap: 1px;
+    color: var(--fz-ink);
+  }
+
+  .fz-donut strong {
+    font-size: 1.85rem;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.045em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .fz-donut small {
+    color: var(--fz-muted);
+    font-size: 0.72rem;
+  }
+
+  .fz-card .fz-donut-caption {
+    margin: 0.65rem 0 0;
+    color: var(--fz-muted);
+    font-size: 0.68rem;
+    line-height: 1.35;
+    text-align: center;
+  }
+
+  .fz-facts {
+    display: grid;
+    gap: 0.55rem;
+  }
+
+  .fz-facts > div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.8rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--fz-line);
+    color: var(--fz-muted);
+    font-size: 0.75rem;
+    line-height: 1.35;
+  }
+
+  .fz-facts > div:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .fz-facts strong {
+    flex-shrink: 0;
+    color: var(--fz-ink);
+    font-size: 0.84rem;
+    font-weight: 600;
+    text-align: right;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
 
   .fz-disclaimer {
     max-width: 760px;

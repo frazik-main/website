@@ -32,6 +32,11 @@ const services = [
 const product = copy.products.sentinel;
 const experiment = copy.services.unshredded;
 const professionCount = scoredProfessions.length;
+const chartsLinkByLocale = {
+  sk: "Pozrieť kyberbezpečnostné dáta ↓",
+  en: "View cybersecurity data ↓",
+  sr: "Pogledajte podatke o sajber bezbednosti ↓",
+} as const;
 const gameByLocale = {
   sk: {
     number: "Kalkulačka",
@@ -61,6 +66,7 @@ const game = gameByLocale[locale];
       <p class="eyebrow">{hub.eyebrow}</p>
       <h1>{hub.title}</h1>
       <p class="lead">{hub.intro}</p>
+      <a class="text-link" href="#data">{chartsLinkByLocale[locale]}</a>
     </header>
 
     <section class="service-overview" aria-labelledby="services-heading">
