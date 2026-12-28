@@ -4,6 +4,7 @@ import SecurityCharts from "./SecurityCharts.astro";
 import { scoredProfessions } from "../data/aiExposure";
 import type { Locale } from "../content/site";
 import {
+  agentStudioPath,
   automationPath,
   calculatorPath,
   contactFormUrl,
@@ -28,6 +29,7 @@ const services = [
   { number: "02", href: hardwarePath[locale], content: copy.services.hardware },
   { number: "03", href: automationPath[locale], content: copy.services.automation },
   { number: "04", href: legacyPath[locale], content: copy.services.legacy },
+  { number: "05", href: agentStudioPath[locale], content: copy.services.agentStudio },
 ];
 const product = copy.products.sentinel;
 const experiment = copy.services.unshredded;

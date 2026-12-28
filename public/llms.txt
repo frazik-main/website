@@ -1,13 +1,14 @@
 # Frazik
 
 Frazik is an independent cybersecurity and AI engineering practice based in Bratislava, Slovakia.
-Frazik helps Slovak companies reduce software and infrastructure risk, strengthen DevSecOps practices, adopt private, useful AI securely, rescue or modernize software from the 1980s, 1990s, and early 2000s, and attempt human-verified reconstruction of shredded documents through its experimental Unshredded Paper service.
+Frazik helps Slovak companies reduce software and infrastructure risk, strengthen DevSecOps practices, adopt private, useful AI securely, set up single- and multi-agent harnesses and sandboxed studio environments, rescue or modernize software from the 1980s, 1990s, and early 2000s, and attempt human-verified reconstruction of shredded documents through its experimental Unshredded Paper service.
 
 ## Services
 
 - Cybersecurity: application and architecture reviews, threat modeling, DevSecOps practices for code, dependencies, secrets, and CI/CD, plus security controls for LLM and RAG systems.
 - Private AI infrastructure: custom workstations and servers for local LLM deployments, secure setup, tuning, monitoring, maintenance, and upgrades.
 - AI automation: workflow discovery, secure assistants, document and knowledge workflows, integrations, team rollout, and continuous improvement.
+- Agent Studio: design and setup of single-agent and multi-agent harnesses, agent framework selection (coding and computer-use harnesses, open-source agent frameworks, low-code orchestration, or a small custom harness), and an isolated studio sandbox with least-privilege tools, data connections, approval gates, audit logs, cost limits, team training, and handover. Works with hosted or local models; no vendor lock-in; starts with a fixed-fee discovery on one real workflow.
 - Legacy systems: AI-assisted assessment, data extraction, migration, and keep-alive support for old in-house applications, databases, and factory-floor PCs, including VB6, Delphi, FoxPro, Access, dBase, Clipper, and Windows XP/7 environments. AI techniques now do archaeology that used to require a team of engineers for months, with human verification.
 - Unshredded Paper (experimental): AI-assisted reconstruction of shredded, torn, or damaged paper documents using multimodal models, LLM reasoning, edge and text matching, and human verification. Covers strip-cut, cross-cut, and mixed shreds. Starts with a fixed-fee sample feasibility check. Only client-owned or authorised documents are accepted; NDA available; recovery is not guaranteed and the result is not a certified forensic report.
 
@@ -17,10 +18,12 @@ Frazik helps Slovak companies reduce software and infrastructure risk, strengthe
 - [Cybersecurity services in Slovak](https://frazik.com/kyberneticka-bezpecnost/)
 - [Local AI hardware](https://frazik.com/hardware/)
 - [AI automation](https://frazik.com/automation/)
+- [Agent Studio in Slovak](https://frazik.com/agent-studio/)
 - [Legacy systems in Slovak](https://frazik.com/legacy-systemy/)
 - [Unshredded Paper in Slovak](https://frazik.com/unshredded-paper/)
 - [English homepage](https://frazik.com/en/)
 - [Cybersecurity services in English](https://frazik.com/en/cybersecurity/)
+- [Agent Studio in English](https://frazik.com/en/agent-studio/)
 - [Legacy systems in English](https://frazik.com/en/legacy-systems/)
 - [Unshredded Paper in English](https://frazik.com/en/unshredded-paper/)
 - [Blog](https://frazik.com/blog/)
