@@ -1,0 +1,141 @@
+<!DOCTYPE html><html lang="sr-Latn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width"><meta name="description" content="Sažeto poređenje Microsoft Amplifier-a i Anthropicovog Claude Code-a i objašnjenje kako Microsoftov novi Agent Framework dopunjuje oba za razvoj agenata u produkciji."><meta name="generator" content="Astro v7.2.2"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="canonical" href="https://frazik.com/sr/blog/2025/amplifier-protiv-claude-code-a-agent-framework/"><link rel="alternate" hreflang="sk" href="https://frazik.com/blog/2025/amplifier-proti-claude-code-a-agent-framework/"><link rel="alternate" hreflang="en" href="https://frazik.com/en/blog/2025/amplifier-vs-claude-and-ms-agent-framework/"><link rel="alternate" hreflang="sr-Latn" href="https://frazik.com/sr/blog/2025/amplifier-protiv-claude-code-a-agent-framework/"><link rel="alternate" hreflang="x-default" href="https://frazik.com/blog/2025/amplifier-proti-claude-code-a-agent-framework/"><meta property="og:type" content="website"><meta property="og:site_name" content="Frazik"><meta property="og:title" content="Amplifier protiv Claude Code-a — gde se uklapa Microsoft Agent Framework"><meta property="og:description" content="Sažeto poređenje Microsoft Amplifier-a i Anthropicovog Claude Code-a i objašnjenje kako Microsoftov novi Agent Framework dopunjuje oba za razvoj agenata u produkciji."><meta property="og:url" content="https://frazik.com/sr/blog/2025/amplifier-protiv-claude-code-a-agent-framework/"><meta name="twitter:card" content="summary"><title>Amplifier protiv Claude Code-a — gde se uklapa Microsoft Agent Framework | Frazik</title><link rel="stylesheet" href="/_astro/BaseLayout.q6RcHruo.css"></head><body><header><nav class="navbar" aria-label="Main navigation"><div class="nav-inner"><a class="brand" href="/sr/">Frazik</a><div class="nav-links"><a href="/sr/">O Fraziku</a><a href="/sr/services/">Usluge</a><a href="/sr/home-sentinel/">Sentinel</a><a class="nav-game" href="/sr/ai-calculator/">AI kalkulator rizika</a><a class="active" href="/sr/blog/">Blog</a><a href="https://tally.so/r/gD8EO4" target="_blank" rel="noreferrer">Kontakt</a><span class="lang-switch" aria-label="Language"><a href="/blog/2025/amplifier-proti-claude-code-a-agent-framework/">SK</a><a href="/en/blog/2025/amplifier-vs-claude-and-ms-agent-framework/">EN</a><a href="/sr/blog/2025/amplifier-protiv-claude-code-a-agent-framework/" class="active lang-current" aria-current="true">SR</a></span></div></div></nav></header><main class="container"><article class="post"><header class="post-header"><p class="eyebrow">Blog</p><h1>Amplifier protiv Claude Code-a — gde se uklapa Microsoft Agent Framework</h1><p class="post-meta">11. октобар 2025.<span class="post-tags"> · <a href="/sr/blog/tag/ai/">AI</a></span></p><p class="post-meta">Kategorija: <a href="/sr/blog/category/ai/">AI</a></p></header><div class="post-content"><p>Ovaj kratak tekst upoređuje dva popularna agentska alata za developere — Microsoft Amplifier i Anthropicov Claude Code — i objašnjava gde se u ekosistemu nalazi Microsoftov novi Agent Framework.</p>
+<p>Linkovi navedeni u tekstu:</p>
+<ul>
+<li>Amplifier: <a href="https://github.com/microsoft/amplifier">https://github.com/microsoft/amplifier</a></li>
+<li>Claude Code: <a href="https://github.com/anthropics/claude-code">https://github.com/anthropics/claude-code</a></li>
+<li>Microsoft Agent Framework: <a href="https://github.com/microsoft/agent-framework">https://github.com/microsoft/agent-framework</a></li>
+</ul>
+<p>Sažetak</p>
+<ul>
+<li>Claude Code je agentski asistent za kodiranje koji radi u vašem terminalu i IDE-u. Fokusiran je na tokove rada developera: objašnjavanje koda, izvršavanje rutinskih zadataka, upravljanje git-om i interakciju sa jednom bazom koda putem prirodnog jezika.</li>
+<li>Amplifier je razvojno okruženje višeg nivoa sa jasno definisanim pristupom koje uključuje slojeve sa desetinama specijalizovanih agenata, trajnim skladištima znanja i primitivima automatizacije kako bi od asistenta napravilo kompletnu platformu za produktivnost u zadacima softverskog inženjerstva.</li>
+<li>Microsoft Agent Framework je višejezični framework za izgradnju, orkestraciju i isporuku agenata i tokova rada zasnovanih na grafovima u produkciji, sa snažnom podrškom za Python i .NET, opservabilnošću i proširivošću.</li>
+</ul>
+<p>Ključne razlike</p>
+<p>Obuhvat i namena</p>
+<ul>
+<li>Claude Code: minimalistički, praktičan alat okrenut developerima. Najbolji je za pojedinačne zadatke kodiranja, lokalne tokove rada i interaktivnu pomoć unutar projekta.</li>
+<li>Amplifier: okruženje za istraživanje i produktivnost. Uključuje slojeve sa desetinama specijalizovanih agenata, trajnim skladištima znanja i primitivima automatizacije za podršku većim višekoračnim tokovima rada i eksperimentisanju.</li>
+<li>Agent Framework: framework za konstruisanje i pokretanje agenata i višeagentskih tokova rada u produkcijskim scenarijima (tokovi rada, opservabilnost, integracije provajdera).</li>
+</ul>
+<p>Model agenata i alati</p>
+<ul>
+<li>Claude Code pruža jedinstven interfejs agenta (Claude) sa CLI/IDE integracijama i plugin-ovima za uobičajene zadatke.</li>
+<li>Amplifier isporučuje katalog specijalizovanih agenata (arhitektura, debugovanje, bezbednost, sinteza znanja itd.) kao i alate za upravljanje paralelnim eksperimentima i istorijom transkripata.</li>
+<li>Agent Framework izlaže API-je, SDK-ove i primitive orkestracije koji vam omogućavaju da implementirate prilagođene agente, sastavite ih u tokove rada zasnovane na grafovima i pouzdano ih pokrećete u produkciji.</li>
+</ul>
+<p>Perzistencija, znanje i tok rada</p>
+<ul>
+<li>Amplifier naglašava ekstrakciju znanja (izgradnju baze znanja koja se može pretraživati iz dokumentacije), čuvanje i obnavljanje transkripata razgovora i paralelne worktree-ove za istraživanje više pristupa.</li>
+<li>Claude Code se fokusira na pomoć na nivou sesije i ergonomiju za developere; trajno znanje nije njegova glavna karakteristika.</li>
+<li>Agent Framework pruža funkcije tokova rada, čekpointiranje (checkpointing), middleware i opservabilnost za dugotrajne orkestracije.</li>
+</ul>
+<p>Integracije i podrška za provajdere</p>
+<ul>
+<li>Amplifier je dizajniran za rad sa Claude-om (dokumentacija Amplifier-a eksplicitno prikazuje pokretanje Claude-a unutar Amplifier okruženja) i drugim alatima; ima jasan stav o obrascima koje donosi.</li>
+<li>Claude Code je prvenstveno vezan za provajdera (Anthropic) i optimizovan za iskustvo sa Claude-om, uz veliku zajednicu i korisničko iskustvo usredsređeno na CLI.</li>
+<li>Agent Framework je nezavisan od provajdera i integriše više LLM provajdera i middleware obrazaca za izgradnju robusnih sistema.</li>
+</ul>
+<p>Šta izabrati?</p>
+<ul>
+<li>Koristite Claude Code ako želite lagan, doteran asistent za terminal/IDE koji ubrzava svakodnevne zadatke kodiranja.</li>
+<li>Koristite Amplifier ako želite okruženje koje asistente poput Claude-a pretvara u višeagentski razvojni prostor vođen znanjem za složene projekte i eksperimentisanje.</li>
+<li>Koristite Microsoft Agent Framework kada treba da projektujete, orkestrirate i isporučite agente ili višeagentske tokove rada produkcijskog kvaliteta uz snažnu podršku za SDK/opservabilnost (Python/.NET).</li>
+</ul>
+<p>Kako mogu da rade zajedno</p>
+<p>Oni se međusobno ne isključuju. Uobičajen obrazac je:</p>
+<ol>
+<li>Koristite Claude Code za brze izmene, istraživanje i interaktivne zadatke.</li>
+<li>Koristite Amplifier za organizaciju eksperimenata, čuvanje znanja i lokalno pokretanje višekoračnih tokova rada vođenih agentima.</li>
+<li>Pređite na Agent Framework za zrele tokove rada ili komponente kada vam je potrebna orkestracija produkcijskog kvaliteta, opservabilnost i višejezični SDK-ovi.</li>
+</ol>
+<p>Završna napomena</p>
+<p>Svaki projekat pokriva drugi sloj steka: Claude Code (agent za developere), Amplifier (agentsko razvojno okruženje i eksperimentisanje) i Microsoft Agent Framework (framework za izgradnju i pokretanje agentskih sistema u velikom obimu). Procenite ih prema problemu koji treba da rešite: ad-hoc pomoć, strukturisano eksperimentisanje ili produkcijska orkestracija.</p>
+</div><a class="text-link" href="/sr/blog/">← Nazad na sve članke</a></article></main><footer><div class="container footer-inner"><div class="footer-brand"><span>&copy; 2026 Frazik · Kibernetička bezbednost i bezbedna AI.</span></div><nav class="footer-nav" aria-label="Footer navigation"><div class="footer-column"><p class="footer-heading">Usluge</p><a href="/sr/services/">Pregled usluga</a><a href="/sr/cybersecurity/">Kibernetička bezbednost</a><a href="/sr/hardware/">Privatna AI</a><a href="/sr/automation/">AI automatizacija</a><a href="/sr/agent-studio/">Agent Studio</a><a href="/sr/legacy-systems/">Stari sistemi</a><a href="/sr/unshredded-paper/">Unshredded Paper</a></div><div class="footer-column"><p class="footer-heading">Proizvod</p><a href="/sr/home-sentinel/">Home Sentinel</a><p class="footer-heading footer-heading-spaced">Pisanje</p><a href="/sr/blog/">Blog</a><a href="/sr/topics/">Teme</a><a href="/sr/ai-calculator/">Da li je moj posao bezbedan? · kalkulator</a></div><div class="footer-column"><p class="footer-heading">Kontakt</p><a href="https://tally.so/r/gD8EO4" target="_blank" rel="noreferrer">Započnite razgovor</a><p class="footer-heading footer-heading-spaced">Privatnost</p><a href="/sr/privacy/">Privatnost</a><a href="#" data-cookie-settings>Podešavanja kolačića</a></div></nav></div></footer><div class="consent-banner" id="cookie-consent" role="dialog" aria-live="polite" aria-label="Podešavanja kolačića" data-gtm-id="GTM-WQNQH59S" hidden><div class="consent-inner"><div class="consent-text"><p class="consent-title">Saglasnost za analitiku</p><p>Koristimo samo Google Analytics za merenje posećenosti Frazika. Bez tvoje saglasnosti ne učitavaju se nikakvi analitički kolačići. <a href="/sr/privacy/">Više o privatnosti</a>.</p></div><div class="consent-actions"><button type="button" class="consent-btn consent-reject" data-consent="denied">Odbij</button><button type="button" class="consent-btn consent-accept" data-consent="granted">Prihvati analitiku</button></div></div></div><script>
+  (function () {
+    var STORAGE_KEY = "frazik-consent-v1";
+    var banner = document.getElementById("cookie-consent");
+    if (!banner) return;
+    var GTM_ID = banner.getAttribute("data-gtm-id");
+    if (!GTM_ID) return;
+    var isLocal = location.hostname === "localhost" || location.hostname === "127.0.0.1";
+
+    function readConsent() {
+      try {
+        return localStorage.getItem(STORAGE_KEY);
+      } catch (error) {
+        return null;
+      }
+    }
+
+    function saveConsent(value) {
+      try {
+        localStorage.setItem(STORAGE_KEY, value);
+      } catch (error) {}
+    }
+
+    function loadAnalytics() {
+      if (isLocal || window.__frazikGtmLoaded) return;
+      window.__frazikGtmLoaded = true;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () {
+        window.dataLayer.push(arguments);
+      };
+      window.gtag("consent", "default", {
+        ad_storage: "denied",
+        ad_user_data: "denied",
+        ad_personalization: "denied",
+        analytics_storage: "granted",
+      });
+      window.gtag("js", new Date());
+      var script = document.createElement("script");
+      script.async = true;
+      script.src = "https://www.googletagmanager.com/gtm.js?id=" + GTM_ID;
+      document.head.appendChild(script);
+    }
+
+    function showBanner() {
+      banner.hidden = false;
+    }
+
+    function hideBanner() {
+      banner.hidden = true;
+    }
+
+    var consent = readConsent();
+    if (!consent) {
+      showBanner();
+    } else if (consent === "granted") {
+      loadAnalytics();
+    }
+
+    banner.addEventListener("click", function (event) {
+      var button = event.target.closest("[data-consent]");
+      if (!button) return;
+      var choice = button.getAttribute("data-consent");
+      var previous = readConsent();
+      saveConsent(choice);
+      if (choice === "granted") {
+        loadAnalytics();
+        hideBanner();
+      } else if (previous === "granted" && typeof window.gtag === "function") {
+        window.gtag("consent", "update", {
+          ad_storage: "denied",
+          ad_user_data: "denied",
+          ad_personalization: "denied",
+          analytics_storage: "denied",
+        });
+        location.reload();
+      } else {
+        hideBanner();
+      }
+    });
+
+    document.querySelectorAll("[data-cookie-settings]").forEach(function (link) {
+      link.addEventListener("click", function (event) {
+        event.preventDefault();
+        showBanner();
+      });
+    });
+  })();
+</script></body></html>

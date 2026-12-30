@@ -26,12 +26,16 @@ Frazik helps Slovak companies reduce software and infrastructure risk, strengthe
 - [Agent Studio in English](https://frazik.com/en/agent-studio/)
 - [Legacy systems in English](https://frazik.com/en/legacy-systems/)
 - [Unshredded Paper in English](https://frazik.com/en/unshredded-paper/)
-- [Blog](https://frazik.com/blog/)
+- [Blog in Slovak](https://frazik.com/blog/)
+- [Blog in English](https://frazik.com/en/blog/)
+- [Blog in Serbian](https://frazik.com/sr/blog/)
 - [Contact form](https://tally.so/r/gD8EO4)
 
 ## Selected cybersecurity articles
 
-- [A Practical DevSecOps Pipeline: Automation, AI, and Human Judgment](https://frazik.com/blog/2026/devsecops-ai-assisted-security-pipeline/)
-- [Securing Private LLM and RAG Systems: Boundaries Before Prompts](https://frazik.com/blog/2026/securing-private-llm-rag-systems/)
+- [Why Patching Isn't Enough: Designing Systems for Assume Breach and Zero Trust](https://frazik.com/en/blog/2026/assume-breach-zero-trust/)
+- [A Practical DevSecOps Pipeline: Automation, AI, and Human Judgment](https://frazik.com/en/blog/2026/devsecops-ai-assisted-security-pipeline/)
+- [Securing Private LLM and RAG Systems: Boundaries Before Prompts](https://frazik.com/en/blog/2026/securing-private-llm-rag-systems/)
+- [AI in Cybersecurity: Strategies That Work Now](https://frazik.com/en/blog/2026/ai-in-cybersecurity-strategies/)
 
 Frazik combines personal technical writing with practical cybersecurity and AI services for companies.

@@ -1,0 +1,121 @@
+<!DOCTYPE html><html lang="sk"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width"><meta name="description" content="Sprievodca založený na riziku: integrácia bezpečnostných kontrol do CI/CD, obozretné využívanie AI a to, aby boli zistenia pre inžinierske tímy vykonateľné."><meta name="generator" content="Astro v7.2.2"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="canonical" href="https://frazik.com/blog/2026/prakticna-devsecops-pipeline/"><link rel="alternate" hreflang="sk" href="https://frazik.com/blog/2026/prakticna-devsecops-pipeline/"><link rel="alternate" hreflang="en" href="https://frazik.com/en/blog/2026/devsecops-ai-assisted-security-pipeline/"><link rel="alternate" hreflang="sr-Latn" href="https://frazik.com/sr/blog/2026/praktican-devsecops-pipeline/"><link rel="alternate" hreflang="x-default" href="https://frazik.com/blog/2026/prakticna-devsecops-pipeline/"><meta property="og:type" content="website"><meta property="og:site_name" content="Frazik"><meta property="og:title" content="Praktická pipeline DevSecOps: automatizácia, AI a ľudský úsudok"><meta property="og:description" content="Sprievodca založený na riziku: integrácia bezpečnostných kontrol do CI/CD, obozretné využívanie AI a to, aby boli zistenia pre inžinierske tímy vykonateľné."><meta property="og:url" content="https://frazik.com/blog/2026/prakticna-devsecops-pipeline/"><meta name="twitter:card" content="summary"><title>Praktická pipeline DevSecOps: automatizácia, AI a ľudský úsudok | Frazik</title><link rel="stylesheet" href="/_astro/BaseLayout.q6RcHruo.css"></head><body><header><nav class="navbar" aria-label="Main navigation"><div class="nav-inner"><a class="brand" href="/">Frazik</a><div class="nav-links"><a href="/">O Fraziku</a><a href="/services/">Služby</a><a href="/home-sentinel/">Sentinel</a><a class="nav-game" href="/ai-calculator/">AI riziko kalkulačka</a><a class="active" href="/blog/">Blog</a><a href="https://tally.so/r/gD8EO4" target="_blank" rel="noreferrer">Kontakt</a><span class="lang-switch" aria-label="Language"><a href="/blog/2026/prakticna-devsecops-pipeline/" class="active lang-current" aria-current="true">SK</a><a href="/en/blog/2026/devsecops-ai-assisted-security-pipeline/">EN</a><a href="/sr/blog/2026/praktican-devsecops-pipeline/">SR</a></span></div></div></nav></header><main class="container"><article class="post"><header class="post-header"><p class="eyebrow">Blog</p><h1>Praktická pipeline DevSecOps: automatizácia, AI a ľudský úsudok</h1><p class="post-meta">6. októbra 2026<span class="post-tags"> · <a href="/blog/tag/cybersecurity/">Cybersecurity</a> · <a href="/blog/tag/ai/">AI</a></span></p><p class="post-meta">Kategória: <a href="/blog/category/cybersecurity/">Cybersecurity</a></p></header><div class="post-content"><p>Bezpečnostné kontroly pomôžu len vtedy, keď bežia tam, kde tímy môžu konať. Užitočná pipeline DevSecOps sa nesnaží z každého buildu urobiť plný bezpečnostný audit. Umiestňuje primerané kontroly na miesta, kde môžu zabrániť odvrátiteľným chybám, dáva zistenia ľuďom, ktorí ich vedia opraviť, a hlbšiu kontrolu si vyhradzuje pre zmeny s vyšším dopadom.</p>
+<h2 id="začnite-rizikami-ktoré-potrebujete-riadiť">Začnite rizikami, ktoré potrebujete riadiť</h2>
+<p>Pred pridaním nástrojov určte citlivé údaje aplikácie, hranice dôvery, komponenty dostupné zvonka a kritické závislosti. Malá služba spracúvajúca verejné informácie nepotrebuje rovnakú pipeline ako systém spracúvajúci prihlasovacie údaje alebo finančné záznamy.</p>
+<p>Tento kontext použite na definovanie minimálnej sady kontrol pre každú zmenu a dodatočných kontrol pre rizikovejšie zmeny. Zaznamenajte, prečo kontrola existuje, kto vlastní jej zistenia a čo sa stane, keď zlyhá. Tak sa z pipeline stane bezpečnostná kontrola, nie zbierka odznakov.</p>
+<h2 id="umiestnite-kontroly-na-užitočné-miesta-v-dodávke">Umiestnite kontroly na užitočné miesta v dodávke</h2>
+<p>Praktický základ pre repozitár môže zahŕňať:</p>
+<ul>
+<li><strong>Kontrola zdrojového kódu a zmien:</strong> vyžadujte kontrolu citlivých oblastí, chráňte vydávacie vetvy a jasne určte vlastníctvo.</li>
+<li><strong>Statická analýza:</strong> spúšťajte pravidlá rozumejúce jazyku na zmenenom kóde a potom rozširujte pokrytie, ako sa tím učí výsledky ladiť.</li>
+<li><strong>Kontrola závislostí:</strong> identifikujte zraniteľné a zastarané balíky, udržujte aktualizácie závislostí viditeľné a uprednostňujte podľa dosiahnuteľnosti a dopadu, nie iba podľa skóre závažnosti.</li>
+<li><strong>Detekcia tajných údajov:</strong> skenujte commity a podľa potreby históriu repozitára; ak prihlasovací údaj unikol, zrušte ho alebo otočte – odstránenie reťazca nie je náprava.</li>
+<li><strong>Integrita buildu a artefaktov:</strong> používajte kontrolované buildovacie prostredia, obmedzte oprávnenia na publikovanie a zachovajte sledovateľnosť od revízie zdroja po vydaný artefakt.</li>
+<li><strong>Kontroly nasadenia:</strong> overte zmeny konfigurácie a infraštruktúry skôr, než sa dostanú do produkcie, a skontrolujte, či oprávnenia za behu nie sú širšie, než je potrebné.</li>
+</ul>
+<p>Rýchle, deterministické kontroly držte blízko pull requestu. Na prácu, ktorá by nútila každého vývojára čakať bez zmeny rozhodnutia pri bežnej zmene kódu, používajte plánovanú alebo hlbšiu analýzu.</p>
+<h2 id="zlyhania-urobte-vykonateľnými">Zlyhania urobte vykonateľnými</h2>
+<p>Alert bez kontextu sa rýchlo stane šumom v pozadí. Každé zistenie by malo vysvetliť dotknutý komponent, príslušné miesto alebo artefakt, potenciálny dopad a odporúčaný ďalší krok. Smerujte ho k vlastníkovi a dajte tímom zdokumentovanú cestu, ako spochybniť falošný poplach alebo požiadať o časovo obmedzenú výnimku.</p>
+<p>Výnimky by mali uvádzať zodpovednú osobu, zdôvodnenie, kompenzačné opatrenia a dátum vypršania alebo kontroly. Sledujte opakujúce sa vzorce výnimiek: môžu odhaliť zlé pravidlo nástroja, architektonický problém alebo chýbajúcu schopnosť platformy.</p>
+<p>Merajte, či proces zlepšuje výsledky. Užitočné signály zahŕňajú čas na triáž, čas na nápravu dôležitých zistení, opakované zistenia po oprave a podiel buildov zablokovaných z dôvodov, na ktorých sa tímy zhodnú ako na zmysluplných. Samotné hrubé počty alertov neodmeňujú ani lepšiu bezpečnosť, ani lepšie inžinierstvo.</p>
+<h2 id="ai-používajte-ako-asistenta-nie-ako-autoritu">AI používajte ako asistenta, nie ako autoritu</h2>
+<p>Asistenti na písanie kódu s AI a jazykové modely môžu pomôcť vysvetliť zistenie skenera, zhrnúť malú zmenu, navrhnúť test alebo pomôcť inžinierovi zorientovať sa v neznámom kóde. Môžu však aj prehliadnuť kontext, navrhnúť vierohodnú, ale nesprávnu nápravu alebo prezradiť proprietárny kód, ak ho dostane neschválená služba.</p>
+<p>Výstup AI považujte za nedôveryhodný návrh:</p>
+<ol>
+<li>Používajte len schválené modely a dátové cesty; neposielajte tajné údaje, údaje o zákazníkoch ani zdrojový kód na neschválený koncový bod.</li>
+<li>Asistentovi dajte najmenší nevyhnutný kontext a nedovoľte mu prístup k nástrojom ani zápis, ktorý nepotrebuje.</li>
+<li>Vyžadujte, aby vývojár navrhované zmeny overil, spustil testy a skontroloval výsledný diff.</li>
+<li>Deterministické bezpečnostné kontroly držte nezávislé od generovaných vysvetlení alebo rozhodnutí modelu.</li>
+<li>Pred spoliehaním sa na kontrolu asistovanú AI v pracovnom postupe ju vyhodnoťte na reprezentatívnom kóde a známych chybách.</li>
+</ol>
+<p>Nedovoľte modelu potichu zamietnuť zistenia, schváliť vydania alebo robiť rozhodnutia o autorizácii. Model môže pomôcť tímu pochopiť dôkazy; zodpovedný inžinier stále rozhoduje o tom, čo zmeniť a či je riziko prijateľné.</p>
+<h2 id="zavádzajte-postupne">Zavádzajte postupne</h2>
+<p>Začnite základom, ktorý hlási jasné zistenia bez blokovania celej dodávky. Ladte pravidlá na skutočných repozitároch, dohodnite sa na malom počte podmienok blokujúcich vydanie a vynucovanie pridajte až po tom, čo funguje vlastníctvo a cesty nápravy. Kontroly prehodnoťte, keď sa zmení architektúra, model hrozieb alebo proces dodávky.</p>
+<p>DevSecOps sa nedosiahne inštaláciou ďalšieho skenera. Je to opakovateľná dohoda medzi inžinierstvom a bezpečnosťou: určiť riziká, na ktorých záleží, odhaliť ich zavčasu a urobiť bezpečnú cestu tou praktickou.</p>
+</div><a class="text-link" href="/blog/">← Späť na všetky články</a></article></main><footer><div class="container footer-inner"><div class="footer-brand"><span>&copy; 2026 Frazik · Kyberbezpečnosť a bezpečná AI.</span></div><nav class="footer-nav" aria-label="Footer navigation"><div class="footer-column"><p class="footer-heading">Služby</p><a href="/services/">Prehľad služieb</a><a href="/kyberneticka-bezpecnost/">Kyberbezpečnosť</a><a href="/hardware/">Súkromná AI</a><a href="/automation/">AI automatizácia</a><a href="/agent-studio/">Agent Studio</a><a href="/legacy-systemy/">Staré systémy</a><a href="/unshredded-paper/">Unshredded Paper</a></div><div class="footer-column"><p class="footer-heading">Produkt</p><a href="/home-sentinel/">Home Sentinel</a><p class="footer-heading footer-heading-spaced">Písanie</p><a href="/blog/">Blog</a><a href="/topics/">Témy</a><a href="/ai-calculator/">Je moja práca v bezpečí? · kalkulačka</a></div><div class="footer-column"><p class="footer-heading">Kontakt</p><a href="https://tally.so/r/gD8EO4" target="_blank" rel="noreferrer">Začať rozhovor</a><p class="footer-heading footer-heading-spaced">Ochrana údajov</p><a href="/privacy/">Ochrana údajov</a><a href="#" data-cookie-settings>Nastavenia cookies</a></div></nav></div></footer><div class="consent-banner" id="cookie-consent" role="dialog" aria-live="polite" aria-label="Nastavenia cookies" data-gtm-id="GTM-WQNQH59S" hidden><div class="consent-inner"><div class="consent-text"><p class="consent-title">Súhlas s analytikou</p><p>Používame iba Google Analytics na meranie návštevnosti Fraziku. Bez tvojho súhlasu sa žiadne analytické cookies nenačítajú. <a href="/privacy/">Viac o ochrane údajov</a>.</p></div><div class="consent-actions"><button type="button" class="consent-btn consent-reject" data-consent="denied">Odmietnuť</button><button type="button" class="consent-btn consent-accept" data-consent="granted">Prijať analytiku</button></div></div></div><script>
+  (function () {
+    var STORAGE_KEY = "frazik-consent-v1";
+    var banner = document.getElementById("cookie-consent");
+    if (!banner) return;
+    var GTM_ID = banner.getAttribute("data-gtm-id");
+    if (!GTM_ID) return;
+    var isLocal = location.hostname === "localhost" || location.hostname === "127.0.0.1";
+
+    function readConsent() {
+      try {
+        return localStorage.getItem(STORAGE_KEY);
+      } catch (error) {
+        return null;
+      }
+    }
+
+    function saveConsent(value) {
+      try {
+        localStorage.setItem(STORAGE_KEY, value);
+      } catch (error) {}
+    }
+
+    function loadAnalytics() {
+      if (isLocal || window.__frazikGtmLoaded) return;
+      window.__frazikGtmLoaded = true;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () {
+        window.dataLayer.push(arguments);
+      };
+      window.gtag("consent", "default", {
+        ad_storage: "denied",
+        ad_user_data: "denied",
+        ad_personalization: "denied",
+        analytics_storage: "granted",
+      });
+      window.gtag("js", new Date());
+      var script = document.createElement("script");
+      script.async = true;
+      script.src = "https://www.googletagmanager.com/gtm.js?id=" + GTM_ID;
+      document.head.appendChild(script);
+    }
+
+    function showBanner() {
+      banner.hidden = false;
+    }
+
+    function hideBanner() {
+      banner.hidden = true;
+    }
+
+    var consent = readConsent();
+    if (!consent) {
+      showBanner();
+    } else if (consent === "granted") {
+      loadAnalytics();
+    }
+
+    banner.addEventListener("click", function (event) {
+      var button = event.target.closest("[data-consent]");
+      if (!button) return;
+      var choice = button.getAttribute("data-consent");
+      var previous = readConsent();
+      saveConsent(choice);
+      if (choice === "granted") {
+        loadAnalytics();
+        hideBanner();
+      } else if (previous === "granted" && typeof window.gtag === "function") {
+        window.gtag("consent", "update", {
+          ad_storage: "denied",
+          ad_user_data: "denied",
+          ad_personalization: "denied",
+          analytics_storage: "denied",
+        });
+        location.reload();
+      } else {
+        hideBanner();
+      }
+    });
+
+    document.querySelectorAll("[data-cookie-settings]").forEach(function (link) {
+      link.addEventListener("click", function (event) {
+        event.preventDefault();
+        showBanner();
+      });
+    });
+  })();
+</script></body></html>

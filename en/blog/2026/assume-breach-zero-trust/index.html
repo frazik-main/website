@@ -1,0 +1,130 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width"><meta name="description" content="Moving from a castle-and-moat mentality to blast radius reduction, network segmentation, and identity-centric access control."><meta name="generator" content="Astro v7.2.2"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="canonical" href="https://frazik.com/en/blog/2026/assume-breach-zero-trust/"><link rel="alternate" hreflang="sk" href="https://frazik.com/blog/2026/preco-latanie-nestaci/"><link rel="alternate" hreflang="en" href="https://frazik.com/en/blog/2026/assume-breach-zero-trust/"><link rel="alternate" hreflang="sr-Latn" href="https://frazik.com/sr/blog/2026/zasto-zakrpe-nisu-dovoljne/"><link rel="alternate" hreflang="x-default" href="https://frazik.com/blog/2026/preco-latanie-nestaci/"><meta property="og:type" content="website"><meta property="og:site_name" content="Frazik"><meta property="og:title" content="Why Patching Isn't Enough: Designing Systems for Assume Breach and Zero Trust"><meta property="og:description" content="Moving from a castle-and-moat mentality to blast radius reduction, network segmentation, and identity-centric access control."><meta property="og:url" content="https://frazik.com/en/blog/2026/assume-breach-zero-trust/"><meta name="twitter:card" content="summary"><title>Why Patching Isn&#39;t Enough: Designing Systems for Assume Breach and Zero Trust | Frazik</title><link rel="stylesheet" href="/_astro/BaseLayout.q6RcHruo.css"></head><body><header><nav class="navbar" aria-label="Main navigation"><div class="nav-inner"><a class="brand" href="/en/">Frazik</a><div class="nav-links"><a href="/en/">About</a><a href="/en/services/">Services</a><a href="/en/home-sentinel/">Sentinel</a><a class="nav-game" href="/en/ai-calculator/">AI risk calculator</a><a class="active" href="/en/blog/">Blog</a><a href="https://tally.so/r/gD8EO4" target="_blank" rel="noreferrer">Contact</a><span class="lang-switch" aria-label="Language"><a href="/blog/2026/preco-latanie-nestaci/">SK</a><a href="/en/blog/2026/assume-breach-zero-trust/" class="active lang-current" aria-current="true">EN</a><a href="/sr/blog/2026/zasto-zakrpe-nisu-dovoljne/">SR</a></span></div></div></nav></header><main class="container"><article class="post"><header class="post-header"><p class="eyebrow">Blog</p><h1>Why Patching Isn&#39;t Enough: Designing Systems for Assume Breach and Zero Trust</h1><p class="post-meta">December 30, 2026<span class="post-tags"> · <a href="/en/blog/tag/cybersecurity/">Cybersecurity</a></span></p><p class="post-meta">Category: <a href="/en/blog/category/cybersecurity/">Cybersecurity</a></p></header><div class="post-content"><p>Patching is necessary. Treating it as a complete security strategy is not. The old model assumes a hard outer shell—firewalls, a well-patched perimeter, and careful employees—will keep attackers out. Inside that shell, systems are often left wide open because everything internal is presumed to be trustworthy.</p>
+<p>That assumption has not survived contact with reality. The question is no longer whether someone can get in. It is what happens to the rest of the environment when they do.</p>
+<h2 id="the-myth-of-the-unbreachable-castle">The myth of the unbreachable castle</h2>
+<p>Castle-and-moat security fails for three practical reasons.</p>
+<p>First, zero-day exploits exist before patches do. An attacker who finds a new flaw can use it while the vendor is still writing the fix, and while operations is still planning a maintenance window.</p>
+<p>Second, many intrusions do not need a software bug at all. Phishing, reused passwords, stolen session tokens, and leaked API keys let an attacker log in as a legitimate user. A perfectly patched server will still grant access to anyone holding valid credentials.</p>
+<p>Third, production systems cannot always be rebooted on command. Legacy applications, factory-floor machines, clinical systems, and internals tools often run with long change windows, no vendor support, or a business case that tolerates risk longer than the security team would like.</p>
+<p>None of this makes patching pointless. It makes patching incomplete. The shift is to stop trying to prevent every entry and start designing for what happens after one succeeds: <strong>limit the blast radius</strong>.</p>
+<h2 id="system-mindset-assume-breach-and-cattle-not-pets">System mindset: assume breach and cattle, not pets</h2>
+<p><strong>Assume breach</strong> means designing every server, container, identity, and network segment as if an attacker is already inside the environment. That does not mean paranoia or endless checklists. It means asking a concrete question at design time: if this component is compromised, what can it reach next?</p>
+<h3 id="network-segmentation-fireproof-walls-inside-the-building">Network segmentation: fireproof walls inside the building</h3>
+<p>A flat internal network turns one infected laptop into a path to databases, management interfaces, and backups. Segmentation breaks that path into smaller, controlled steps. VLANs separate trusted, guest, and IoT devices. Internal firewalls restrict traffic between application tiers instead of allowing any internal host to talk to any other. Microsegmentation goes further, tying policy to workloads or identities rather than only to IP ranges.</p>
+<p>The goal is not to create a maze that nobody can operate. It is to make lateral movement expensive and visible. A workstation should not be able to reach a database directly. A web frontend should not be able to reach backup storage. An administrative interface should not be exposed to the same network as the users it serves.</p>
+<h3 id="immutable-infrastructure-cattle-not-pets">Immutable infrastructure: cattle, not pets</h3>
+<p>Long-lived servers that are patched by hand, nursed through upgrades, and treated as irreplaceable are difficult to secure because every change is risky and every anomaly is hard to distinguish from drift.</p>
+<p>Treat servers like cattle, not pets. Build images and configuration from code, keep the pipeline that produces them under version control, and make replacement routine. When an instance is outdated, misconfigured, or suspicious, destroy it and create a clean one from the same reproducible source. Patching still matters, but it becomes a property of the build pipeline rather than a heroic manual activity.</p>
+<p>This requires discipline: configuration must actually be in code, state must live outside the instance, and secrets must have a controlled delivery path. Done properly, it turns incident response from replacing a fragile artifact into replacing a disposable one.</p>
+<h2 id="access-mindset-identity-is-the-new-perimeter">Access mindset: identity is the new perimeter</h2>
+<p>Once an attacker has valid credentials, network location matters less than what that identity is allowed to do. That makes identity the most important control plane in the system.</p>
+<h3 id="principle-of-least-privilege">Principle of least privilege</h3>
+<p>Users, applications, and services should receive only the permissions needed for the task in front of them. That means no blanket <code>sudo</code>, no permanent administrator roles, and no shared service account with permission to read and write everything. Start from deny and grant specific capabilities, ideally with a short expiry and a clear owner.</p>
+<p>Least privilege is not only about users. An application should not connect to a database with schema-owner rights if it only needs to read one table. A CI job should not be able to modify production infrastructure if it only builds artifacts. An AI agent should not inherit credentials simply because a developer had them in their terminal.</p>
+<h3 id="just-in-time-access">Just-in-time access</h3>
+<p>Standing privileges are a permanent liability. Just-in-time access removes them: a person requests elevated access when there is a concrete task, receives it for a short window, and loses it automatically afterward. Approval, business justification, and an audit trail make the exception visible instead of normalizing it.</p>
+<p>JIT is not a replacement for least privilege; it is how least privilege works in practice when people occasionally need more. The goal is to make the default state “no access” and the exception temporary, attributable, and reviewable.</p>
+<h3 id="separation-of-duties">Separation of duties</h3>
+<p>High-impact actions deserve more than one pair of eyes. Production deployments, firewall changes, permission changes, and backup deletion should require two approvals or separate accounts for preparation and execution. Separation of duties is not a statement of distrust in any individual. It is a check against compromised accounts, rushed mistakes, and insider risk.</p>
+<h2 id="cyber-resilience-surviving-the-hit">Cyber resilience: surviving the hit</h2>
+<p>Assume breach does not mean giving up on prevention. It means recognizing that containment and recovery are part of the design.</p>
+<p><strong>Containment over perfection.</strong> A central logging pipeline, endpoint detection and response, and alerting that someone actually reads matter more than a vulnerability score that looks good on a slide. Fast detection and the ability to isolate a host or revoke a session can turn a breach into an incident instead of a disaster. Design the isolation path before you need it, and test that it works without relying on the system being compromised.</p>
+<p><strong>Immutable backups.</strong> Ransomware does not only encrypt production data. It targets backups, snapshots, and management consoles precisely because recovery is what turns an outage into a survivable event. Keep at least one copy offline or write-protected, with separate credentials and a restore process that has been tested. A backup that an attacker with administrator rights can delete is not a recovery plan.</p>
+<h2 id="practical-takeaways">Practical takeaways</h2>
+<p>A checklist to start with, not a compliance certificate:</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> <strong>Audit standing privileges:</strong> remove permanent admin and root rights where daily work does not require them.</li>
+<li class="task-list-item"><input type="checkbox" disabled> <strong>Segment critical assets:</strong> isolate databases, management interfaces, and backup servers on separate VLANs or subnets.</li>
+<li class="task-list-item"><input type="checkbox" disabled> <strong>Automate rebuilds:</strong> move toward infrastructure as code so compromised or outdated systems can be replaced quickly instead of relying only on in-place patching.</li>
+<li class="task-list-item"><input type="checkbox" disabled> <strong>Verify backup immutability:</strong> confirm that an attacker with administrator credentials cannot delete or encrypt your recovery copies.</li>
+<li class="task-list-item"><input type="checkbox" disabled> <strong>Test the containment path:</strong> practise isolating a host, revoking a session, and restoring a service before an incident forces you to improvise.</li>
+<li class="task-list-item"><input type="checkbox" disabled> <strong>Make exceptions temporary:</strong> give every elevated access grant an owner, a reason, and an expiry.</li>
+</ul>
+<p>Patching remains part of the job. It is simply not the whole job. Systems designed for assume breach assume that credentials will leak, a patch will arrive late, and a user will click the wrong link. They are built so that none of those events immediately exposes everything else. The aim is not a perfect wall. It is a system where one failure stays small, visible, and recoverable.</p>
+</div><a class="text-link" href="/en/blog/">← Back to all posts</a></article></main><footer><div class="container footer-inner"><div class="footer-brand"><span>&copy; 2026 Frazik · Cybersecurity and secure AI.</span></div><nav class="footer-nav" aria-label="Footer navigation"><div class="footer-column"><p class="footer-heading">Services</p><a href="/en/services/">Services overview</a><a href="/en/cybersecurity/">Cybersecurity</a><a href="/en/hardware/">Private AI</a><a href="/en/automation/">AI automation</a><a href="/en/agent-studio/">Agent Studio</a><a href="/en/legacy-systems/">Legacy systems</a><a href="/en/unshredded-paper/">Unshredded Paper</a></div><div class="footer-column"><p class="footer-heading">Product</p><a href="/en/home-sentinel/">Home Sentinel</a><p class="footer-heading footer-heading-spaced">Writing</p><a href="/en/blog/">Blog</a><a href="/en/topics/">Topics</a><a href="/en/ai-calculator/">Is my job safe? · calculator</a></div><div class="footer-column"><p class="footer-heading">Contact</p><a href="https://tally.so/r/gD8EO4" target="_blank" rel="noreferrer">Start a conversation</a><p class="footer-heading footer-heading-spaced">Privacy</p><a href="/en/privacy/">Privacy</a><a href="#" data-cookie-settings>Cookie settings</a></div></nav></div></footer><div class="consent-banner" id="cookie-consent" role="dialog" aria-live="polite" aria-label="Cookie settings" data-gtm-id="GTM-WQNQH59S" hidden><div class="consent-inner"><div class="consent-text"><p class="consent-title">Analytics consent</p><p>We only use Google Analytics to measure traffic to Frazik. No analytics cookies are loaded without your consent. <a href="/en/privacy/">More about privacy</a>.</p></div><div class="consent-actions"><button type="button" class="consent-btn consent-reject" data-consent="denied">Reject</button><button type="button" class="consent-btn consent-accept" data-consent="granted">Accept analytics</button></div></div></div><script>
+  (function () {
+    var STORAGE_KEY = "frazik-consent-v1";
+    var banner = document.getElementById("cookie-consent");
+    if (!banner) return;
+    var GTM_ID = banner.getAttribute("data-gtm-id");
+    if (!GTM_ID) return;
+    var isLocal = location.hostname === "localhost" || location.hostname === "127.0.0.1";
+
+    function readConsent() {
+      try {
+        return localStorage.getItem(STORAGE_KEY);
+      } catch (error) {
+        return null;
+      }
+    }
+
+    function saveConsent(value) {
+      try {
+        localStorage.setItem(STORAGE_KEY, value);
+      } catch (error) {}
+    }
+
+    function loadAnalytics() {
+      if (isLocal || window.__frazikGtmLoaded) return;
+      window.__frazikGtmLoaded = true;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () {
+        window.dataLayer.push(arguments);
+      };
+      window.gtag("consent", "default", {
+        ad_storage: "denied",
+        ad_user_data: "denied",
+        ad_personalization: "denied",
+        analytics_storage: "granted",
+      });
+      window.gtag("js", new Date());
+      var script = document.createElement("script");
+      script.async = true;
+      script.src = "https://www.googletagmanager.com/gtm.js?id=" + GTM_ID;
+      document.head.appendChild(script);
+    }
+
+    function showBanner() {
+      banner.hidden = false;
+    }
+
+    function hideBanner() {
+      banner.hidden = true;
+    }
+
+    var consent = readConsent();
+    if (!consent) {
+      showBanner();
+    } else if (consent === "granted") {
+      loadAnalytics();
+    }
+
+    banner.addEventListener("click", function (event) {
+      var button = event.target.closest("[data-consent]");
+      if (!button) return;
+      var choice = button.getAttribute("data-consent");
+      var previous = readConsent();
+      saveConsent(choice);
+      if (choice === "granted") {
+        loadAnalytics();
+        hideBanner();
+      } else if (previous === "granted" && typeof window.gtag === "function") {
+        window.gtag("consent", "update", {
+          ad_storage: "denied",
+          ad_user_data: "denied",
+          ad_personalization: "denied",
+          analytics_storage: "denied",
+        });
+        location.reload();
+      } else {
+        hideBanner();
+      }
+    });
+
+    document.querySelectorAll("[data-cookie-settings]").forEach(function (link) {
+      link.addEventListener("click", function (event) {
+        event.preventDefault();
+        showBanner();
+      });
+    });
+  })();
+</script></body></html>

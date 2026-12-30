@@ -1,0 +1,141 @@
+<!DOCTYPE html><html lang="sk"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width"><meta name="description" content="Stručné porovnanie Microsoft Amplifier a Claude Code od Anthropicu a vysvetlenie, ako k obom zapadá nový Agent Framework od Microsoftu pri vývoji produkčných agentov."><meta name="generator" content="Astro v7.2.2"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="canonical" href="https://frazik.com/blog/2025/amplifier-proti-claude-code-a-agent-framework/"><link rel="alternate" hreflang="sk" href="https://frazik.com/blog/2025/amplifier-proti-claude-code-a-agent-framework/"><link rel="alternate" hreflang="en" href="https://frazik.com/en/blog/2025/amplifier-vs-claude-and-ms-agent-framework/"><link rel="alternate" hreflang="sr-Latn" href="https://frazik.com/sr/blog/2025/amplifier-protiv-claude-code-a-agent-framework/"><link rel="alternate" hreflang="x-default" href="https://frazik.com/blog/2025/amplifier-proti-claude-code-a-agent-framework/"><meta property="og:type" content="website"><meta property="og:site_name" content="Frazik"><meta property="og:title" content="Amplifier vs Claude Code — kam patrí Agent Framework od Microsoftu"><meta property="og:description" content="Stručné porovnanie Microsoft Amplifier a Claude Code od Anthropicu a vysvetlenie, ako k obom zapadá nový Agent Framework od Microsoftu pri vývoji produkčných agentov."><meta property="og:url" content="https://frazik.com/blog/2025/amplifier-proti-claude-code-a-agent-framework/"><meta name="twitter:card" content="summary"><title>Amplifier vs Claude Code — kam patrí Agent Framework od Microsoftu | Frazik</title><link rel="stylesheet" href="/_astro/BaseLayout.q6RcHruo.css"></head><body><header><nav class="navbar" aria-label="Main navigation"><div class="nav-inner"><a class="brand" href="/">Frazik</a><div class="nav-links"><a href="/">O Fraziku</a><a href="/services/">Služby</a><a href="/home-sentinel/">Sentinel</a><a class="nav-game" href="/ai-calculator/">AI riziko kalkulačka</a><a class="active" href="/blog/">Blog</a><a href="https://tally.so/r/gD8EO4" target="_blank" rel="noreferrer">Kontakt</a><span class="lang-switch" aria-label="Language"><a href="/blog/2025/amplifier-proti-claude-code-a-agent-framework/" class="active lang-current" aria-current="true">SK</a><a href="/en/blog/2025/amplifier-vs-claude-and-ms-agent-framework/">EN</a><a href="/sr/blog/2025/amplifier-protiv-claude-code-a-agent-framework/">SR</a></span></div></div></nav></header><main class="container"><article class="post"><header class="post-header"><p class="eyebrow">Blog</p><h1>Amplifier vs Claude Code — kam patrí Agent Framework od Microsoftu</h1><p class="post-meta">11. októbra 2025<span class="post-tags"> · <a href="/blog/tag/ai/">AI</a></span></p><p class="post-meta">Kategória: <a href="/blog/category/ai/">AI</a></p></header><div class="post-content"><p>Tento krátky článok porovnáva dva obľúbené agentické nástroje pre vývojárov — Microsoft Amplifier a Claude Code od Anthropicu — a vysvetľuje, kam do ekosystému patrí nový Agent Framework od Microsoftu.</p>
+<p>Odkazy uvedené v článku:</p>
+<ul>
+<li>Amplifier: <a href="https://github.com/microsoft/amplifier">https://github.com/microsoft/amplifier</a></li>
+<li>Claude Code: <a href="https://github.com/anthropics/claude-code">https://github.com/anthropics/claude-code</a></li>
+<li>Microsoft Agent Framework: <a href="https://github.com/microsoft/agent-framework">https://github.com/microsoft/agent-framework</a></li>
+</ul>
+<p>Zhrnutie</p>
+<ul>
+<li>Claude Code je agentický asistent na programovanie, ktorý beží v termináli a v IDE. Zameriava sa na vývojárske postupy: vysvetľovanie kódu, vykonávanie rutinných úloh, správu gitu a interakciu s jedinou kódovou bázou prirodzeným jazykom.</li>
+<li>Amplifier je vyššie úrovňové, názorovo vyhranené vývojové prostredie, ktoré spája viacero špecializovaných agentov, extrakciu znalostí, paralelné worktrees a vzory automatizácie, čím z asistenta robí plnohodnotnú platformu produktivity pre úlohy softvérového inžinierstva.</li>
+<li>Microsoft Agent Framework je viacjazyčný framework na tvorbu, orchestraciu a nasadzovanie agentov a grafových workflow v produkcii, so silnou podporou Pythonu a .NET, observability a rozšíriteľnosti.</li>
+</ul>
+<p>Kľúčové rozdiely</p>
+<p>Rozsah a zámer</p>
+<ul>
+<li>Claude Code: ľahký, praktický nástroj určený vývojárom. Najvhodnejší na jednorazové kódovacie úlohy, lokálne postupy a interaktívnu pomoc v rámci projektu.</li>
+<li>Amplifier: výskumné a produktivitné prostredie. Pridáva desiatky špecializovaných agentov, perzistentné úložiská znalostí a automatizačné primitívy na podporu rozsiahlejších viackrokových postupov a experimentovania.</li>
+<li>Agent Framework: framework na tvorbu a spúšťanie agentov a viacagentových workflow v produkčných scenároch (workflow, observability, integrácie poskytovateľov).</li>
+</ul>
+<p>Model agentov a nástroje</p>
+<ul>
+<li>Claude Code poskytuje jednotné rozhranie agenta (Claude) s integráciou do CLI a IDE a pluginmi na bežné úlohy.</li>
+<li>Amplifier obsahuje katalóg špecializovaných agentov (architektúra, ladenie chýb, bezpečnosť, syntéza znalostí atď.) a nástroje na správu paralelných experimentov a histórie konverzácií.</li>
+<li>Agent Framework sprístupňuje API, SDK a primitívy orchestracii, pomocou ktorých môžete implementovať vlastných agentov, skladať ich do grafových workflow a spoľahlivo ich prevádzkovať v produkcii.</li>
+</ul>
+<p>Perzistencia, znalosti a workflow</p>
+<ul>
+<li>Amplifier kladie dôraz na extrakciu znalostí (vytvorenie prehľadávateľnej databázy znalostí z dokumentácie), zachytávanie a obnovovanie prepisov konverzácií a paralelné worktrees na skúmanie viacerých prístupov.</li>
+<li>Claude Code sa sústreďuje na pomoc na úrovni relácie a vývojársky komfort; perzistentné znalosti nie sú jeho hlavnou funkciou.</li>
+<li>Agent Framework poskytuje funkcie workflow, checkpointing, middleware a observability pre dlhodobo bežiace orchestrácie.</li>
+</ul>
+<p>Integrácie a podpora poskytovateľov</p>
+<ul>
+<li>Amplifier je navrhnutý na prácu s Claude (dokumentácia Amplifieru výslovne ukazuje spúšťanie Claude v prostredí Amplifieru) a ďalšími nástrojmi; má vyhranený postoj k vzorom, ktoré ponúka.</li>
+<li>Claude Code je primárne orientovaný na jedného poskytovateľa (Anthropic) a optimalizovaný na prácu s Claude, s veľkou komunitou a používateľským zážitkom orientovaným na CLI.</li>
+<li>Agent Framework je nezávislý od poskytovateľa a integruje viacerých poskytovateľov LLM a vzory middlewaru na tvorbu robustných systémov.</li>
+</ul>
+<p>Ktorý vybrať?</p>
+<ul>
+<li>Použite Claude Code, ak chcete ľahkého, vyladeného asistenta pre terminál a IDE, ktorý zrýchli každodenné kódovanie.</li>
+<li>Použite Amplifier, ak chcete prostredie, ktoré asistentov typu Claude rozšíri na viacagentový vývojový pracovný priestor riadený znalosťami pre zložité projekty a experimentovanie.</li>
+<li>Použite Microsoft Agent Framework, keď potrebujete navrhnúť, orchestrovať a nasadiť produkčných agentov alebo viacagentové workflow so silnou podporou SDK a observability (Python/.NET).</li>
+</ul>
+<p>Ako môžu spolupracovať</p>
+<p>Nie sú navzájom sa vylučujúce. Častý vzor je:</p>
+<ol>
+<li>Claude Code použite na rýchle úpravy, skúmanie a interaktívne úlohy.</li>
+<li>Amplifier použite na usporadúvanie experimentov, zachytávanie znalostí a lokálne spúšťanie viackrokových workflow riadených agentmi.</li>
+<li>Vyspelé workflow alebo komponenty presuňte do Agent Frameworku, keď potrebujete produkčnú orchestraciu, observability a viacjazyčné SDK.</li>
+</ol>
+<p>Záverečná poznámka</p>
+<p>Každý projekt cieli na inú vrstvu zásobníka: Claude Code (vývojársky agent), Amplifier (agentické vývojové a experimentálne prostredie) a Microsoft Agent Framework (framework na tvorbu a prevádzku agentových systémov vo veľkom rozsahu). Hodnoťte ich podľa problému, ktorý potrebujete vyriešiť: ad-hoc pomoc, štruktúrované experimentovanie alebo produkčná orchestrácia.</p>
+</div><a class="text-link" href="/blog/">← Späť na všetky články</a></article></main><footer><div class="container footer-inner"><div class="footer-brand"><span>&copy; 2026 Frazik · Kyberbezpečnosť a bezpečná AI.</span></div><nav class="footer-nav" aria-label="Footer navigation"><div class="footer-column"><p class="footer-heading">Služby</p><a href="/services/">Prehľad služieb</a><a href="/kyberneticka-bezpecnost/">Kyberbezpečnosť</a><a href="/hardware/">Súkromná AI</a><a href="/automation/">AI automatizácia</a><a href="/agent-studio/">Agent Studio</a><a href="/legacy-systemy/">Staré systémy</a><a href="/unshredded-paper/">Unshredded Paper</a></div><div class="footer-column"><p class="footer-heading">Produkt</p><a href="/home-sentinel/">Home Sentinel</a><p class="footer-heading footer-heading-spaced">Písanie</p><a href="/blog/">Blog</a><a href="/topics/">Témy</a><a href="/ai-calculator/">Je moja práca v bezpečí? · kalkulačka</a></div><div class="footer-column"><p class="footer-heading">Kontakt</p><a href="https://tally.so/r/gD8EO4" target="_blank" rel="noreferrer">Začať rozhovor</a><p class="footer-heading footer-heading-spaced">Ochrana údajov</p><a href="/privacy/">Ochrana údajov</a><a href="#" data-cookie-settings>Nastavenia cookies</a></div></nav></div></footer><div class="consent-banner" id="cookie-consent" role="dialog" aria-live="polite" aria-label="Nastavenia cookies" data-gtm-id="GTM-WQNQH59S" hidden><div class="consent-inner"><div class="consent-text"><p class="consent-title">Súhlas s analytikou</p><p>Používame iba Google Analytics na meranie návštevnosti Fraziku. Bez tvojho súhlasu sa žiadne analytické cookies nenačítajú. <a href="/privacy/">Viac o ochrane údajov</a>.</p></div><div class="consent-actions"><button type="button" class="consent-btn consent-reject" data-consent="denied">Odmietnuť</button><button type="button" class="consent-btn consent-accept" data-consent="granted">Prijať analytiku</button></div></div></div><script>
+  (function () {
+    var STORAGE_KEY = "frazik-consent-v1";
+    var banner = document.getElementById("cookie-consent");
+    if (!banner) return;
+    var GTM_ID = banner.getAttribute("data-gtm-id");
+    if (!GTM_ID) return;
+    var isLocal = location.hostname === "localhost" || location.hostname === "127.0.0.1";
+
+    function readConsent() {
+      try {
+        return localStorage.getItem(STORAGE_KEY);
+      } catch (error) {
+        return null;
+      }
+    }
+
+    function saveConsent(value) {
+      try {
+        localStorage.setItem(STORAGE_KEY, value);
+      } catch (error) {}
+    }
+
+    function loadAnalytics() {
+      if (isLocal || window.__frazikGtmLoaded) return;
+      window.__frazikGtmLoaded = true;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () {
+        window.dataLayer.push(arguments);
+      };
+      window.gtag("consent", "default", {
+        ad_storage: "denied",
+        ad_user_data: "denied",
+        ad_personalization: "denied",
+        analytics_storage: "granted",
+      });
+      window.gtag("js", new Date());
+      var script = document.createElement("script");
+      script.async = true;
+      script.src = "https://www.googletagmanager.com/gtm.js?id=" + GTM_ID;
+      document.head.appendChild(script);
+    }
+
+    function showBanner() {
+      banner.hidden = false;
+    }
+
+    function hideBanner() {
+      banner.hidden = true;
+    }
+
+    var consent = readConsent();
+    if (!consent) {
+      showBanner();
+    } else if (consent === "granted") {
+      loadAnalytics();
+    }
+
+    banner.addEventListener("click", function (event) {
+      var button = event.target.closest("[data-consent]");
+      if (!button) return;
+      var choice = button.getAttribute("data-consent");
+      var previous = readConsent();
+      saveConsent(choice);
+      if (choice === "granted") {
+        loadAnalytics();
+        hideBanner();
+      } else if (previous === "granted" && typeof window.gtag === "function") {
+        window.gtag("consent", "update", {
+          ad_storage: "denied",
+          ad_user_data: "denied",
+          ad_personalization: "denied",
+          analytics_storage: "denied",
+        });
+        location.reload();
+      } else {
+        hideBanner();
+      }
+    });
+
+    document.querySelectorAll("[data-cookie-settings]").forEach(function (link) {
+      link.addEventListener("click", function (event) {
+        event.preventDefault();
+        showBanner();
+      });
+    });
+  })();
+</script></body></html>

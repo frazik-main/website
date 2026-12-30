@@ -1,0 +1,130 @@
+<!DOCTYPE html><html lang="sr-Latn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width"><meta name="description" content="Prelazak sa mentaliteta tvrđave i šanca na smanjenje radijusa štete, segmentaciju mreže i kontrolu pristupa zasnovanu na identitetu."><meta name="generator" content="Astro v7.2.2"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="canonical" href="https://frazik.com/sr/blog/2026/zasto-zakrpe-nisu-dovoljne/"><link rel="alternate" hreflang="sk" href="https://frazik.com/blog/2026/preco-latanie-nestaci/"><link rel="alternate" hreflang="en" href="https://frazik.com/en/blog/2026/assume-breach-zero-trust/"><link rel="alternate" hreflang="sr-Latn" href="https://frazik.com/sr/blog/2026/zasto-zakrpe-nisu-dovoljne/"><link rel="alternate" hreflang="x-default" href="https://frazik.com/blog/2026/preco-latanie-nestaci/"><meta property="og:type" content="website"><meta property="og:site_name" content="Frazik"><meta property="og:title" content="Zašto zakrpe nisu dovoljne: projektovanje sistema za pretpostavku proboja i nulto poverenje"><meta property="og:description" content="Prelazak sa mentaliteta tvrđave i šanca na smanjenje radijusa štete, segmentaciju mreže i kontrolu pristupa zasnovanu na identitetu."><meta property="og:url" content="https://frazik.com/sr/blog/2026/zasto-zakrpe-nisu-dovoljne/"><meta name="twitter:card" content="summary"><title>Zašto zakrpe nisu dovoljne: projektovanje sistema za pretpostavku proboja i nulto poverenje | Frazik</title><link rel="stylesheet" href="/_astro/BaseLayout.q6RcHruo.css"></head><body><header><nav class="navbar" aria-label="Main navigation"><div class="nav-inner"><a class="brand" href="/sr/">Frazik</a><div class="nav-links"><a href="/sr/">O Fraziku</a><a href="/sr/services/">Usluge</a><a href="/sr/home-sentinel/">Sentinel</a><a class="nav-game" href="/sr/ai-calculator/">AI kalkulator rizika</a><a class="active" href="/sr/blog/">Blog</a><a href="https://tally.so/r/gD8EO4" target="_blank" rel="noreferrer">Kontakt</a><span class="lang-switch" aria-label="Language"><a href="/blog/2026/preco-latanie-nestaci/">SK</a><a href="/en/blog/2026/assume-breach-zero-trust/">EN</a><a href="/sr/blog/2026/zasto-zakrpe-nisu-dovoljne/" class="active lang-current" aria-current="true">SR</a></span></div></div></nav></header><main class="container"><article class="post"><header class="post-header"><p class="eyebrow">Blog</p><h1>Zašto zakrpe nisu dovoljne: projektovanje sistema za pretpostavku proboja i nulto poverenje</h1><p class="post-meta">30. децембар 2026.<span class="post-tags"> · <a href="/sr/blog/tag/cybersecurity/">Cybersecurity</a></span></p><p class="post-meta">Kategorija: <a href="/sr/blog/category/cybersecurity/">Cybersecurity</a></p></header><div class="post-content"><p>Zakrpe su neophodne. Tretirati ih kao potpunu bezbednosnu strategiju nije. Stari model pretpostavlja da će čvrst spoljni oklop — firewall-i, dobro zakrpljen perimetar i pažljivi zaposleni — zadržati napadače napolju. Unutar tog oklopa sistemi su često širom otvoreni jer se pretpostavlja da je sve interno pouzdano.</p>
+<p>Ta pretpostavka nije izdržala susret sa stvarnošću. Pitanje više nije da li neko može da uđe. Pitanje je šta se dešava s ostatkom okruženja kada uđe.</p>
+<h2 id="mit-o-neosvojivoj-tvrđavi">Mit o neosvojivoj tvrđavi</h2>
+<p>Bezbednost tvrđave i šanca pada iz tri praktična razloga.</p>
+<p>Prvo, zero-day eksploiti postoje pre zakrpa. Napadač koji pronađe novu ranjivost može da je iskoristi dok dobavljač još piše ispravku i dok operativa još planira prozor za održavanje.</p>
+<p>Drugo, mnogi upadi ne zahtevaju softversku grešku. Fišing, ponovno korišćenje lozinki, ukradeni tokeni sesije i procureli API ključevi omogućavaju napadaču da se prijavi kao legitiman korisnik. Savršeno zakrpljen server i dalje će dati pristup svakome sa važećim podacima za prijavu.</p>
+<p>Treće, produkcijski sistemi ne mogu uvek da se ponovo pokrenu na komandu. Nasleđene aplikacije, mašine na proizvodnoj liniji, klinički sistemi i interni alati često rade sa dugim prozorima za promene, bez podrške dobavljača ili sa poslovnim opravdanjem koje toleriše rizik duže nego što bi bezbednosni tim želeo.</p>
+<p>Ništa od ovoga ne čini zakrpe besmislenim. Čini ih nepotpunim. Promena je u tome da prestanemo da pokušavamo da sprečimo svaki ulaz i počnemo da projektujemo za ono što sledi kada jedan uspe: <strong>ograničiti radijus štete</strong>.</p>
+<h2 id="sistemski-pristup-pretpostavite-proboj-i-tretirajte-servere-kao-stoku-a-ne-kao-ljubimce">Sistemski pristup: pretpostavite proboj i tretirajte servere kao stoku, a ne kao ljubimce</h2>
+<p><strong>Pretpostavka proboja</strong> znači projektovati svaki server, kontejner, identitet i mrežni segment kao da je napadač već unutar okruženja. To ne znači paranoju ni beskrajne kontrolne liste. Znači postaviti konkretno pitanje u fazi projektovanja: ako je ova komponenta kompromitovana, do čega sledećeg može da dođe?</p>
+<h3 id="segmentacija-mreže-vatrootporni-zidovi-unutar-zgrade">Segmentacija mreže: vatrootporni zidovi unutar zgrade</h3>
+<p>Ravna interna mreža pretvara jedan zaraženi laptop u put do baza podataka, interfejsa za upravljanje i rezervnih kopija. Segmentacija taj put razbija u manje, kontrolisane korake. VLAN-ovi razdvajaju pouzdane, gostujuće i IoT uređaje. Interni firewall-i ograničavaju saobraćaj između slojeva aplikacije umesto da dozvole bilo kojem internom hostu da razgovara sa bilo kojim drugim. Mikrosegmentacija ide dalje i vezuje politiku za radna opterećenja ili identitete, a ne samo za IP opsege.</p>
+<p>Cilj nije da se napravi lavirint kojim niko ne ume da upravlja. Cilj je da lateralno kretanje postane skupo i vidljivo. Radna stanica ne treba da može direktno da dođe do baze podataka. Web frontend ne treba da može da dođe do skladišta rezervnih kopija. Administrativni interfejs ne treba da bude izložen istoj mreži kao korisnici kojima služi.</p>
+<h3 id="nepromenljiva-infrastruktura-stoka-a-ne-ljubimci">Nepromenljiva infrastruktura: stoka, a ne ljubimci</h3>
+<p>Serveri koji dugo žive, koji se ručno zakrpaju, neguju kroz nadogradnje i tretiraju kao nezamenljivi teško je obezbediti jer je svaka promena rizična, a svaku anomaliju je teško razlikovati od odstupanja.</p>
+<p>Tretirajte servere kao stoku, a ne kao kućne ljubimce. Gradite slike i konfiguraciju iz koda, držite pipeline koji ih proizvodi pod kontrolom verzija i učinite zamenu rutinskom. Kada je instanca zastarela, pogrešno konfigurisana ili sumnjiva, uništite je i napravite čistu iz istog ponovljivog izvora. Zakrpe su i dalje važne, ali postaju svojstvo build pipeline-a, a ne herojski ručni poduhvat.</p>
+<p>To zahteva disciplinu: konfiguracija mora zaista da bude u kodu, stanje mora da živi izvan instance, a tajne moraju da imaju kontrolisan put dostave. Kada se uradi kako treba, odgovor na incident prestaje da bude zamena krhkog artefakta i postaje zamena potrošnog.</p>
+<h2 id="pristupni-mentalitet-identitet-je-novi-perimetar">Pristupni mentalitet: identitet je novi perimetar</h2>
+<p>Kada napadač ima važeće podatke za prijavu, mrežna lokacija je manje važna od onoga što taj identitet sme da uradi. Zato je identitet najvažnija kontrolna ravan u sistemu.</p>
+<h3 id="princip-najmanjih-privilegija">Princip najmanjih privilegija</h3>
+<p>Korisnici, aplikacije i usluge treba da dobiju samo dozvole potrebne za zadatak pred njima. To znači bez opšteg <code>sudo</code>, bez stalnih administratorskih uloga i bez zajedničkog servisnog naloga sa dozvolom da čita i piše sve. Počnite od odbijanja i dodeljujte konkretne sposobnosti, idealno sa kratkim rokom važenja i jasnim vlasnikom.</p>
+<p>Najmanje privilegije nisu samo pitanje korisnika. Aplikacija ne treba da se povezuje na bazu sa pravima vlasnika šeme ako joj je potrebno samo da čita jednu tabelu. CI posao ne treba da može da menja produkcijsku infrastrukturu ako samo gradi artefakte. AI agent ne treba da nasledi akreditive samo zato što ih je programer imao u svom terminalu.</p>
+<h3 id="pristup-tačno-na-vreme-jit">Pristup tačno na vreme (JIT)</h3>
+<p>Stalne privilegije su trajni rizik. Pristup tačno na vreme ih uklanja: osoba zatraži povišen pristup kada ima konkretan zadatak, dobije ga na kratak period i automatski ga izgubi nakon toga. Odobrenje, poslovno opravdanje i revizijski trag čine izuzetak vidljivim umesto da ga normalizuju.</p>
+<p>JIT nije zamena za najmanje privilegije; to je način na koji najmanje privilegije funkcionišu u praksi kada ljudima povremeno treba više. Cilj je da podrazumevano stanje bude „nema pristupa“, a izuzetak privremen, pripisiv i proverljiv.</p>
+<h3 id="razdvajanje-dužnosti">Razdvajanje dužnosti</h3>
+<p>Akcije sa velikim uticajem zaslužuju više od jednog para očiju. Produkcijska postavljanja, promene firewall pravila, promene dozvola i brisanje rezervnih kopija treba da zahtevaju dva odobrenja ili odvojene naloge za pripremu i izvršenje. Razdvajanje dužnosti nije izraz nepoverenja prema pojedincu. To je zaštita od kompromitovanih naloga, brzopletih grešaka i rizika od insajdera.</p>
+<h2 id="sajber-otpornost-preživeti-udar">Sajber otpornost: preživeti udar</h2>
+<p>Pretpostavka proboja ne znači odustajanje od prevencije. Znači priznavanje da su ograničavanje štete i oporavak deo dizajna.</p>
+<p><strong>Ograničavanje štete važnije je od savršenstva.</strong> Centralizovani pipeline za logove, otkrivanje i odgovor na krajnjim tačkama i upozorenja koja neko zaista čita važniji su od ocene ranjivosti koja dobro izgleda na slajdu. Brzo otkrivanje i sposobnost izolacije hosta ili opoziva sesije mogu proboj da pretvore u incident, a ne u katastrofu. Projektujte put izolacije pre nego što vam zatreba i testirajte da radi bez oslanjanja na kompromitovani sistem.</p>
+<p><strong>Nepromenljive rezervne kopije.</strong> Ransomware ne šifruje samo produkcijske podatke. Cilja rezervne kopije, snapshot-ove i upravljačke konzole upravo zato što oporavak pretvara prekid rada u događaj koji se može preživeti. Držite barem jednu kopiju van mreže ili zaštićenu od upisa, sa odvojenim akreditivima i testiranim postupkom vraćanja. Rezervna kopija koju napadač sa administratorskim pravima može da obriše nije plan oporavka.</p>
+<h2 id="praktični-zaključci">Praktični zaključci</h2>
+<p>Kontrolna lista za početak, a ne sertifikat o usklađenosti:</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> <strong>Proverite stalne privilegije:</strong> uklonite trajna administratorska i root prava tamo gde svakodnevni rad ne zahteva.</li>
+<li class="task-list-item"><input type="checkbox" disabled> <strong>Segmentirajte kritične resurse:</strong> izolujte baze podataka, interfejse za upravljanje i servere za rezervne kopije na odvojene VLAN-ove ili podmreže.</li>
+<li class="task-list-item"><input type="checkbox" disabled> <strong>Automatizujte ponovnu izgradnju:</strong> pređite na infrastrukturu kao kod kako bi kompromitovani ili zastareli sistemi mogli brzo da se zamene umesto da se oslanjate samo na zakrpe na licu mesta.</li>
+<li class="task-list-item"><input type="checkbox" disabled> <strong>Proverite nepromenljivost rezervnih kopija:</strong> potvrdite da napadač sa administratorskim akreditivima ne može da obriše ili šifruje vaše kopije za oporavak.</li>
+<li class="task-list-item"><input type="checkbox" disabled> <strong>Testirajte put ograničavanja štete:</strong> uvežbajte izolaciju hosta, opoziv sesije i vraćanje usluge pre nego što vas incident natera da improvizujete.</li>
+<li class="task-list-item"><input type="checkbox" disabled> <strong>Učinite izuzetke privremenim:</strong> svakom odobrenju povišenog pristupa dajte vlasnika, razlog i rok važenja.</li>
+</ul>
+<p>Zakrpe ostaju deo posla. One jednostavno nisu ceo posao. Sistemi projektovani za pretpostavku proboja polaze od toga da će akreditivi procureti, da će zakrpa stići kasno i da će korisnik kliknuti pogrešan link. Građeni su tako da nijedan od tih događaja odmah ne izloži sve ostalo. Cilj nije savršen zid. Cilj je sistem u kojem jedan otkaz ostaje mali, vidljiv i takav da se od njega može oporaviti.</p>
+</div><a class="text-link" href="/sr/blog/">← Nazad na sve članke</a></article></main><footer><div class="container footer-inner"><div class="footer-brand"><span>&copy; 2026 Frazik · Kibernetička bezbednost i bezbedna AI.</span></div><nav class="footer-nav" aria-label="Footer navigation"><div class="footer-column"><p class="footer-heading">Usluge</p><a href="/sr/services/">Pregled usluga</a><a href="/sr/cybersecurity/">Kibernetička bezbednost</a><a href="/sr/hardware/">Privatna AI</a><a href="/sr/automation/">AI automatizacija</a><a href="/sr/agent-studio/">Agent Studio</a><a href="/sr/legacy-systems/">Stari sistemi</a><a href="/sr/unshredded-paper/">Unshredded Paper</a></div><div class="footer-column"><p class="footer-heading">Proizvod</p><a href="/sr/home-sentinel/">Home Sentinel</a><p class="footer-heading footer-heading-spaced">Pisanje</p><a href="/sr/blog/">Blog</a><a href="/sr/topics/">Teme</a><a href="/sr/ai-calculator/">Da li je moj posao bezbedan? · kalkulator</a></div><div class="footer-column"><p class="footer-heading">Kontakt</p><a href="https://tally.so/r/gD8EO4" target="_blank" rel="noreferrer">Započnite razgovor</a><p class="footer-heading footer-heading-spaced">Privatnost</p><a href="/sr/privacy/">Privatnost</a><a href="#" data-cookie-settings>Podešavanja kolačića</a></div></nav></div></footer><div class="consent-banner" id="cookie-consent" role="dialog" aria-live="polite" aria-label="Podešavanja kolačića" data-gtm-id="GTM-WQNQH59S" hidden><div class="consent-inner"><div class="consent-text"><p class="consent-title">Saglasnost za analitiku</p><p>Koristimo samo Google Analytics za merenje posećenosti Frazika. Bez tvoje saglasnosti ne učitavaju se nikakvi analitički kolačići. <a href="/sr/privacy/">Više o privatnosti</a>.</p></div><div class="consent-actions"><button type="button" class="consent-btn consent-reject" data-consent="denied">Odbij</button><button type="button" class="consent-btn consent-accept" data-consent="granted">Prihvati analitiku</button></div></div></div><script>
+  (function () {
+    var STORAGE_KEY = "frazik-consent-v1";
+    var banner = document.getElementById("cookie-consent");
+    if (!banner) return;
+    var GTM_ID = banner.getAttribute("data-gtm-id");
+    if (!GTM_ID) return;
+    var isLocal = location.hostname === "localhost" || location.hostname === "127.0.0.1";
+
+    function readConsent() {
+      try {
+        return localStorage.getItem(STORAGE_KEY);
+      } catch (error) {
+        return null;
+      }
+    }
+
+    function saveConsent(value) {
+      try {
+        localStorage.setItem(STORAGE_KEY, value);
+      } catch (error) {}
+    }
+
+    function loadAnalytics() {
+      if (isLocal || window.__frazikGtmLoaded) return;
+      window.__frazikGtmLoaded = true;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () {
+        window.dataLayer.push(arguments);
+      };
+      window.gtag("consent", "default", {
+        ad_storage: "denied",
+        ad_user_data: "denied",
+        ad_personalization: "denied",
+        analytics_storage: "granted",
+      });
+      window.gtag("js", new Date());
+      var script = document.createElement("script");
+      script.async = true;
+      script.src = "https://www.googletagmanager.com/gtm.js?id=" + GTM_ID;
+      document.head.appendChild(script);
+    }
+
+    function showBanner() {
+      banner.hidden = false;
+    }
+
+    function hideBanner() {
+      banner.hidden = true;
+    }
+
+    var consent = readConsent();
+    if (!consent) {
+      showBanner();
+    } else if (consent === "granted") {
+      loadAnalytics();
+    }
+
+    banner.addEventListener("click", function (event) {
+      var button = event.target.closest("[data-consent]");
+      if (!button) return;
+      var choice = button.getAttribute("data-consent");
+      var previous = readConsent();
+      saveConsent(choice);
+      if (choice === "granted") {
+        loadAnalytics();
+        hideBanner();
+      } else if (previous === "granted" && typeof window.gtag === "function") {
+        window.gtag("consent", "update", {
+          ad_storage: "denied",
+          ad_user_data: "denied",
+          ad_personalization: "denied",
+          analytics_storage: "denied",
+        });
+        location.reload();
+      } else {
+        hideBanner();
+      }
+    });
+
+    document.querySelectorAll("[data-cookie-settings]").forEach(function (link) {
+      link.addEventListener("click", function (event) {
+        event.preventDefault();
+        showBanner();
+      });
+    });
+  })();
+</script></body></html>

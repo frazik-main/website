@@ -1,0 +1,96 @@
+<!DOCTYPE html><html lang="sr-Latn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width"><meta name="description" content="Ovaj tekst objašnjava kako da iskoristite jedan AWS Application Load Balancer za više Amazon ECS servisa kombinovanjem pravila rutiranja po hostu i putanji, čime se povećava efikasnost i smanjuju troškovi."><meta name="generator" content="Astro v7.2.2"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="canonical" href="https://frazik.com/sr/blog/2022/application-load-balancer-routing-za-vise-ecs-servisa/"><link rel="alternate" hreflang="sk" href="https://frazik.com/blog/2022/application-load-balancer-routing-pre-viac-ecs-sluzieb/"><link rel="alternate" hreflang="en" href="https://frazik.com/en/blog/2022/alb-rules-terraform/"><link rel="alternate" hreflang="sr-Latn" href="https://frazik.com/sr/blog/2022/application-load-balancer-routing-za-vise-ecs-servisa/"><link rel="alternate" hreflang="x-default" href="https://frazik.com/blog/2022/application-load-balancer-routing-pre-viac-ecs-sluzieb/"><meta property="og:type" content="website"><meta property="og:site_name" content="Frazik"><meta property="og:title" content="Application Load Balancer — rutiranje po hostu i putanji za više ECS servisa"><meta property="og:description" content="Ovaj tekst objašnjava kako da iskoristite jedan AWS Application Load Balancer za više Amazon ECS servisa kombinovanjem pravila rutiranja po hostu i putanji, čime se povećava efikasnost i smanjuju troškovi."><meta property="og:url" content="https://frazik.com/sr/blog/2022/application-load-balancer-routing-za-vise-ecs-servisa/"><meta name="twitter:card" content="summary"><title>Application Load Balancer — rutiranje po hostu i putanji za više ECS servisa | Frazik</title><link rel="stylesheet" href="/_astro/BaseLayout.q6RcHruo.css"></head><body><header><nav class="navbar" aria-label="Main navigation"><div class="nav-inner"><a class="brand" href="/sr/">Frazik</a><div class="nav-links"><a href="/sr/">O Fraziku</a><a href="/sr/services/">Usluge</a><a href="/sr/home-sentinel/">Sentinel</a><a class="nav-game" href="/sr/ai-calculator/">AI kalkulator rizika</a><a class="active" href="/sr/blog/">Blog</a><a href="https://tally.so/r/gD8EO4" target="_blank" rel="noreferrer">Kontakt</a><span class="lang-switch" aria-label="Language"><a href="/blog/2022/application-load-balancer-routing-pre-viac-ecs-sluzieb/">SK</a><a href="/en/blog/2022/alb-rules-terraform/">EN</a><a href="/sr/blog/2022/application-load-balancer-routing-za-vise-ecs-servisa/" class="active lang-current" aria-current="true">SR</a></span></div></div></nav></header><main class="container"><article class="post"><header class="post-header"><p class="eyebrow">Blog</p><h1>Application Load Balancer — rutiranje po hostu i putanji za više ECS servisa</h1><p class="post-meta">28. април 2022.<span class="post-tags"> · <a href="/sr/blog/tag/cloud-devops/">Cloud &amp; DevOps</a> · <a href="/sr/blog/tag/javascript-web/">JavaScript &amp; Web</a></span></p><p class="post-meta">Kategorija: <a href="/sr/blog/category/cloud-devops/">Cloud &amp; DevOps</a></p></header><div class="post-content"><p>Od 2017. godine Amazon Application Load Balancer-i (ALB) podržavaju rutiranje na osnovu hosta. Ranije je bilo dostupno samo rutiranje na osnovu putanje (sadržaja). To znači da ALB-ovi sada podržavaju i pravila po hostu i pravila po putanji, omogućavajući vam da kombinujete ove vrste rutiranja i napravite složena pravila za upravljanje saobraćajem za svoje servise.</p>
+<p>Za detaljno objašnjenje kako da kombinujete oba tipa rutiranja, pogledajte ovaj odgovor na Stack Overflow-u: <a href="https://stackoverflow.com/a/46304567">Kombinovanje pravila po hostu i putanji</a>.</p>
+<h2 id="izazov-rutiranja-ka-više-ecs-servisa">Izazov rutiranja ka više ECS servisa</h2>
+<p>Ovaj članak će pokazati kako da iskoristite jedan Application Load Balancer (ALB) za rutiranje saobraćaja ka više različitih Amazon ECS servisa.</p>
+<p>Zamislite scenario u kojem imate 30 ECS servisa koji rade na AWS Fargate-u, ali samo 10 njih treba da bude javno izloženo. Korišćenje zasebnog ALB-a za svaki izloženi ECS servis bilo bi neefikasno i skupo. Da bi to rešio, AWS omogućava ALB-ovima da usmeravaju saobraćaj ka različitim ciljnim grupama (target groups), pri čemu je ECS servis tipičan primer ciljne grupe, na osnovu definisanih pravila. Ovaj pristup omogućava jednom ALB-u da efikasno usmeri saobraćaj ka odgovarajućem ECS servisu.</p>
+<h2 id="praktičan-primer-implementacije">Praktičan primer implementacije</h2>
+<p>Ispod je praktičan primer koji pokazuje kako da implementirate ovu arhitekturu, sa komentarima koji pružaju konkretne detalje. Kompletan primer koda možete pronaći u sledećem GitHub Gist-u:</p>
+<p><a href="https://gist.github.com/spookysleeper/72085ce300f4af9fcfa1dbd1836be1be">GitHub Gist: Primer ALB rutiranja</a></p>
+</div><a class="text-link" href="/sr/blog/">← Nazad na sve članke</a></article></main><footer><div class="container footer-inner"><div class="footer-brand"><span>&copy; 2026 Frazik · Kibernetička bezbednost i bezbedna AI.</span></div><nav class="footer-nav" aria-label="Footer navigation"><div class="footer-column"><p class="footer-heading">Usluge</p><a href="/sr/services/">Pregled usluga</a><a href="/sr/cybersecurity/">Kibernetička bezbednost</a><a href="/sr/hardware/">Privatna AI</a><a href="/sr/automation/">AI automatizacija</a><a href="/sr/agent-studio/">Agent Studio</a><a href="/sr/legacy-systems/">Stari sistemi</a><a href="/sr/unshredded-paper/">Unshredded Paper</a></div><div class="footer-column"><p class="footer-heading">Proizvod</p><a href="/sr/home-sentinel/">Home Sentinel</a><p class="footer-heading footer-heading-spaced">Pisanje</p><a href="/sr/blog/">Blog</a><a href="/sr/topics/">Teme</a><a href="/sr/ai-calculator/">Da li je moj posao bezbedan? · kalkulator</a></div><div class="footer-column"><p class="footer-heading">Kontakt</p><a href="https://tally.so/r/gD8EO4" target="_blank" rel="noreferrer">Započnite razgovor</a><p class="footer-heading footer-heading-spaced">Privatnost</p><a href="/sr/privacy/">Privatnost</a><a href="#" data-cookie-settings>Podešavanja kolačića</a></div></nav></div></footer><div class="consent-banner" id="cookie-consent" role="dialog" aria-live="polite" aria-label="Podešavanja kolačića" data-gtm-id="GTM-WQNQH59S" hidden><div class="consent-inner"><div class="consent-text"><p class="consent-title">Saglasnost za analitiku</p><p>Koristimo samo Google Analytics za merenje posećenosti Frazika. Bez tvoje saglasnosti ne učitavaju se nikakvi analitički kolačići. <a href="/sr/privacy/">Više o privatnosti</a>.</p></div><div class="consent-actions"><button type="button" class="consent-btn consent-reject" data-consent="denied">Odbij</button><button type="button" class="consent-btn consent-accept" data-consent="granted">Prihvati analitiku</button></div></div></div><script>
+  (function () {
+    var STORAGE_KEY = "frazik-consent-v1";
+    var banner = document.getElementById("cookie-consent");
+    if (!banner) return;
+    var GTM_ID = banner.getAttribute("data-gtm-id");
+    if (!GTM_ID) return;
+    var isLocal = location.hostname === "localhost" || location.hostname === "127.0.0.1";
+
+    function readConsent() {
+      try {
+        return localStorage.getItem(STORAGE_KEY);
+      } catch (error) {
+        return null;
+      }
+    }
+
+    function saveConsent(value) {
+      try {
+        localStorage.setItem(STORAGE_KEY, value);
+      } catch (error) {}
+    }
+
+    function loadAnalytics() {
+      if (isLocal || window.__frazikGtmLoaded) return;
+      window.__frazikGtmLoaded = true;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () {
+        window.dataLayer.push(arguments);
+      };
+      window.gtag("consent", "default", {
+        ad_storage: "denied",
+        ad_user_data: "denied",
+        ad_personalization: "denied",
+        analytics_storage: "granted",
+      });
+      window.gtag("js", new Date());
+      var script = document.createElement("script");
+      script.async = true;
+      script.src = "https://www.googletagmanager.com/gtm.js?id=" + GTM_ID;
+      document.head.appendChild(script);
+    }
+
+    function showBanner() {
+      banner.hidden = false;
+    }
+
+    function hideBanner() {
+      banner.hidden = true;
+    }
+
+    var consent = readConsent();
+    if (!consent) {
+      showBanner();
+    } else if (consent === "granted") {
+      loadAnalytics();
+    }
+
+    banner.addEventListener("click", function (event) {
+      var button = event.target.closest("[data-consent]");
+      if (!button) return;
+      var choice = button.getAttribute("data-consent");
+      var previous = readConsent();
+      saveConsent(choice);
+      if (choice === "granted") {
+        loadAnalytics();
+        hideBanner();
+      } else if (previous === "granted" && typeof window.gtag === "function") {
+        window.gtag("consent", "update", {
+          ad_storage: "denied",
+          ad_user_data: "denied",
+          ad_personalization: "denied",
+          analytics_storage: "denied",
+        });
+        location.reload();
+      } else {
+        hideBanner();
+      }
+    });
+
+    document.querySelectorAll("[data-cookie-settings]").forEach(function (link) {
+      link.addEventListener("click", function (event) {
+        event.preventDefault();
+        showBanner();
+      });
+    });
+  })();
+</script></body></html>
