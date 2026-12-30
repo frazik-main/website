@@ -1,0 +1,23 @@
+---
+import { getCollection } from "astro:content";
+import BlogArchivePage from "../../../../components/BlogArchivePage.astro";
+import { collectCategories, localizedPosts } from "../../../../lib/blog";
+
+export async function getStaticPaths() {
+  const posts = localizedPosts(await getCollection("blog"), "sr");
+  return collectCategories(posts).map((category) => ({
+    params: { category: category.slug },
+    props: { category },
+  }));
+}
+
+const { category } = Astro.props;
+---
+
+<BlogArchivePage
+  locale="sr"
+  kind="category"
+  label={category.name}
+  slug={category.slug}
+  posts={category.posts}
+/>

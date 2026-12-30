@@ -1,6 +1,6 @@
 ---
 import {
-  blogPath,
+  blogPathByLocale,
   calculatorPath,
   contactFormUrl,
   localeHomePath,
@@ -12,10 +12,12 @@ import type { Locale } from "../content/site";
 
 interface Props {
   locale?: Locale;
+  alternatePaths?: Partial<Record<Locale, string>>;
 }
 
 const currentPath = Astro.url.pathname;
 const locale = Astro.props.locale ?? "sk";
+const alternatePaths = Astro.props.alternatePaths;
 const homePath = localeHomePath[locale];
 
 const copyByLocale: Record<Locale, { about: string; services: string; sentinel: string; game: string; blog: string; contact: string }> = {
@@ -38,7 +40,7 @@ const serviceRouteMarkers = [
 ];
 const isServices = serviceRouteMarkers.some((prefix) => currentPath.includes(prefix));
 const isSentinel = currentPath.includes("/home-sentinel");
-const isBlog = currentPath.startsWith("/blog") || currentPath.includes("/topics");
+const isBlog = currentPath.includes("/blog") || currentPath.includes("/topics");
 const isGame = currentPath.includes("ai-calculator") || currentPath.includes("je-moja-praca-v-bezpeci") || currentPath.includes("is-my-job-safe");
 const isAbout = currentPath === homePath;
 const locales: Locale[] = ["sk", "en", "sr"];
@@ -53,12 +55,12 @@ const locales: Locale[] = ["sk", "en", "sr"];
         <a class:list={{ active: isServices }} href={servicesPath[locale]}>{copy.services}</a>
         <a class:list={{ active: isSentinel }} href={sentinelPath[locale]}>{copy.sentinel}</a>
         <a class:list={{ active: isGame, "nav-game": true }} href={calculatorPath[locale]}>{copy.game}</a>
-        <a class:list={{ active: isBlog }} href={blogPath}>{copy.blog}</a>
+        <a class:list={{ active: isBlog }} href={blogPathByLocale[locale]}>{copy.blog}</a>
         <a href={contactFormUrl} target="_blank" rel="noreferrer">{copy.contact}</a>
         <span class="lang-switch" aria-label="Language">
           {locales.map((item) => (
             <a
-              href={localeHomePath[item]}
+              href={alternatePaths?.[item] ?? localeHomePath[item]}
               class:list={{ active: item === locale, "lang-current": item === locale }}
               aria-current={item === locale ? "true" : undefined}
             >

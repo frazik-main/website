@@ -3,7 +3,8 @@ import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { postsForTopic, topics } from "../data/topics";
 import type { Locale } from "../content/site";
-import { getCopy, topicsPathByLocale } from "../content/site";
+import { blogPathByLocale, getCopy, topicsPathByLocale } from "../content/site";
+import { localizedPosts } from "../lib/blog";
 
 interface Props {
   locale?: Locale;
@@ -11,7 +12,7 @@ interface Props {
 
 const { locale = "sk" } = Astro.props;
 const copy = getCopy(locale);
-const posts = await getCollection("blog");
+const posts = localizedPosts(await getCollection("blog"), locale);
 const base = topicsPathByLocale[locale];
 
 const labelsByLocale = {
@@ -88,5 +89,5 @@ const items = topics.map((topic) => ({
       </a>
     ))}
   </div>
-  <a class="text-link" href="/blog/">{labels.back}</a>
+  <a class="text-link" href={blogPathByLocale[locale]}>{labels.back}</a>
 </BaseLayout>

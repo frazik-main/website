@@ -1,19 +1,10 @@
 ---
-import { getCollection, render } from "astro:content";
-import BaseLayout from "../../../layouts/BaseLayout.astro";
-import {
-  canonicalCategory,
-  canonicalTag,
-  categoryPath,
-  postCategories,
-  postSlug,
-  postTags,
-  postYear,
-  tagPath,
-} from "../../../lib/blog";
+import { getCollection } from "astro:content";
+import BlogPostPage from "../../../components/BlogPostPage.astro";
+import { postSlug, postYear, postsInLocale } from "../../../lib/blog";
 
 export async function getStaticPaths() {
-  const posts = await getCollection("blog");
+  const posts = postsInLocale(await getCollection("blog"), "sk");
   return posts.map((post) => ({
     params: { year: postYear(post), slug: postSlug(post) },
     props: { post },
@@ -21,51 +12,6 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props;
-const { Content } = await render(post);
-const tags = postTags(post.data.tags);
-const categories = postCategories(post.data.categories);
-const isEnglish = (post.data.lang ?? "en") !== "sk";
 ---
 
-<BaseLayout locale="sk" title={post.data.title} description={post.data.description}>
-  <article class="post">
-    <header class="post-header">
-      <p class="eyebrow">Blog</p>
-      <h1>{post.data.title ?? post.id}</h1>
-      {isEnglish && <p class="post-meta">Tento článok je v angličtine.</p>}
-      <p class="post-meta">
-        {post.data.date?.toLocaleDateString("sk-SK", {
-          year: "numeric",
-          month: "long",
-          day: "numeric",
-        })}
-        {tags.length > 0 && (
-          <span class="post-tags">
-            {" · "}
-            {tags.map((tag, index) => (
-              <>
-                {index > 0 && " · "}
-                <a href={tagPath(canonicalTag(tag).slug)}>{tag}</a>
-              </>
-            ))}
-          </span>
-        )}
-      </p>
-      {categories.length > 0 && (
-        <p class="post-meta">
-          Kategória:{" "}
-          {categories.map((category, index) => (
-            <>
-              {index > 0 && " · "}
-              <a href={categoryPath(canonicalCategory(category).slug)}>{category}</a>
-            </>
-          ))}
-        </p>
-      )}
-    </header>
-    <div class="post-content">
-      <Content />
-    </div>
-    <a class="text-link" href="/blog/">← Späť na všetky články</a>
-  </article>
-</BaseLayout>
+<BlogPostPage post={post} locale="sk" />

@@ -57,6 +57,11 @@ export const calculatorPath = {
 } as const;
 
 export const blogPath = "/blog/";
+export const blogPathByLocale: Record<Locale, string> = {
+  sk: "/blog/",
+  en: "/en/blog/",
+  sr: "/sr/blog/",
+};
 export const topicsPath = "/topics/";
 export const gtmId = "GTM-WQNQH59S";
 export const privacyPath = {
@@ -113,7 +118,7 @@ export const siteCopy = {
       ],
       experimentsEyebrow: "Lab",
       experimentsTitle: "Open experiments",
-      blogNote: "Older technical articles are published in English.",
+      blogNote: "Recent articles are also available in Slovak and Serbian; older technical articles remain in English.",
       blogEyebrow: "Writing",
       blogTitle: "Practical notes on cybersecurity, DevSecOps, and responsible AI.",
       blogCta: "View all posts",
@@ -386,7 +391,7 @@ export const siteCopy = {
       process: [["01", "Porozumieť", "Zmapujeme systémy, riziká, vývojové procesy, dáta a obchodné priority."], ["02", "Uprednostniť", "Dohodneme primerané opatrenia a konkrétny plán bez zbytočného brzdenia tímu."], ["03", "Zlepšiť", "Zmeny zrealizujeme, zdokumentujeme a overíme; tím dostane praktické odporúčania do budúcnosti."]],
       experimentsEyebrow: "Lab",
       experimentsTitle: "Otvorené experimenty",
-      blogNote: "Staršie technické články sú publikované v angličtine.",
+      blogNote: "Novšie články sú dostupné aj v slovenčine; staršie technické články zostávajú v angličtine.",
       blogEyebrow: "Písanie",
       blogTitle: "Praktické poznatky o kyberbezpečnosti, DevSecOps a zodpovednej AI.",
       blogCta: "Prejsť na blog",

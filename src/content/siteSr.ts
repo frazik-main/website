@@ -28,7 +28,7 @@ export const srCopy = {
     ],
     experimentsEyebrow: "Laboratorija",
     experimentsTitle: "Otvoreni eksperimenti",
-    blogNote: "Stariji tehnički članci objavljeni su na engleskom jeziku.",
+    blogNote: "Noviji članci dostupni su i na srpskom; stariji tehnički članci ostaju na engleskom.",
     blogEyebrow: "Pisanje",
     blogTitle: "Praktične beleške o kibernetičkoj bezbednosti, DevSecOps-u i odgovornoj AI.",
     blogCta: "Pogledajte sve tekstove",

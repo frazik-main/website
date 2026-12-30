@@ -1,0 +1,18 @@
+---
+import { getCollection } from "astro:content";
+import BlogArchivePage from "../../../../components/BlogArchivePage.astro";
+import { localizedPosts, postYear } from "../../../../lib/blog";
+
+export async function getStaticPaths() {
+  const posts = localizedPosts(await getCollection("blog"), "sr");
+  const years = [...new Set(posts.map((post) => postYear(post)))];
+  return years.map((year) => ({
+    params: { year },
+    props: { year, posts: posts.filter((post) => postYear(post) === year) },
+  }));
+}
+
+const { year, posts } = Astro.props;
+---
+
+<BlogArchivePage locale="sr" kind="year" label={year} posts={posts} />

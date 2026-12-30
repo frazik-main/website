@@ -1,7 +1,7 @@
 ---
 import type { BlogPost } from "../lib/blog";
 import type { Locale } from "../content/site";
-import { canonicalTag, postPath, postTags, tagPath } from "../lib/blog";
+import { canonicalTag, postLang, postPath, postTags, tagPath } from "../lib/blog";
 
 interface Props {
   post: BlogPost;
@@ -11,6 +11,7 @@ interface Props {
 const { post, locale = "en" } = Astro.props;
 const tags = postTags(post.data.tags);
 const dateLocale = locale === "sk" ? "sk-SK" : locale === "sr" ? "sr-RS" : "en-US";
+const isFallback = postLang(post) !== locale;
 ---
 
 <article class="post-card">
@@ -22,13 +23,14 @@ const dateLocale = locale === "sk" ? "sk-SK" : locale === "sr" ? "sr-RS" : "en-U
       month: "long",
       day: "numeric",
     })}
+    {isFallback && <span class="post-lang"> · {postLang(post).toUpperCase()}</span>}
     {tags.length > 0 && (
       <span class="post-tags">
         {" · "}
         {tags.map((tag, index) => (
           <>
             {index > 0 && " · "}
-            <a href={tagPath(canonicalTag(tag).slug)}>{tag}</a>
+            <a href={tagPath(canonicalTag(tag).slug, locale)}>{tag}</a>
           </>
         ))}
       </span>

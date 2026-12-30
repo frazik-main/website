@@ -1,0 +1,107 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PostCard from "./PostCard.astro";
+import { blogPathByLocale, getCopy, topicsPathByLocale } from "../content/site";
+import type { Locale } from "../content/site";
+import { categoryPath, collectCategories, localizedPosts } from "../lib/blog";
+import { scoredProfessions } from "../data/aiExposure";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "sk" } = Astro.props;
+const professionCount = scoredProfessions.length;
+const posts = localizedPosts(await getCollection("blog"), locale);
+const categories = collectCategories(posts).sort(
+  (left, right) => right.posts.length - left.posts.length || left.name.localeCompare(right.name),
+);
+const copy = getCopy(locale);
+
+const labelsByLocale = {
+  sk: {
+    eyebrow: "Frazik · Inžinierske poznámky",
+    title: "Kyberbezpečnosť, DevSecOps a AI inžinierstvo",
+    description:
+      "Praktické poznámky o bezpečnosti aplikácií, DevSecOps, súkromnej AI a zodpovednom inžinierstve.",
+    lead: "Praktické skúsenosti s bezpečným vývojom softvéru a rozumným nasadením AI.",
+    categories: "Kategórie",
+    topics: "Prehľadať témy →",
+    promoEyebrow: "Frazik · kalkulačka",
+    promoTitle: "Je moja práca v bezpečí? Zistite, ako veľmi je vaša práca vystavená AI.",
+    promoText: (count: number) =>
+      `Vyberte si zo ${count} profesií slovenského trhu — miera vystavenia, rozklad úloh a dáta z Profesia.sk.`,
+    promoCta: "Otvoriť kalkulačku →",
+  },
+  en: {
+    eyebrow: "Frazik · Engineering notes",
+    title: "Cybersecurity, DevSecOps, and AI engineering",
+    description:
+      "Practical notes on application security, DevSecOps, private AI, and responsible AI engineering.",
+    lead: "Practical lessons for building and operating secure software—and adopting AI with care.",
+    categories: "Categories",
+    topics: "Browse topic hubs →",
+    promoEyebrow: "Frazik · calculator",
+    promoTitle: "Is my job safe? See how exposed your work is to AI.",
+    promoText: (count: number) =>
+      `Choose from ${count} professions on the Slovak labour market — exposure score, task breakdown, and data from Profesia.sk.`,
+    promoCta: "Open the calculator →",
+  },
+  sr: {
+    eyebrow: "Frazik · Inženjerske beleške",
+    title: "Kibernetička bezbednost, DevSecOps i AI inženjerstvo",
+    description:
+      "Praktične beleške o bezbednosti aplikacija, DevSecOps-u, privatnoj AI i odgovornom inženjerstvu.",
+    lead: "Praktična iskustva u bezbednom razvoju softvera i razumnom uvođenju AI.",
+    categories: "Kategorije",
+    topics: "Pregledajte teme →",
+    promoEyebrow: "Frazik · kalkulator",
+    promoTitle: "Da li je moj posao bezbedan? Proverite koliko je vaš posao izložen AI-ju.",
+    promoText: (count: number) =>
+      `Izaberite jednu od ${count} profesija na slovačkom tržištu rada — nivo izloženosti, razlaganje zadataka i podaci sa Profesia.sk.`,
+    promoCta: "Otvori kalkulator →",
+  },
+} as const;
+const labels = labelsByLocale[locale];
+---
+
+<BaseLayout
+  locale={locale}
+  title={labels.title}
+  description={labels.description}
+  alternatePaths={blogPathByLocale}
+>
+  <header class="page-header">
+    <p class="eyebrow">{labels.eyebrow}</p>
+    <h1>{labels.title}</h1>
+    <p>{labels.lead}</p>
+    <p class="post-meta">{copy.home.blogNote}</p>
+  </header>
+  <section class="category-overview" aria-labelledby="categories-heading">
+    <p class="eyebrow" id="categories-heading">{labels.categories}</p>
+    <ul class="term-list">
+      {categories.map((category) => (
+        <li>
+          <a href={categoryPath(category.slug, locale)}>
+            {category.name} <span>{category.posts.length}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <a class="text-link" href={topicsPathByLocale[locale]}>{labels.topics}</a>
+  </section>
+  <div class="post-list">
+    {posts.map((post) => <PostCard post={post} locale={locale} />)}
+  </div>
+  <section class="ai-promo-card" aria-labelledby="ai-game-promo-heading">
+    <div>
+      <p class="eyebrow">{labels.promoEyebrow}</p>
+      <h2 id="ai-game-promo-heading">{labels.promoTitle}</h2>
+      <p>{labels.promoText(professionCount)}</p>
+    </div>
+    <a class="button" href={`${locale === "sk" ? "" : `/${locale}`}/ai-calculator/`}>
+      {labels.promoCta}
+    </a>
+  </section>
+</BaseLayout>

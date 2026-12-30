@@ -3,7 +3,7 @@ import { getCollection } from "astro:content";
 import type { Locale } from "../content/site";
 import { getCopy, topicsPathByLocale } from "../content/site";
 import { postsForTopic, topics } from "../data/topics";
-import { postPath, sortPosts } from "../lib/blog";
+import { localizedPosts, postPath } from "../lib/blog";
 
 interface Props {
   topic: string;
@@ -14,7 +14,10 @@ const { topic, locale = "sk" } = Astro.props;
 const topicData = topics.find((item) => item.slug === topic);
 const copy = getCopy(locale).servicesHub;
 const posts = topicData
-  ? sortPosts(postsForTopic(await getCollection("blog"), topicData)).slice(0, 3)
+  ? localizedPosts(
+      postsForTopic(await getCollection("blog"), topicData),
+      locale,
+    ).slice(0, 3)
   : [];
 const topicName = locale === "sk" ? topicData?.nameSk : locale === "sr" ? topicData?.nameSr : topicData?.name;
 const dateLocale = locale === "sk" ? "sk-SK" : locale === "sr" ? "sr-RS" : "en-US";

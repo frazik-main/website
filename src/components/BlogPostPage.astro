@@ -1,0 +1,100 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { blogPathByLocale } from "../content/site";
+import type { Locale } from "../content/site";
+import {
+  canonicalCategory,
+  canonicalTag,
+  categoryPath,
+  postAlternatePaths,
+  postCategories,
+  postLang,
+  postTags,
+  tagPath,
+  type BlogPost,
+} from "../lib/blog";
+
+interface Props {
+  post: BlogPost;
+  locale: Locale;
+}
+
+const { post, locale } = Astro.props;
+const { Content } = await render(post);
+const allPosts = await getCollection("blog");
+const tags = postTags(post.data.tags);
+const categories = postCategories(post.data.categories);
+const alternatePaths = postAlternatePaths(post, allPosts);
+
+const labelsByLocale = {
+  sk: {
+    dateLocale: "sk-SK",
+    category: "Kategória",
+    back: "← Späť na všetky články",
+    translationNote: "Tento článok je dostupný v angličtine.",
+  },
+  en: {
+    dateLocale: "en-US",
+    category: "Category",
+    back: "← Back to all posts",
+    translationNote: "This article is available in English.",
+  },
+  sr: {
+    dateLocale: "sr-RS",
+    category: "Kategorija",
+    back: "← Nazad na sve članke",
+    translationNote: "Ovaj članak je dostupan na engleskom.",
+  },
+} as const;
+const labels = labelsByLocale[locale];
+const postIsFallback = postLang(post) !== locale;
+---
+
+<BaseLayout
+  locale={locale}
+  title={post.data.title}
+  description={post.data.description}
+  alternatePaths={alternatePaths}
+>
+  <article class="post">
+    <header class="post-header">
+      <p class="eyebrow">Blog</p>
+      <h1>{post.data.title ?? post.id}</h1>
+      {postIsFallback && <p class="post-meta">{labels.translationNote}</p>}
+      <p class="post-meta">
+        {post.data.date?.toLocaleDateString(labels.dateLocale, {
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+        })}
+        {tags.length > 0 && (
+          <span class="post-tags">
+            {" · "}
+            {tags.map((tag, index) => (
+              <>
+                {index > 0 && " · "}
+                <a href={tagPath(canonicalTag(tag).slug, locale)}>{tag}</a>
+              </>
+            ))}
+          </span>
+        )}
+      </p>
+      {categories.length > 0 && (
+        <p class="post-meta">
+          {labels.category}:{" "}
+          {categories.map((category, index) => (
+            <>
+              {index > 0 && " · "}
+              <a href={categoryPath(canonicalCategory(category).slug, locale)}>{category}</a>
+            </>
+          ))}
+        </p>
+      )}
+    </header>
+    <div class="post-content">
+      <Content />
+    </div>
+    <a class="text-link" href={blogPathByLocale[locale]}>{labels.back}</a>
+  </article>
+</BaseLayout>

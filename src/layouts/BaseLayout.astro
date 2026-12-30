@@ -7,6 +7,7 @@ import type { Locale } from "../content/site";
 import {
   agentStudioPath,
   automationPath,
+  blogPathByLocale,
   calculatorPath,
   hardwarePath,
   legacyPath,
@@ -58,6 +59,7 @@ const localizedRoutes: { sk: string; en: string; sr: string }[] = [
   sentinelPath,
   calculatorPath,
   topicsPathByLocale,
+  blogPathByLocale,
   privacyPath,
 ];
 const currentRoute = localizedRoutes.find((route) => route[locale] === Astro.url.pathname);
@@ -104,7 +106,7 @@ const xDefault = alternates.sk ? new URL(alternates.sk, site) : locale === "sk" 
     {jsonLd && <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />}
   </head>
   <body class={bodyClass}>
-    <Header locale={locale} />
+    <Header locale={locale} alternatePaths={alternates} />
     <main class:list={["container", { "container-wide": wide }]}>
       <slot />
     </main>

@@ -2,7 +2,7 @@
 import {
   agentStudioPath,
   automationPath,
-  blogPath,
+  blogPathByLocale,
   calculatorPath,
   contactFormUrl,
   getCopy,
@@ -111,7 +111,7 @@ const serviceLinks = serviceLinksByLocale[locale];
         <p class="footer-heading">{labels.product}</p>
         <a href={sentinelPath[locale]}>Home Sentinel</a>
         <p class="footer-heading footer-heading-spaced">{labels.writing}</p>
-        <a href={blogPath}>{labels.blog}</a>
+        <a href={blogPathByLocale[locale]}>{labels.blog}</a>
         <a href={topicsPathByLocale[locale]}>{labels.topics}</a>
         <a href={calculatorPath[locale]}>{labels.game}</a>
       </div>

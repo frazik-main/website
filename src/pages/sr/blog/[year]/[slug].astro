@@ -1,0 +1,17 @@
+---
+import { getCollection } from "astro:content";
+import BlogPostPage from "../../../../components/BlogPostPage.astro";
+import { postSlug, postYear, postsInLocale } from "../../../../lib/blog";
+
+export async function getStaticPaths() {
+  const posts = postsInLocale(await getCollection("blog"), "sr");
+  return posts.map((post) => ({
+    params: { year: postYear(post), slug: postSlug(post) },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+---
+
+<BlogPostPage post={post} locale="sr" />

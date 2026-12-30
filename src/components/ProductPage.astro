@@ -12,6 +12,11 @@ interface Props {
 const { locale = "en", product } = Astro.props;
 const copy = getCopy(locale);
 const content = copy.products[product];
+const designNotePathByLocale: Record<Locale, string> = {
+  sk: "/blog/2026/ai-proti-ai-lokalne-obranne-zariadenie/",
+  en: "/en/blog/2026/ai-vs-ai-local-defensive-appliance/",
+  sr: "/sr/blog/2026/ai-protiv-ai-lokalni-odbrambeni-uredjaj/",
+};
 ---
 
 <BaseLayout locale={locale} title={content.title} description={content.intro}>
@@ -22,7 +27,7 @@ const content = copy.products[product];
       <p class="lead">{content.intro}</p>
       <div class="hero-actions">
         <a class="button" href={contactFormUrl} target="_blank" rel="noreferrer">{content.primaryCta} <span aria-hidden="true">→</span></a>
-        <a class="text-link" href="/blog/2026/ai-vs-ai-local-defensive-appliance/">{content.secondaryCta}</a>
+        <a class="text-link" href={designNotePathByLocale[locale]}>{content.secondaryCta}</a>
       </div>
     </header>
 

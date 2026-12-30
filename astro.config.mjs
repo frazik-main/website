@@ -1,9 +1,27 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import { readdirSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 import { categoryGroups, tagGroups } from './src/data/taxonomy.mjs';
+
+// English posts now live under /en/blog/. Redirect their old root URLs so
+// existing links keep working while Slovak translations can use /blog/.
+const englishBlogDir = fileURLToPath(new URL('./src/content/blog', import.meta.url));
+const legacyBlogPostRedirects = Object.fromEntries(
+  readdirSync(englishBlogDir, { withFileTypes: true })
+    .filter((entry) => entry.isFile() && /\.(md|mdx)$/.test(entry.name))
+    .flatMap((entry) => {
+      const year = entry.name.slice(0, 4);
+      if (!/^\d{4}$/.test(year)) return [];
+      const slug = entry.name
+        .replace(/^\d{4}-\d{2}-\d{2}-?/, '')
+        .replace(/\.(md|mdx)$/, '');
+      return [[`/blog/${year}/${slug}`, `/en/blog/${year}/${slug}/`]];
+    }),
+);
 
 /**
  * Build a map of every legacy term slug to its current canonical slug.
@@ -98,6 +116,15 @@ const tagRedirects = {
 };
 
 const redirects = {
+  ...legacyBlogPostRedirects,
+  // Old English blog URLs now live under /en/blog/.
+  ...Object.fromEntries(
+    Array.from({ length: 18 }, (_, index) => [`/blog/page/${index + 1}`, '/en/blog/']),
+  ),
+  // Astro strips the dot from this filename, so the old Jekyll URL needs a redirect.
+  '/blog/2012/faces-generator-1.0': '/en/blog/2012/faces-generator-10/',
+  // Exact duplicate post; keep the shorter URL and consolidate the old one.
+  '/blog/2010/java-template-method-pattern': '/en/blog/2010/template-method/',
   // Old /sk/* routes duplicated the Slovak pages that already live at the root.
   '/sk': '/',
   '/sk/automation': '/automation/',
@@ -115,14 +142,6 @@ const redirects = {
       .filter(([from, to]) => from !== to)
       .map(([from, to]) => [`/blog/tag/${from}`, `/blog/tag/${to}/`]),
   ),
-  // The old Jekyll blog paginated the list at /blog/page/N/.
-  ...Object.fromEntries(
-    Array.from({ length: 18 }, (_, index) => [`/blog/page/${index + 1}`, '/blog/']),
-  ),
-  // Astro strips the dot from this filename, so the old Jekyll URL needs a redirect.
-  '/blog/2012/faces-generator-1.0': '/blog/2012/faces-generator-10/',
-  // Exact duplicate post; keep the shorter URL and consolidate the old one.
-  '/blog/2010/java-template-method-pattern': '/blog/2010/template-method/',
 };
 
 // https://astro.build/config

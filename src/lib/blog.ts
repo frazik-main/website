@@ -1,7 +1,24 @@
 import type { CollectionEntry } from "astro:content";
+import type { Locale } from "../content/site";
 import { categoryGroups, tagGroups } from "../data/taxonomy.mjs";
 
 export type BlogPost = CollectionEntry<"blog">;
+const blogLocales: Locale[] = ["sk", "en", "sr"];
+
+export function postLang(post: BlogPost): Locale {
+  return post.data.lang ?? "en";
+}
+
+export function postSlug(post: BlogPost) {
+  return post.id
+    .replace(/^(sk|en|sr)\//, "")
+    .replace(/^\d{4}-\d{2}-\d{2}-?/, "")
+    .replace(/\.(md|mdx)$/, "");
+}
+
+export function postTranslationKey(post: BlogPost) {
+  return post.data.translationKey ?? postSlug(post);
+}
 
 export interface BlogTerm {
   slug: string;
@@ -18,10 +35,6 @@ interface TaxonomyGroup {
   slug: string;
   name: string;
   members: readonly string[];
-}
-
-export function postSlug(post: BlogPost) {
-  return post.id.replace(/^\d{4}-\d{2}-\d{2}-?/, "").replace(/\.(md|mdx)$/, "");
 }
 
 export function postYear(post: BlogPost) {
@@ -93,26 +106,78 @@ export function postCategories(value: string | string[] | undefined) {
   return uniqueCanonicalTerms(value, canonicalCategory).map((term) => term.name);
 }
 
+function blogPrefix(locale: Locale) {
+  return locale === "sk" ? "/blog/" : locale === "en" ? "/en/blog/" : "/sr/blog/";
+}
+
 export function postPath(post: BlogPost) {
-  return `/blog/${postYear(post)}/${postSlug(post)}/`;
+  return `${blogPrefix(postLang(post))}${postYear(post)}/${postSlug(post)}/`;
 }
 
-export function tagPath(slug: string) {
-  return `/blog/tag/${slug}/`;
+export function tagPath(slug: string, locale: Locale = "sk") {
+  return `${blogPrefix(locale)}tag/${slug}/`;
 }
 
-export function categoryPath(slug: string) {
-  return `/blog/category/${slug}/`;
+export function categoryPath(slug: string, locale: Locale = "sk") {
+  return `${blogPrefix(locale)}category/${slug}/`;
 }
 
-export function yearPath(year: string) {
-  return `/blog/${year}/`;
+export function yearPath(year: string, locale: Locale = "sk") {
+  return `${blogPrefix(locale)}${year}/`;
 }
 
 export function sortPosts(posts: BlogPost[]) {
   return [...posts].sort(
     (left, right) => (right.data.date?.getTime() ?? 0) - (left.data.date?.getTime() ?? 0),
   );
+}
+
+export function translationGroup(posts: BlogPost[], key: string) {
+  const group: Partial<Record<Locale, BlogPost>> = {};
+  for (const post of posts) {
+    if (postTranslationKey(post) !== key) continue;
+    const locale = postLang(post);
+    if (!group[locale]) group[locale] = post;
+  }
+  return group;
+}
+
+/**
+ * Pick one post per translation group for a locale: the locale's own version
+ * when it exists, otherwise the English original.
+ */
+export function localizedPosts(posts: BlogPost[], locale: Locale) {
+  const groups = new Map<string, BlogPost[]>();
+  for (const post of posts) {
+    const key = postTranslationKey(post);
+    const group = groups.get(key);
+    if (group) group.push(post);
+    else groups.set(key, [post]);
+  }
+
+  const selected: BlogPost[] = [];
+  for (const group of groups.values()) {
+    const preferred =
+      group.find((post) => postLang(post) === locale) ??
+      group.find((post) => postLang(post) === "en") ??
+      group[0];
+    if (preferred) selected.push(preferred);
+  }
+  return sortPosts(selected);
+}
+
+export function postsInLocale(posts: BlogPost[], locale: Locale) {
+  return sortPosts(posts.filter((post) => postLang(post) === locale));
+}
+
+export function postAlternatePaths(post: BlogPost, allPosts: BlogPost[]) {
+  const group = translationGroup(allPosts, postTranslationKey(post));
+  const paths: Partial<Record<Locale, string>> = {};
+  for (const locale of blogLocales) {
+    const translated = group[locale];
+    if (translated) paths[locale] = postPath(translated);
+  }
+  return paths;
 }
 
 function collectCanonicalTerms(
